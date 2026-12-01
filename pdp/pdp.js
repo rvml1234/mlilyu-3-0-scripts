@@ -584,28 +584,21 @@
     pick(0);
   }
 
-  // Each row opens the layer drawer: the name becomes the button, and its ::after covers the row (pdp.css). The drawer loads the first time it's wanted.
+  // Each row opens the layer drawer (2026-12-01). The drawer is built in Designer (the Mattresses template's "Layer drawer" Modal); each layer name is its show
+  // link (class layers__open, whose ::after covers the row, pdp.css), so the browser opens it. pdp/layer-drawer.js + .css add the behaviour and load the first time
+  // a row is hovered, focused or clicked; then the row's feel (the first list or the other feel's) and position say which layer.
   var drawer = null, layerLists = $(".layers__lists");
   function loadDrawer() {
     if (!drawer) drawer = loadAssets("layer-drawer");
     return drawer;
   }
-  if (layerLists) {
-    $$(".layers__name", layerLists).forEach(function (h) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "layers__open"; b.setAttribute("aria-haspopup", "dialog");
-      while (h.firstChild) b.appendChild(h.firstChild);
-      h.appendChild(b);
-    });
+  if (layerLists && $("dialog[data-ldr]")) {
     ["pointerover", "focusin"].forEach(function (type) { layerLists.addEventListener(type, loadDrawer, { once: true }); });
     layerLists.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest(".layers__open");
+      var b = e.target.closest && e.target.closest("[data-ldr-open]");
       if (!b) return;
-      var list = b.closest(".w-dyn-list");
-      loadDrawer().then(function () { window.MLILY_LAYER_DRAWER.open(list, $$(".layers__open", list).indexOf(b)); }, function () {
-        drawer = null;
-        say("That couldn't be opened. Please try again.");
-      });
+      var list = b.closest(".w-dyn-list"), f = list && list.classList.contains("layers__alt") ? 1 : 0, i = $$("[data-ldr-open]", list).indexOf(b);
+      loadDrawer().then(function () { if (window.MLILY_LAYER_DRAWER) window.MLILY_LAYER_DRAWER.show(f, i); }, function () { drawer = null; });
     });
   }
 
@@ -630,8 +623,7 @@
         window.MLILY_FEEL_DRAWER.show(i, {
           openLayer: function (f, li) {
             if (typeof pick === "function" && feelBtns[f] && feelBtns[f].getAttribute("aria-pressed") !== "true") pick(f);
-            var list = f === 0 ? firstList : altList;
-            if (list) window.MLILY_LAYER_DRAWER.open(list, li);
+            if (window.MLILY_LAYER_DRAWER) window.MLILY_LAYER_DRAWER.show(f, li);
           },
           compare: function () { jump(".feels"); }
         });
