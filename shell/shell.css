@@ -1,11 +1,14 @@
 /* MLILY U 3.0 shell: styles for what shell/shell.js adds to the Webflow top bar and Mattress index (the search fields, results, menus,
    drawer, the tablet/phone bar and its dropdowns, tooltips) and the states it switches. The bar and the index themselves are Webflow
-   classes. Values are the prototype's (mlilyu-3-0-shell/css/shell.css), dark theme, with its 2 / 4 / 8 corner scale. No shadows:
+   classes. Values are the prototype's (mlilyu-3-0-shell/css/shell.css), both themes (tokens on Webflow's Theme collection), with its 2 / 4 / 8 corner scale. No shadows:
    1 px lines and tones only. Loaded in the page head after Webflow's CSS. */
 :root {
-  --sh-page: #141314; --sh-frame: #212021; --sh-ink: #ffffff; --sh-read: #c4c4c5; --sh-mute: #a1a1a2; --sh-mute-frame: #adadae; --sh-accent: #a2c2fa;
-  --sh-line: rgba(255, 255, 255, .1); --sh-control: rgba(255, 255, 255, .15); --sh-hover: rgba(255, 255, 255, .05); --sh-current: rgba(255, 255, 255, .08);
-  --sh-field: rgba(255, 255, 255, .4); --sh-field-on: rgba(255, 255, 255, .65); --sh-scrim: rgba(0, 0, 0, .55);
+  /* colours follow Webflow's Theme collection (Dark base mode, Light mode on .theme-light); the fallbacks are the dark values */
+  --sh-page: var(--_theme---page, #141314); --sh-frame: var(--_theme---frame, #212021); --sh-ink: var(--_theme---text, #ffffff); --sh-read: var(--_theme---text-read, #c4c4c5);
+  --sh-mute: var(--_theme---text-muted, #a1a1a2); --sh-mute-frame: var(--_theme---text-muted-frame, #adadae); --sh-accent: var(--_theme---link, #a2c2fa);
+  --sh-line: var(--_theme---line, rgba(255, 255, 255, .1)); --sh-control: var(--_theme---line-strong, rgba(255, 255, 255, .15)); --sh-hover: var(--_theme---hover, rgba(255, 255, 255, .05));
+  --sh-current: var(--_theme---hover-strong, rgba(255, 255, 255, .08)); --sh-field: var(--_theme---field, rgba(255, 255, 255, .4)); --sh-field-on: var(--_theme---field-hover, rgba(255, 255, 255, .65));
+  --sh-scrim: rgba(0, 0, 0, .55);
   --sh-r: 4px; --sh-r-pop: 8px; --sh-r-panel: 8px; --sh-top: 64px; --sh-pdpbar: 48px;
   --sh-font: Montserrat, sans-serif; --sh-ease: cubic-bezier(.215, .61, .355, 1);
 }
@@ -174,3 +177,10 @@ html[data-theme="dark"] [data-sh-theme] .is-sun { display: block; }
   .sh-drawer__scrim, .sh-drawer__panel, .sh-sheet__scrim, .sh-sheet__panel, .sh-pdpbar, html.sh-pdpbar-on .sh-pdpbar, .sh-tip { transition: none; }
   .sh-sheet__panel { transform: none; }
 }
+
+/* light theme (2026-12-01): the scrim is lighter over a light page, as in the prototype */
+.theme-light { --sh-scrim: rgba(16, 24, 32, .4); }
+.theme-light :is(.sh-drawer, .sh-sheet, .sh-menu, .sh-results, .sh-tip, .sh-pdpbar) { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+/* the logo in the light theme: Webflow's Shell top bar has a second (blue mark, ink "University") image of each, with the is-light combo (hidden by default) */
+.theme-light .sh-home__mark-img:not(.is-light), .theme-light .sh-home__word:not(.is-light) { display: none; }
+.theme-light .sh-home__mark-img.is-light, .theme-light .sh-home__word.is-light { display: block; }

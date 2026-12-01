@@ -104,3 +104,6 @@
 
 .ldr__stack.is-ready { visibility: visible; }
 .ldr__card:focus-visible { outline-offset: 4px; }
+
+/* light theme (2026-12-01): the drawer follows the Theme tokens through --sh-*; dark ink on light: no antialiasing */
+.theme-light .ldr { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }

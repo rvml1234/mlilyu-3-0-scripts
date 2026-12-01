@@ -64,7 +64,7 @@
 /* Common questions: paragraphs and links inside the Rich Text answers */
 .faq__a p { margin: 0; }
 .faq__a p + p { margin-top: 12px; }
-.faq__a a { color: #a2c2fa; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(162, 194, 250, .4); }
+.faq__a a { color: var(--_theme---link, #a2c2fa); font-weight: 600; text-decoration: underline; text-decoration-color: var(--_theme---link-underline, rgba(162, 194, 250, .4)); }
 .faq__a a:hover { text-decoration-color: currentColor; }
 
 /* Pairs with: the arrow only on cards that leave MLILY U */
@@ -84,13 +84,13 @@
 .layers__open::after { content: ""; position: absolute; inset: 0; }
 .layers__item:hover .layers__open { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .layers__open:focus-visible { outline: none; }
-.layers__item:has(.layers__open:focus-visible) { outline: 2px solid #a2c2fa; outline-offset: 2px; }
+.layers__item:has(.layers__open:focus-visible) { outline: 2px solid var(--_theme---link, #a2c2fa); outline-offset: 2px; }
 
 /* Layers: the feel toggle (Webflow styles the first one as chosen; once pdp.js runs, these follow the click) */
-.layers__feel.is-active { color: #fff; border-color: #fff; }
-.layers__feel.is-inactive { color: #c4c4c5; border-color: transparent; }
-.layers__feel.is-inactive:hover { color: #fff; }
-.layers__feel:focus-visible { outline: 2px solid #a2c2fa; outline-offset: 2px; }
+.layers__feel.is-active { color: var(--_theme---text, #fff); border-color: var(--_theme---text, #fff); }
+.layers__feel.is-inactive { color: var(--_theme---text-read, #c4c4c5); border-color: transparent; }
+.layers__feel.is-inactive:hover { color: var(--_theme---text, #fff); }
+.layers__feel:focus-visible { outline: 2px solid var(--_theme---link, #a2c2fa); outline-offset: 2px; }
 /* feel switch fade (2026-12-01, pdp.js "Layers: feel toggle"): out fast, then the new rows in, 40 ms apart; opacity only, so nothing shifts */
 .layers__feel { transition-property: border-color, color, background-color; }
 .layers__lists { transition: opacity .14s cubic-bezier(.4, 0, 1, 1); }
@@ -114,18 +114,18 @@
   .page-more.is-open .page-more__menu { display: flex; }
 }
 .page-more__chevron { transition: transform .2s cubic-bezier(.215, .61, .355, 1); }
-.page-more__toggle[aria-expanded="true"] { border-color: rgba(255, 255, 255, .4); }
+.page-more__toggle[aria-expanded="true"] { border-color: var(--_theme---control-hover, rgba(255, 255, 255, .4)); }
 .page-more__toggle[aria-expanded="true"] .page-more__chevron { transform: rotate(180deg); }
-.page-more__menu .page-action:focus-visible { outline: 2px solid #a2c2fa; outline-offset: -2px; }
+.page-more__menu .page-action:focus-visible { outline: 2px solid var(--_theme---link, #a2c2fa); outline-offset: -2px; }
 
 /* Copy page: its menu (Webflow styles it; pdp.js opens it) and a short "Copied" state */
 .page-copy.is-open .page-copy__menu { display: block; }
 .page-copy__more svg { transition: transform .2s cubic-bezier(.215, .61, .355, 1); }
 .page-copy__more[aria-expanded="true"] svg { transform: rotate(180deg); }
-.page-copy__item:hover, .page-copy__item:focus { background-color: rgba(255, 255, 255, .06); outline: none; }
-.page-copy__item:focus-visible { outline: 2px solid #a2c2fa; outline-offset: -2px; }
-.page-copy__item:hover .page-copy__icon, .page-copy__item:focus .page-copy__icon { color: #fff; }
-.page-copy__main.is-copied { border-color: rgba(255, 255, 255, .4); }
+.page-copy__item:hover, .page-copy__item:focus { background-color: var(--_theme---hover, rgba(255, 255, 255, .06)); outline: none; }
+.page-copy__item:focus-visible { outline: 2px solid var(--_theme---link, #a2c2fa); outline-offset: -2px; }
+.page-copy__item:hover .page-copy__icon, .page-copy__item:focus .page-copy__icon { color: var(--_theme---text, #fff); }
+.page-copy__main.is-copied { border-color: var(--_theme---control-hover, rgba(255, 255, 255, .4)); }
 
 /* Screen-reader-only status line pdp.js adds */
 .pdp-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -138,7 +138,7 @@
 
 /* Pillows: the collection cards mark the page showing; badges without an icon and callouts without text collapse; a pairing with no page isn't a link */
 .variant-card__body[aria-current="page"] { cursor: default; }
-.variant-card__body[aria-current="page"] .variant-card__title::after { content: "\00a0\00b7\00a0This page"; font-weight: 400; color: #a1a1a2; }
+.variant-card__body[aria-current="page"] .variant-card__title::after { content: "\00a0\00b7\00a0This page"; font-weight: 400; color: var(--_theme---text-muted, #a1a1a2); }
 .icon-set__art:has(img[src*="icon-shredded-memory-foam"]) { --art-w: 24.95px; --art-h: 16.84px; --icon-x: -1.2px; --icon-y: -5.38px; --icon-s: 27.36px; }
 .icon-set__art:has(img[src*="icon-5-year-warranty"]) { --art-w: 14.73px; --art-h: 16.7px; --icon-x: -1.95px; --icon-y: -.98px; --icon-s: 18.66px; }
 .icon-set__art:has(img[src*="icon-breathable-design"]) { --art-w: 22.54px; --art-h: 16.68px; --icon-x: -1.33px; --icon-y: -4.29px; --icon-s: 25.2px; }
@@ -149,3 +149,20 @@
 .inside__desc.w-dyn-bind-empty { display: none; }
 .pairs__card.is-static { cursor: default; }
 .pairs__card.is-static .pairs__ext { display: none; }
+
+/* Light theme banner (2026-12-01, the prototype's "C: clear", css/banner-light.css). Webflow's API stores a gradient only as plain values, so the wash's colour stops
+   come from the Theme collection here: dark mode keeps today's navy wash (the same values as the Webflow class), light mode gets a short neutral shade behind the
+   name and nothing else (Banner Wash / Banner Phone variables). The 35 % veil (.product-hero__dim) is the Banner Veil variable, clear in light mode. */
+.product-hero__wash {
+  background-image: linear-gradient(90deg, var(--_theme---banner-wash-edge, rgba(16, 24, 32, .85)) 0%, var(--_theme---banner-wash-mid, rgba(16, 24, 32, .55)) 28%, rgba(16, 24, 32, 0) 52%),
+    linear-gradient(180deg, var(--_theme---banner-wash-top, rgba(16, 24, 32, .35)) 0%, rgba(16, 24, 32, 0) 40%);
+}
+@media screen and (max-width: 479px) {
+  .product-hero__wash {
+    background-image: linear-gradient(180deg, var(--_theme---banner-phone-edge, #101820) 0%, var(--_theme---banner-phone-mid, rgba(16, 24, 32, .72)) 30%, rgba(16, 24, 32, 0) 72%),
+      linear-gradient(270deg, var(--_theme---banner-phone-side, #101820) 0%, rgba(16, 24, 32, 0) 18%), linear-gradient(90deg, var(--_theme---banner-phone-side, #101820) 0%, rgba(16, 24, 32, 0) 18%);
+  }
+}
+/* dark ink on a light page: no antialiasing (the banner keeps it, it stays dark) */
+.theme-light .pdp-page, .theme-light .find-specs { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+.theme-light .product-hero { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }

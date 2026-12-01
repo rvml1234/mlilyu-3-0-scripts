@@ -125,3 +125,14 @@ changes only the name in the panel, not the image's web address.
 - Icons: `icon-{meaning}.svg`, e.g. `icon-10-year-warranty.svg`.
 - Stand-ins: `standin-{source}-{subject}`, e.g. `standin-pexels-8730014-associate-tablet.jpg`.
 - Formats: webp for photos (2400 px long edge full-screen, 1600 px for cards), svg for logos and icons. Alt text on the asset; leave it empty for decorative images.
+
+## Light theme (2026-12-01)
+
+Ramir: "Build the light theme in Webflow." Dark stays the default.
+
+- **Webflow:** a **Theme** variable collection (CSS names `--_theme---page`, `--_theme---text` ...) with a Dark base mode and a **Light** mode. The product templates, the shell and Find Specs use these variables for every colour that changes with the theme (187 style states rebound from the old dark-named palette variables and literal colours). Colours that stay the same in both themes keep the palette (the banner title, video badge and tag, photo-strip arrows, Best Blue pillars, white photo plates, gold markers).
+- **The switch:** the class `theme-light` carries the Light mode. Each page's head code adds it before first paint when `localStorage["hvk-theme"]` is `"light"` (or `?theme=light`); the shell's theme button toggles it and saves the choice (`shell/shell.js`, section 5).
+- **Logo:** the Shell top bar component has a second (blue mark, ink "University") image of each, with the `is-light` combo; `shell.css` swaps them.
+- **Script CSS** (`shell.css`, `pdp/dialogs.css`, `pdp/pdp.css`, `find-specs/find-specs.css`, the layer drawer through `--sh-*`): their tokens point at the Theme variables, with the dark values as fallbacks. The lightbox stays dark in both themes.
+- **Banner in light mode** = the prototype's "C: clear": the 35 % veil is the `Banner Veil` variable (clear in light), and the wash's colour stops are the `Banner Wash` / `Banner Phone` variables, drawn in `pdp/pdp.css` (Webflow's API stores a gradient only with plain colours).
+- After publishing tablet changes, rerun `tools/build-laptop-css.py` (the generated tablet rules now carry Theme variables).

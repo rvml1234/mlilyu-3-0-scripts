@@ -9,7 +9,7 @@
       Under 992 px the search icon opens it as a panel under the bar
    3  Menu drawer (☰): the library nav, utilities, language, sign out; Esc, Tab stays inside, focus returns
    4  Account menu: arrows, Home / End, Esc
-   5  Theme button: pressed state and saved choice (the light theme isn't built in Webflow yet)
+   5  Theme button: switches the light theme (class theme-light on <html>, the Theme collection's Light mode) and saves the choice
    6  Mattress index (1101 px and up): the current mattress lists this page's sections; jump + scroll spy; search filters; ⌘K / Ctrl K
    7  1100 px and under: a bar under the top bar once the title has scrolled past: switch mattress, jump to a section
    8  Tooltips on the icon buttons */
@@ -224,20 +224,27 @@
   }
 
   /* ---- 5 theme ------------------------------------------------------------------------------------------------------------------------- */
-  // Webflow's build is the dark page only, so the choice is saved and shown but nothing re-colours yet.
+  // Light theme (2026-12-01, Ramir: "Build the light theme in Webflow"): Webflow's Theme variable collection has a Dark base mode and a Light mode, applied by the
+  // class theme-light. Dark is the default. A saved "light" (or ?theme=light) is applied in the page <head> before first paint (template custom code), so this only
+  // keeps the class, the button and the saved choice in step.
   var THEME_KEY = "hvk-theme";
-  if (!root.dataset.theme) root.dataset.theme = "dark";
+  function isLight() { return root.classList.contains("theme-light"); }
   function syncTheme() {
-    var dark = root.dataset.theme === "dark";
-    $$("[data-sh-theme]").forEach(function (b) { b.setAttribute("aria-pressed", dark ? "true" : "false"); });
+    var light = isLight();
+    root.dataset.theme = light ? "light" : "dark";
+    $$("[data-sh-theme]").forEach(function (b) {
+      b.setAttribute("aria-pressed", light ? "false" : "true");
+      b.setAttribute("aria-label", light ? "Switch to the dark theme" : "Switch to the light theme");
+      var lab = $(".sh-item__label", b); if (lab) lab.textContent = "Dark theme";
+    });
+    $$(".sh-top [data-sh-theme]").forEach(function (b) { b.setAttribute("data-sh-tip", light ? "Dark theme" : "Light theme"); });
   }
-  $$(".sh-top [data-sh-theme]").forEach(function (b) { b.setAttribute("data-sh-tip", "Dark theme"); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-sh-theme]");
     if (!b) return;
-    var dark = root.dataset.theme !== "dark";
-    root.dataset.theme = dark ? "dark" : "light";
-    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (err) { /* private mode: this visit only */ }
+    var light = !isLight();
+    root.classList.toggle("theme-light", light);
+    try { localStorage.setItem(THEME_KEY, light ? "light" : "dark"); } catch (err) { /* private mode: this visit only */ }
     syncTheme();
   });
 
