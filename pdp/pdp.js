@@ -11,7 +11,7 @@
    6  Photos: Swiper (endless, free drag with momentum, arrows, keyboard); a photo or "View all photos" opens the lightbox (lightbox.js)
    7  Layers: the feel toggle fades the first feel's rows out and the other feel's in; a row opens the layer drawer (layer-drawer.js);
       7b a Firmness row opens the feel drawer (feel-drawer.js);
-      7c a Sizes chip opens the size drawer (size-drawer.js)
+      7c a Sizes chip opens the size drawer (built in Designer; size-drawer.js adds the behaviour)
    8  Common questions: "Show all N questions" swaps the first five for the full list
    9  Pairs with: links to mlilyusa.com open in a new tab */
 (function () {
@@ -650,27 +650,23 @@
     });
   }
 
-  // 7c Sizes chips open the size drawer (2026-12-01; pdp/size-drawer.js + .css, with the layer drawer's frame, loaded the first time a chip is wanted). Mattress pages
-  // only (pillow chips carry their dimensions as text). The chip's name becomes a button whose ::after covers the chip (pdp.css "Sizes chips").
-  var sizeChips = KIND === "mattress" ? $$("#sizes .facts__size") : [], sizeDrawer = null;
+  // 7c Sizes chips open the size drawer (2026-12-01). The drawer and the chips are built in Designer (the Mattresses template's "Size drawer" Modal; each chip is its
+  // show link, so the browser opens it); pdp/size-drawer.js + .css add the behaviour and load the first time a chip is hovered, focused or clicked. Then the chip's
+  // size is the one shown. Pillow pages have no drawer (their chips carry their dimensions as text).
+  var sizeDialog = $("dialog[data-sdr]"), sizeDrawer = null;
   function loadSizeDrawer() {
-    if (!sizeDrawer) sizeDrawer = Promise.all([loadDrawer(), loadAssets("size-drawer")]);
+    if (!sizeDrawer) sizeDrawer = loadAssets("size-drawer");
     return sizeDrawer;
   }
-  if (sizeChips.length && window.MLILY_MATTRESS_SPECS) {
-    var sizeBox = $("#sizes");
-    sizeChips.forEach(function (chip) {
-      var b = document.createElement("button"), nm = text(chip);
-      b.type = "button"; b.className = "facts__size-open"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("data-sdr-open", nm);
-      while (chip.firstChild) b.appendChild(chip.firstChild);
-      chip.appendChild(b);
-    });
+  var sizeBox = sizeDialog && $("#sizes");
+  if (sizeBox) {
     ["pointerover", "focusin"].forEach(function (type) { sizeBox.addEventListener(type, loadSizeDrawer, { once: true }); });
     sizeBox.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-sdr-open]");
       if (!b) return;
-      loadSizeDrawer().then(function () { window.MLILY_SIZE_DRAWER.open(b.getAttribute("data-sdr-open"), b); },
-        function () { sizeDrawer = null; say("That couldn't be opened. Please try again."); });
+      var nm = text(b);
+      loadSizeDrawer().then(function () { if (window.MLILY_SIZE_DRAWER) window.MLILY_SIZE_DRAWER.show(nm); },
+        function () { sizeDrawer = null; });
     });
   }
 

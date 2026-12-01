@@ -1,47 +1,28 @@
-/* MLILY U 3.0, the size drawer (2026-12-01; pdp/size-drawer.js). The frame is the layer drawer's (pdp/layer-drawer.css). The canvas: the mattress drawn to scale,
-   standard pillows and the 5 ft 6 in sleeper photo; "All sizes" under it, a row picks that size and the canvas resizes (0.28 s; none with reduced motion).
-   No shadows: the bed is a flat light top with a hairline and an inner piping line. The canvas stays light in both themes, so its marks keep fixed dark tones. */
-.sdr__stage { --sdr-ink: #4a525a; --sdr-line: #9aa1a8; position: relative; height: 460px; margin: 24px var(--ldr-pad) 0; overflow: hidden; border-radius: 8px; background: var(--ldr-ground); }
-.sdr__bed, .sdr__pillow, .sdr__sleeper, .sdr__dim, .sdr__ghost { position: absolute; transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease; }
-.sdr.is-still .sdr__stage * { transition: none; }
-.sdr__bed { border-radius: 10px; background: #fbfaf7; border: 1px solid rgba(16, 24, 32, .16); }
-.sdr__bed::after { content: ""; position: absolute; inset: 6px; border-radius: 6px; border: 1px solid rgba(16, 24, 32, .08); }
-.sdr__pillow { border-radius: 10px; background: #ffffff; border: 1px solid rgba(16, 24, 32, .12); }
-.sdr__pillow[hidden] { display: none; }
-.sdr__sleeper { display: block; max-width: none; object-fit: contain; }
-.sdr__ghost { border: 1.5px dashed var(--sdr-line); border-radius: 10px; opacity: 0; pointer-events: none; transition-property: left, top, width, height, opacity; }
-.sdr__ghost.is-on { opacity: 1; }
-.sdr__dim { display: flex; align-items: center; justify-content: center; font: 600 13px/18px var(--sh-font); color: var(--sdr-ink); font-variant-numeric: tabular-nums; }
-.sdr__dim--w { border-inline: 1px solid var(--sdr-line); }
-.sdr__dim--w::before, .sdr__dim--l::before { content: ""; position: absolute; background: var(--sdr-line); }
-.sdr__dim--w::before { left: 0; right: 0; top: 50%; height: 1px; }
-.sdr__dim--l { border-block: 1px solid var(--sdr-line); }
-.sdr__dim--l::before { top: 0; bottom: 0; left: 50%; width: 1px; }
-.sdr__dim > span { position: relative; padding: 0 6px; background: var(--ldr-ground); white-space: nowrap; }
-.sdr__dim--l > span { writing-mode: vertical-rl; rotate: 180deg; padding: 6px 0; }
-.sdr__note { margin: 10px var(--ldr-pad) 0; }
+/* MLILY U 3.0, the size drawer: states only (2026-12-01; pdp/size-drawer.js). The drawer's look lives in Designer (classes size-drawer, size-drawer__*, on the
+   Mattresses template's "Size drawer" Modal). This file adds what Designer can't hold: the slide in and out and the dimmed page, the canvas's resize (0.28 s; none on
+   the first paint or with reduced motion), the hover outline's fade, the hidden pillow and split states, the stepping buttons at the ends and focus rings. */
+.size-drawer[open] { display: block; animation: sdr-in .34s cubic-bezier(.2, .7, .2, 1); }
+.size-drawer::backdrop { background: rgba(0, 0, 0, .66); animation: sdr-fade .26s ease; }
+.size-drawer.is-closing { animation: sdr-out .2s ease-in forwards; }
+.size-drawer.is-closing::backdrop { animation: sdr-fade-out .2s ease-in forwards; }
+@keyframes sdr-in { from { translate: calc(100% + 12px) 0; } }
+@keyframes sdr-out { to { translate: calc(100% + 12px) 0; } }
+@keyframes sdr-fade { from { opacity: 0; } }
+@keyframes sdr-fade-out { to { opacity: 0; } }
 
-.sdr__table { width: 100%; border-collapse: collapse; font: 400 15px/22px var(--sh-font); color: var(--sh-read); font-variant-numeric: tabular-nums; }
-.sdr__table th, .sdr__table td { padding: 10px 8px; border-block-end: 1px solid var(--sh-line); text-align: start; }
-.sdr__table thead th { padding-block: 0 8px; font: 600 13px/18px var(--sh-font); color: var(--sh-read); }
-.sdr__table tbody th { font-weight: 600; color: var(--sh-ink); }
-.sdr__table td:last-child, .sdr__table thead th:last-child { text-align: end; }
-.sdr__table tbody tr { cursor: pointer; }
-.sdr__table tbody tr:hover { background: var(--sh-hover); }
-.sdr__table tbody tr.is-current { background: var(--sh-current, var(--sh-hover)); }
-.sdr__table tbody tr.is-current th, .sdr__table tbody tr.is-current td { color: var(--sh-ink); font-weight: 600; }
-.sdr__pick { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: start; }
-.sdr__pick:focus-visible { outline: 2px solid var(--sh-ink); outline-offset: 3px; border-radius: 2px; }
+.size-drawer__bed, .size-drawer__pillow, .size-drawer__sleeper, .size-drawer__dim, .size-drawer__split { transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease; }
+.size-drawer__ghost { transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease, opacity .2s ease; }
+.size-drawer__ghost.is-on { opacity: 1; }
+.size-drawer.is-still .size-drawer__stage * { transition: none; }
+.size-drawer__pillow[hidden], .size-drawer__split[hidden], .size-drawer__row[hidden] { display: none; }
 
-@media (prefers-reduced-motion: reduce) { .sdr__stage * { transition: none !important; } }
-@media (max-width: 640px) {
-  .sdr__stage { height: 380px; margin-block-start: 16px; }
-  .sdr__wcol { display: none; }
-  .sdr__table { font-size: 13px; }
-  .sdr__table th, .sdr__table td { padding-inline: 4px; }
+.size-drawer__icon[aria-disabled="true"] { opacity: .35; cursor: default; background-color: transparent; }
+.size-drawer__icon:focus-visible, .size-drawer__row:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.size-drawer__title:focus { outline: none; }
+.size-drawer__cell { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .size-drawer[open] { animation: sdr-fade .15s ease; }
+  .size-drawer.is-closing { animation: sdr-fade-out .12s ease forwards; }
+  .size-drawer__stage * { transition: none !important; }
 }
-
-/* split sizes (2026-12-01): the centre line from the head (34 in on Split Head King) and its label */
-.sdr__split { position: absolute; width: 0; border-inline-start: 1.5px solid rgba(16, 24, 32, .38); transition: left .28s ease, top .28s ease, height .28s ease; }
-.sdr__split[hidden] { display: none; }
-.sdr__split-label { position: absolute; top: 100%; left: 0; translate: 6px -50%; padding: 1px 6px; border-radius: 4px; background: #fbfaf7; font: 600 12px/16px var(--sh-font); color: var(--sdr-ink); white-space: nowrap; }
