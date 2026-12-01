@@ -91,6 +91,12 @@
 .layers__feel.is-inactive { color: #c4c4c5; border-color: transparent; }
 .layers__feel.is-inactive:hover { color: #fff; }
 .layers__feel:focus-visible { outline: 2px solid #a2c2fa; outline-offset: 2px; }
+/* feel switch fade (2026-12-01, pdp.js "Layers: feel toggle"): out fast, then the new rows in, 40 ms apart; opacity only, so nothing shifts */
+.layers__feel { transition-property: border-color, color, background-color; }
+.layers__lists { transition: opacity .14s cubic-bezier(.4, 0, 1, 1); }
+.layers__lists.is-leaving { opacity: 0; }
+.layers__lists.is-entering .layers__item { animation: pdp-layers-in .36s cubic-bezier(.215, .61, .355, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes pdp-layers-in { from { opacity: 0; } }
 
 /* Photos: Swiper on the Webflow list (pdp.js adds swiper / swiper-wrapper / swiper-slide to the list's own elements) */
 .photo-strip .swiper { overflow: hidden; border-radius: 4px; cursor: grab; }
@@ -125,7 +131,8 @@
 .pdp-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo-strip__img, .photo-strip__nav, .page-more__chevron, .page-copy__more svg { transition: none; }
+  .photo-strip__img, .photo-strip__nav, .page-more__chevron, .page-copy__more svg, .layers__lists { transition: none; }
+  .layers__lists.is-entering .layers__item { animation: none; }
   .photo-strip__img:hover, .photo-strip.is-pressed .photo-strip__img { transform: none; }
 }
 

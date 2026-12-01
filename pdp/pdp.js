@@ -8,8 +8,8 @@
    3  Actions row: Find Specs / Compare open their dialogs (dialogs.js); Photos / Layers scroll to their section; keys S, C, P and L
    4  Copy page: copies the page as Markdown; its menu adds View as Markdown, Copy for my listing and opening a chat (nothing is sent to any service)
    5  Training: the checklist collapses to two rows with a fade and "Show more"; the card fires a `video-open` event (no player yet)
-   6  Photos: Swiper (endless, free drag with momentum, arrows, keyboard)
-   7  Layers: the feel toggle swaps the first feel's rows for the other feel's; a row opens the layer drawer (layer-drawer.js)
+   6  Photos: Swiper (endless, free drag with momentum, arrows, keyboard); a photo or "View all photos" opens the lightbox (lightbox.js)
+   7  Layers: the feel toggle fades the first feel's rows out and the other feel's in; a row opens the layer drawer (layer-drawer.js)
    8  Common questions: "Show all N questions" swaps the first five for the full list
    9  Pairs with: links to mlilyusa.com open in a new tab */
 (function () {
@@ -502,6 +502,34 @@
 
   /* 6 Photos ---------------------------------------------------------------------------------------------------------------------------- */
   var strip = $(".photo-strip"), track = strip && $(".photo-strip__track", strip);
+  // Photo lightbox (2026-12-01): a photo opens it at that photo, "View all photos" at the first. The photos are read here, before Swiper moves the slides:
+  // src (the full-size CMS image), a small srcset size for the thumbnail, the alt text, and data-kind (Studio / Room) where the list item carries it.
+  // pdp/lightbox.js + .css load on the first hover, focus or click.
+  var photos = strip && track ? $$(".photo-strip__item", track).map(function (it, k) {
+    var im = $("img", it); if (!im) return null;
+    it.setAttribute("data-photo-index", k);
+    var thumb = "", best = Infinity;
+    (im.getAttribute("srcset") || "").split(",").forEach(function (part) {
+      var m = /^\s*(\S+)\s+(\d+)w\s*$/.exec(part); if (m && +m[2] >= 256 && +m[2] < best) { best = +m[2]; thumb = m[1]; }
+    });
+    return { src: im.getAttribute("src"), thumb: thumb, alt: im.getAttribute("alt") || "", kind: it.getAttribute("data-kind") || "" };
+  }).filter(function (x) { return x && x.src; }) : [];
+  var lightbox = null;
+  function loadLightbox() {
+    if (!lightbox) lightbox = loadAssets("lightbox");
+    return lightbox;
+  }
+  if (strip && photos.length) {
+    var productName = text($(".product-hero__title")) || document.title;
+    $$(".photo-strip__slide, .photo-strip__all-link", strip).forEach(function (a) { a.setAttribute("aria-haspopup", "dialog"); });
+    ["pointerenter", "focusin"].forEach(function (ev) { strip.addEventListener(ev, loadLightbox, { once: true }); });
+    strip.addEventListener("click", function (e) {
+      var a = e.target.closest(".photo-strip__slide, .photo-strip__all-link"); if (!a) return;
+      e.preventDefault();
+      var it = a.closest("[data-photo-index]"), i = it ? +it.getAttribute("data-photo-index") : 0;
+      loadLightbox().then(function () { window.MLILY_LIGHTBOX.open(photos, i, { title: productName, opener: a }); });
+    });
+  }
   if (strip && track && typeof window.Swiper === "function") {
     var wrap = track.parentElement;   // the Webflow Collection List wrapper becomes the Swiper container
     wrap.classList.add("swiper");
@@ -532,16 +560,33 @@
   }
 
   /* 7 Layers: feel toggle ------------------------------------------------------------------------------------------------------------- */
-  var feelBtns = $$(".layers__feel"), firstList = $(".layers__lists .w-dyn-list:not(.layers__alt)"), altList = $(".layers__alt");
+  // The switch fades (2026-12-01, Ramir: "add some sort of opacity animation when switching between variants in the layers area"): the pressed state moves at once,
+  // the shown rows fade out (OUT_MS), then the other feel's rows fade in 40 ms apart (pdp.css: .layers__lists.is-leaving / .is-entering). Reduced motion: an instant swap.
+  var feelBtns = $$(".layers__feel"), firstList = $(".layers__lists .w-dyn-list:not(.layers__alt)"), altList = $(".layers__alt"), lists = $(".layers__lists");
   if (feelBtns.length && firstList) {
+    var OUT_MS = 140, shownFeel = -1, switching = 0;
+    [firstList, altList].forEach(function (l) { if (l) $$(".layers__item", l).forEach(function (it, k) { it.style.setProperty("--i", k); }); });
+    var show = function (i) {
+      firstList.style.display = i === 0 ? "" : "none";
+      if (altList) altList.style.display = i === 0 ? "" : "block";
+      shownFeel = i;
+    };
     var pick = function (i) {
       feelBtns.forEach(function (b, j) {
         b.classList.toggle("is-active", j === i);
         b.classList.toggle("is-inactive", j !== i);
         b.setAttribute("aria-pressed", j === i ? "true" : "false");
       });
-      firstList.style.display = i === 0 ? "" : "none";
-      if (altList) altList.style.display = i === 0 ? "" : "block";
+      if (shownFeel < 0 || !lists || reduceMotion.matches) { show(i); return; }
+      if (i === shownFeel) return;
+      var token = ++switching;
+      lists.classList.toggle("is-entering", false); lists.classList.add("is-leaving");
+      setTimeout(function () {
+        if (token !== switching) return;   // a quicker second click wins
+        show(i);
+        lists.classList.toggle("is-leaving", false); void lists.offsetWidth; lists.classList.add("is-entering");
+        setTimeout(function () { if (token === switching) lists.classList.toggle("is-entering", false); }, 900);
+      }, OUT_MS);
     };
     if (feelBtns.length < 2 || !altList) feelBtns.forEach(function (b) { b.style.display = feelBtns.length < 2 ? "none" : ""; });
     feelBtns.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
