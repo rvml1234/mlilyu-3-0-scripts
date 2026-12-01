@@ -1,0 +1,50 @@
+/* MLILY U 3.0, the feel drawer (pdp/feel-drawer.js): the prototype's "FEEL DRAWER" block (mlilyu-3-0-shell/css/layer-drawer.css). It sits on the layer drawer's
+   frame and parts (pdp/layer-drawer.css, loaded with it). No shadows; 1 px lines and tones; theme tokens through --sh-*. */
+.fdr__media { --mh: 300px; }
+.fdr__pic { display: grid; place-items: center; width: 100%; height: 100%; }
+.fdr__pic img { display: block; width: auto; max-width: 70%; max-height: 82%; height: auto; }
+.fdr__pic.ldr__pic--photo { overflow: hidden; border-radius: 8px; }
+.fdr__pic.ldr__pic--photo img { max-width: none; max-height: none; width: 100%; height: 100%; object-fit: cover; }
+.fdr__line { padding: 12px var(--ldr-pad) 0; font-weight: 600; color: var(--sh-ink); }
+
+/* where it sits on the 7-step scale: the other feels faint */
+.fdr__track { position: relative; height: 4px; margin: 34px 8px 0; border-radius: 2px; background: var(--sh-line); }
+.fdr__dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--sh-mute); opacity: .45; }
+.fdr__dot.is-current { background: var(--sh-ink); opacity: 1; }
+.fdr__dot-label { position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; font: 600 13px/18px var(--sh-font); color: var(--sh-read); white-space: nowrap; }
+.fdr__dot.is-current .fdr__dot-label { color: var(--sh-ink); }
+.fdr__scale { display: flex; justify-content: space-between; margin-top: 12px; font: 400 13px/18px var(--sh-font); color: var(--sh-read); }
+
+/* what's inside: the layers top to bottom, each a button */
+.fdr__layers { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--sh-line); }
+.fdr__layers li { border-block-end: 1px solid var(--sh-line); }
+.fdr__layer {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-areas: "in name" "in role"; column-gap: 12px; width: 100%; margin: 0; padding: 12px 8px;
+  border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; transition: background-color .15s ease;
+}
+.fdr__layer:hover { background: var(--sh-hover); }
+.fdr__layer:hover .fdr__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.fdr__in { grid-area: in; align-self: center; font: 600 15px/22px var(--sh-font); color: var(--sh-ink); font-variant-numeric: tabular-nums; }
+.fdr__name { grid-area: name; font: 600 15px/22px var(--sh-font); color: var(--sh-ink); }
+.fdr__role { grid-area: role; font: 400 13px/18px var(--sh-font); color: var(--sh-read); }
+
+/* sizes */
+.fdr__table { width: 100%; border-collapse: collapse; font: 400 15px/22px var(--sh-font); color: var(--sh-read); font-variant-numeric: tabular-nums; }
+.fdr__table th, .fdr__table td { padding: 10px 8px; border-block-end: 1px solid var(--sh-line); text-align: start; }
+.fdr__table thead th { padding-block: 0 8px; font: 600 13px/18px var(--sh-font); color: var(--sh-read); }
+.fdr__table tbody th { font-weight: 600; color: var(--sh-ink); }
+.fdr__table td:last-child, .fdr__table thead th:last-child { text-align: end; }
+
+.fdr__actions { margin: 32px var(--ldr-pad) 0; }
+.fdr__action {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--sh-control); border-radius: 4px; background: none;
+  color: var(--sh-ink); font: 600 13px/18px var(--sh-font); cursor: pointer; transition: background-color .15s ease, border-color .15s ease;
+}
+.fdr__action:hover { background: var(--sh-hover); border-color: var(--sh-control-hover, var(--sh-field)); }
+
+@media (max-width: 640px) {
+  .fdr__media { --mh: 220px; }
+  .fdr__layer { grid-template-columns: 48px minmax(0, 1fr); padding-inline: 4px; }
+  .fdr__table { font-size: 13px; }
+  .fdr__table th, .fdr__table td { padding-inline: 4px; }
+}

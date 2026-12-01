@@ -9,7 +9,8 @@
    4  Copy page: copies the page as Markdown; its menu adds View as Markdown, Copy for my listing and opening a chat (nothing is sent to any service)
    5  Training: the checklist collapses to two rows with a fade and "Show more"; the card fires a `video-open` event (no player yet)
    6  Photos: Swiper (endless, free drag with momentum, arrows, keyboard); a photo or "View all photos" opens the lightbox (lightbox.js)
-   7  Layers: the feel toggle fades the first feel's rows out and the other feel's in; a row opens the layer drawer (layer-drawer.js)
+   7  Layers: the feel toggle fades the first feel's rows out and the other feel's in; a row opens the layer drawer (layer-drawer.js);
+      7b a Firmness row opens the feel drawer (feel-drawer.js)
    8  Common questions: "Show all N questions" swaps the first five for the full list
    9  Pairs with: links to mlilyusa.com open in a new tab */
 (function () {
@@ -616,6 +617,35 @@
         drawer = null;
         say("That couldn't be opened. Please try again.");
       });
+    });
+  }
+
+  // 7b Firmness rows open the feel drawer (2026-12-01; pdp/feel-drawer.js + .css, with the layer drawer's frame, loaded the first time a row is wanted).
+  // Mattress pages only (the pillow pages' cards link to the other pillow). A layer in the feel drawer opens the layer drawer in its place, on that feel.
+  var firmRows = KIND === "mattress" ? $$(".variant-card") : [], feelDrawer = null;
+  function loadFeelDrawer() {
+    if (!feelDrawer) feelDrawer = Promise.all([loadDrawer(), loadAssets("feel-drawer")]);
+    return feelDrawer;
+  }
+  if (firmRows.length) {
+    var firmBox = firmRows[0].parentNode;
+    firmRows.forEach(function (row) { var a = $("a, button", row); if (a) { a.setAttribute("aria-haspopup", "dialog"); a.setAttribute("role", "button"); } });
+    ["pointerover", "focusin"].forEach(function (type) { firmBox.addEventListener(type, loadFeelDrawer, { once: true }); });
+    firmBox.addEventListener("click", function (e) {
+      var row = e.target.closest && e.target.closest(".variant-card");
+      if (!row) return;
+      e.preventDefault();
+      var opener = $("a, button", row) || row, i = firmRows.indexOf(row);
+      loadFeelDrawer().then(function () {
+        window.MLILY_FEEL_DRAWER.open(i, opener, {
+          openLayer: function (f, li) {
+            if (typeof pick === "function" && feelBtns[f] && feelBtns[f].getAttribute("aria-pressed") !== "true") pick(f);
+            var list = f === 0 ? firstList : altList;
+            if (list) window.MLILY_LAYER_DRAWER.open(list, li);
+          },
+          compare: function () { jump(".feels"); }
+        });
+      }, function () { feelDrawer = null; say("That couldn't be opened. Please try again."); });
     });
   }
 
