@@ -8,7 +8,7 @@
    3  Actions row: Find Specs / Compare open their dialogs (dialogs.js); Photos / Layers scroll to their section; keys S, C, P and L
    4  Copy page: copies the page as Markdown; its menu adds View as Markdown, Copy for my listing and opening a chat (nothing is sent to any service)
    5  Training: the checklist collapses to two rows with a fade and "Show more"; the card fires a `video-open` event (no player yet)
-   6  Photos: Swiper (endless, free drag with momentum, arrows, keyboard); a photo or "View all photos" opens the lightbox (lightbox.js)
+   6  Photos: Swiper (endless, free drag with momentum, arrows, keyboard); a photo or "View all photos" opens the lightbox (built in Designer; lightbox.js adds the behaviour)
    7  Layers: the feel toggle fades the first feel's rows out and the other feel's in; a row opens the layer drawer (layer-drawer.js);
       7b a Firmness row opens the feel drawer (built in Designer; feel-drawer.js adds the behaviour);
       7c a Sizes chip opens the size drawer (built in Designer; size-drawer.js adds the behaviour)
@@ -504,33 +504,21 @@
 
   /* 6 Photos ---------------------------------------------------------------------------------------------------------------------------- */
   var strip = $(".photo-strip"), track = strip && $(".photo-strip__track", strip);
-  // Photo lightbox (2026-12-01): a photo opens it at that photo, "View all photos" at the first. The photos are read here, before Swiper moves the slides:
-  // src (the full-size CMS image), a small srcset size for the thumbnail, the alt text, and data-kind (Studio / Room) from the slide link.
-  // pdp/lightbox.js + .css load on the first hover, focus or click.
-  var photos = strip && track ? $$(".photo-strip__item", track).map(function (it, k) {
-    var im = $("img", it); if (!im) return null;
-    it.setAttribute("data-photo-index", k);
-    var thumb = "", best = Infinity;
-    (im.getAttribute("srcset") || "").split(",").forEach(function (part) {
-      var m = /^\s*(\S+)\s+(\d+)w\s*$/.exec(part); if (m && +m[2] >= 256 && +m[2] < best) { best = +m[2]; thumb = m[1]; }
-    });
-    var kindEl = it.hasAttribute("data-kind") ? it : $("[data-kind]", it);   // Webflow binds data-kind (Photos > Kind) on the slide link
-    return { src: im.getAttribute("src"), thumb: thumb, alt: im.getAttribute("alt") || "", kind: kindEl ? kindEl.getAttribute("data-kind") : "" };
-  }).filter(function (x) { return x && x.src; }) : [];
-  var lightbox = null;
+  // Photo lightbox (2026-12-01). The lightbox is built in Designer (the template's "Photo lightbox" Modal, with its own thumbnails list of the same Photos); each
+  // strip photo and "View all photos" is its show link, so the browser opens it. pdp/lightbox.js + .css add the behaviour and load on the first hover, focus or
+  // click of the strip. Each photo's position is noted here, before Swiper clones the slides, so a photo opens the lightbox at that photo ("View all" at the first).
+  if (strip && track) $$(".photo-strip__item", track).forEach(function (it, k) { it.setAttribute("data-photo-index", k); });
+  var lightbox = null, lightboxEl = $("dialog[data-plb]");
   function loadLightbox() {
     if (!lightbox) lightbox = loadAssets("lightbox");
     return lightbox;
   }
-  if (strip && photos.length) {
-    var productName = text($(".product-hero__title")) || document.title;
-    $$(".photo-strip__slide, .photo-strip__all-link", strip).forEach(function (a) { a.setAttribute("aria-haspopup", "dialog"); });
+  if (strip && lightboxEl) {
     ["pointerenter", "focusin"].forEach(function (ev) { strip.addEventListener(ev, loadLightbox, { once: true }); });
     strip.addEventListener("click", function (e) {
       var a = e.target.closest(".photo-strip__slide, .photo-strip__all-link"); if (!a) return;
-      e.preventDefault();
       var it = a.closest("[data-photo-index]"), i = it ? +it.getAttribute("data-photo-index") : 0;
-      loadLightbox().then(function () { window.MLILY_LIGHTBOX.open(photos, i, { title: productName, opener: a }); });
+      loadLightbox().then(function () { if (window.MLILY_LIGHTBOX) window.MLILY_LIGHTBOX.show(i, a); }, function () { lightbox = null; });
     });
   }
   if (strip && track && typeof window.Swiper === "function") {
