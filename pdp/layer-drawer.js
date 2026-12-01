@@ -129,7 +129,7 @@
     if (first) tag.style.transition = "none";
     tag.style.top = (b.offsetTop + b.offsetHeight / 2) + "px";
     if (first) { void tag.offsetWidth; tag.style.transition = ""; }
-    ldr.querySelector("[data-ldr-cap]").textContent = "The " + ctx.name + ", top to bottom: " + r.name + " is layer " + (at + 1) + " of " + ctx.st.rows.length + ".";
+    ldr.querySelector("[data-ldr-cap]").textContent = (/^the\b/i.test(ctx.name) ? "" : "The ") + ctx.name + ", top to bottom: " + r.name + " is layer " + (at + 1) + " of " + ctx.st.rows.length + ".";
   }
   // the stack is drawn to scale, so its proportions come from the images themselves
   function sizeStack() {

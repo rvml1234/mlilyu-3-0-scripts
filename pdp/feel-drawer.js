@@ -35,11 +35,16 @@
       var f = function (k) { var el = r.querySelector('[data-sku-field="' + k + '"]'); return filled(el) ? text(el) : ""; };
       return { feel: f("feel"), size: f("size"), sku: f("sku"), msrp: f("msrp") };
     });
-    var feels = all(document, ".variant-card").map(function (card) {
+    // the Layers section's lists, one per feel (first feel, then .layers__alt): names only, no role
+    var lists = all(document, ".layers__lists > .w-dyn-list").map(function (l) { return all(l, ".layers__item .layers__name").map(text).filter(Boolean); });
+    var cards = all(document, ".variant-card");
+    var feels = cards.map(function (card, i) {
       var label = text(card.querySelector(".variant-card__title")), img = card.querySelector(".variant-card__picture");
       var col = cols.filter(function (c) { return c.head === label; })[0] || {};
       return { label: label, line: text(card.querySelector(".variant-card__desc")), pic: img && !img.classList.contains("w-dyn-bind-empty") ? img.getAttribute("src") : "",
-        alt: img ? img.getAttribute("alt") || "" : "", col: col, skus: skus.filter(function (s) { return s.feel === label; }) };
+        alt: img ? img.getAttribute("alt") || "" : "", col: col, list: lists[i] || [],
+        // a SKU with no feel belongs to the feel only when the mattress has one (The Dream)
+        skus: skus.filter(function (s) { return s.feel === label || (!s.feel && cards.length === 1); }) };
     }).filter(function (f) { return f.label; });
     return { name: name, thick: thick, build: build, feels: feels };
   }
@@ -68,6 +73,7 @@
     if (c.cover) layers.push(["Cover", c.cover, "Cover"]);
     (c.comfort || []).forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], "Comfort layer"]); });
     (c.support || []).forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], "Support core"]); });
+    if (!layers.length) f.list.forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], /\bcover$/i.test(x[1]) ? "Cover" : ""]); });
     var stats = [];
     if (c.feel) stats.push([c.feel, "Feel"]);
     if (c.sleepers) stats.push([c.sleepers, "Sleepers"]);
@@ -86,7 +92,7 @@
     }
     var inside = layers.length ? '<section class="ldr__sec" aria-labelledby="fdr-inside"><h3 class="ldr__h3" id="fdr-inside">What’s inside</h3><ol class="fdr__layers">' +
       layers.map(function (l, i) {
-        return '<li><button type="button" class="fdr__layer" data-fdr-layer="' + i + '"><span class="fdr__in">' + esc(l[0]) + '</span><span class="fdr__name">' + marks(l[1]) + '</span><span class="fdr__role">' + esc(l[2]) + "</span></button></li>";
+        return '<li><button type="button" class="fdr__layer" data-fdr-layer="' + i + '"><span class="fdr__in">' + esc(l[0]) + '</span><span class="fdr__name">' + marks(l[1]) + '</span>' + (l[2] ? '<span class="fdr__role">' + esc(l[2]) + "</span>" : "") + "</button></li>";
       }).join("") + "</ol></section>" : "";
     var table = f.skus.length ? '<section class="ldr__sec" aria-labelledby="fdr-sizes"><h3 class="ldr__h3" id="fdr-sizes">Sizes</h3><table class="fdr__table"><thead><tr><th scope="col">Size</th><th scope="col">SKU</th><th scope="col">MSRP</th></tr></thead><tbody>' +
       f.skus.map(function (r) { return '<tr><th scope="row">' + esc(r.size) + "</th><td>" + esc(r.sku) + "</td><td>" + (r.msrp ? "$" + Number(r.msrp).toLocaleString("en-US") : "") + "</td></tr>"; }).join("") +
