@@ -5,7 +5,8 @@
    mattresses the page already lists.
 
    1  Links: library routes from the 3.0 sitemap (Draft E); mattress links from each index item's data-slug
-   2  Search (top bar): a real field, "/" to focus, local results (mattresses, then pages), arrows + Enter, Esc; with window.MLILY_ALGOLIA set (site head
+   2  Search (top bar): a real field, "/" to focus, suggestions before typing (recent, this page's products, Find Specs), local results (mattresses, then pages),
+      arrows + Enter, Esc; with window.MLILY_ALGOLIA set (site head
       code), products and SKUs of every category come from Algolia (2026-12-01 test) and the pages stay local
       Under 992 px the search icon opens it as a panel under the bar
    3  Menu drawer (☰): the library nav, utilities, language, sign out; Esc, Tab stays inside, focus returns
@@ -346,7 +347,7 @@
   }
   function renderResults() {
     var q = input.value.trim().toLowerCase();
-    if (!q) { closeResults(); return; }
+    if (!q) { renderEmpty(); return; }
     var hits = INDEX.map(function (it) { return { it: it, s: score(it, q) }; }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; })
       .map(function (h) { return h.it; });
     var prods = hits.filter(function (it) { return it.kind === "product"; }).slice(0, 6), skus = [];
@@ -368,10 +369,19 @@
         });
       }, 160);
     }
-    shownHits = prods.concat(skus, pages);
-    active = shownHits.length ? 0 : -1;
+    var notes = [];
+    if (!prods.length && !skus.length && !pages.length) notes.push('No ' + (fromAlg ? "products, SKUs or pages" : "pages or " + WORDS.many) + ' match “' + esc(input.value.trim()) + "”.");
+    notes.push(fromAlg ? 'Products and SKUs: <a class="sh-results__credit" href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a>. Files and PDFs join later.'
+      : "Files and PDFs join this search later. For now it finds pages and " + WORDS.many + ".");
+    paint([[fromAlg ? "Products" : WORDS.Many, prods], ["SKUs", skus], ["Pages", pages]], notes, 0);
+  }
+  // the open list: labelled groups of options, then notes; `first` is the option highlighted on open (-1: none, so Enter on an empty field goes nowhere)
+  function paint(groups, notes, first) {
+    shownHits = [].concat.apply([], groups.map(function (g) { return g[1]; }));
+    active = shownHits.length ? first : -1;
     var n = 0, html = "";
-    function group(label, list) {
+    groups.forEach(function (g) {
+      var label = g[0], list = g[1];
       if (!list.length) return;
       html += '<div role="group" aria-label="' + label + '"><p class="sh-results__label" aria-hidden="true">' + label + "</p>";
       list.forEach(function (it) {
@@ -381,17 +391,32 @@
           '<span class="sh-option__text"><span class="sh-option__name">' + esc(it.label) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + esc(it.sub) + "</span></span></a>";
       });
       html += "</div>";
-    }
-    group(fromAlg ? "Products" : WORDS.Many, prods);
-    group("SKUs", skus);
-    group("Pages", pages);
-    if (!shownHits.length) html += '<p class="sh-results__note">No ' + (fromAlg ? "products, SKUs or pages" : "pages or " + WORDS.many) + ' match “' + esc(input.value.trim()) + "”.</p>";
-    html += fromAlg ? '<p class="sh-results__note">Products and SKUs: <a class="sh-results__credit" href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a>. Files and PDFs join later.</p>'
-      : '<p class="sh-results__note">Files and PDFs join this search later. For now it finds pages and ' + WORDS.many + ".</p>";
+    });
+    notes.forEach(function (t) { html += '<p class="sh-results__note">' + t + "</p>"; });
     results.innerHTML = html;
     results.hidden = false;
     input.setAttribute("aria-expanded", "true");
     if (active >= 0) input.setAttribute("aria-activedescendant", "sh-opt-" + active); else input.removeAttribute("aria-activedescendant");
+  }
+
+  // Empty field (2026-12-01, Ramir: "just wished it pre-showed something like most search bars when clicked on rather than show something after typed"): clicking
+  // or tabbing into the field opens suggestions before any typing. Recent: the last results opened from this search, kept in this browser ("mlilyu-search-recent",
+  // 4 shown); then this page's products (the mattresses on a mattress page, the pillows on a pillow page; the open one left out); then Find Specs. Only pages that
+  // exist on the 3.0 site. Nothing is highlighted, so Enter on an empty field does nothing; Down arrow walks the list.
+  var RECENT_KEY = "mlilyu-search-recent";
+  function recent() { try { var r = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
+  function remember(it) {
+    if (!it || it.external || !it.href) return;
+    var r = recent().filter(function (x) { return !(x.href === it.href && x.label === it.label); });
+    r.unshift({ label: it.label, sub: it.sub || "", href: it.href, icon: it.icon || "search" });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(r.slice(0, 6))); } catch (e) { /* private mode: not kept */ }
+  }
+  function renderEmpty() {
+    var here = location.pathname.replace(/\/$/, "");
+    var rec = recent().filter(function (x) { return x.href.split("?")[0] !== here; }).slice(0, 4);
+    var prods = INDEX.filter(function (it) { return it.kind === "product" && it.href !== here; }).slice(0, 7);
+    var pages = INDEX.filter(function (it) { return it.kind === "page" && it.href === "/find-specs" && here !== "/find-specs"; });
+    paint([["Recent", rec], [WORDS.Many, prods], ["Go to", pages]], [ALG ? "Search a product, SKU or UPC." : "Search a product or page."], -1);
   }
   function setActive(i) {
     var opts = $$("[data-sh-opt]", results);
@@ -408,6 +433,7 @@
   }
   function go(it) {
     if (!it) return;
+    remember(it);
     if (it.external) { window.open(it.href, "_blank", "noopener"); return; }
     closeResults(); input.value = ""; closeSearchPanel(); input.blur();
     location.href = it.href;
@@ -445,9 +471,9 @@
     results.className = "sh-results"; results.id = "sh-results"; results.hidden = true;
     results.setAttribute("role", "listbox"); results.setAttribute("aria-label", "Search results");
     searchBox.appendChild(results);
-    form.addEventListener("submit", function (e) { e.preventDefault(); go(shownHits[active] || shownHits[0]); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); go(active >= 0 ? shownHits[active] : input.value.trim() ? shownHits[0] : null); });
     input.addEventListener("input", renderResults);
-    input.addEventListener("focus", function () { if (input.value.trim()) renderResults(); });
+    input.addEventListener("focus", renderResults);   // typed results, or the suggestions when the field is empty
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); if (results.hidden) renderResults(); else setActive(active + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
