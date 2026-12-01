@@ -121,7 +121,13 @@
 
   /* ---- jumps land under the bars ------------------------------------------------------------------------------------------------------ */
   function topH() { return top.getBoundingClientRect().height || 64; }
-  function jumpOffset() { return mqIndex.matches ? topH() : topH() + 48 + 16; }   // 1100 px and under: the top bar + the 48 px PDP bar + 16
+  // From 1101 px the breadcrumb row sticks under the top bar (Webflow class page-crumbs, 2026-12-01, Ramir: "Look to have this breadcrumb sticky as well"),
+  // so jumps land under both; 1100 px and under: the top bar + the 48 px PDP bar + 16
+  function crumbsH() {
+    var c = document.querySelector(".page-crumbs");
+    return c && getComputedStyle(c).position === "sticky" ? c.getBoundingClientRect().height : 0;
+  }
+  function jumpOffset() { return mqIndex.matches ? topH() + crumbsH() : topH() + 48 + 16; }
   function jumpTo(node) {
     if (!node) return;
     window.scrollTo({ top: Math.max(0, node.getBoundingClientRect().top + window.scrollY - jumpOffset()), behavior: smooth() });
@@ -481,7 +487,8 @@
     };
     aside.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest(".side-index__section");
-      if (a) { e.preventDefault(); goSection(a.getAttribute("href").slice(1)); return; }
+      // stopPropagation: webflow.js also scrolls in-page "#" links (offset by the top bar only), which would undo the jump under the sticky breadcrumb
+      if (a) { e.preventDefault(); e.stopPropagation(); goSection(a.getAttribute("href").slice(1)); return; }
       var p = e.target.closest && e.target.closest('.side-index__product[aria-current="page"]');
       if (p) { e.preventDefault(); window.scrollTo({ top: 0, behavior: smooth() }); }
     });
