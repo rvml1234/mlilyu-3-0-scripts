@@ -16,6 +16,10 @@
   var HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, "") : "";
   var SLEEPER = { src: HERE + "img/size-sleeper.webp", tall: 66, wide: 24.97, crown: 5 };   // inches: crown to heel, across the hands, crown below the head end
   var NOMINAL = { "Twin": [38, 75], "Twin XL": [38, 80], "Full": [54, 75], "Queen": [60, 80], "King": [76, 80], "Cal King": [72, 84], "Split Head King": [76, 80], "Split King": [76, 80], "Split Cal King": [72, 84] };
+  // split sizes (2026-12-01, Ramir: "Add the split line for split head king"): inches split from the head down the centre. Split Head King: 34 in, from mlilyusa.com's
+  // WellFlex ICE Split Head King page ("divides only the top 34 inches", the lower part stays one piece). Split King / Split Cal King: the whole length.
+  var SPLIT = { "Split Head King": 34, "Split King": "all", "Split Cal King": "all" };
+  function split(d) { var v = SPLIT[d.name]; return v === "all" ? d.l : v || 0; }
   function svg(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   var ICON = { prev: svg('<path d="m15 18-6-6 6-6"/>'), next: svg('<path d="m9 18 6-6-6-6"/>'), close: svg('<path d="M18 6 6 18M6 6l12 12"/>') };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -50,6 +54,7 @@
     var gw = list.some(function (d) { return d.weight; }), mp = list.some(function (d) { return d.msrp; });
     return '<figure class="sdr__stage" data-sdr-stage><div class="sdr__ghost" data-sdr-ghost></div><div class="sdr__bed" data-sdr-bed></div>' +
       '<span class="sdr__pillow" data-sdr-pillow></span><span class="sdr__pillow" data-sdr-pillow></span>' +
+      '<span class="sdr__split" data-sdr-split hidden><span class="sdr__split-label" data-sdr-splittext></span></span>' +
       '<img class="sdr__sleeper" src="' + esc(SLEEPER.src) + '" alt="" decoding="async" data-sdr-sleeper>' +
       '<span class="sdr__dim sdr__dim--w" data-sdr-dimw><span data-sdr-wtext></span></span><span class="sdr__dim sdr__dim--l" data-sdr-diml><span data-sdr-ltext></span></span>' +
       '<figcaption class="sh-vh" data-sdr-cap></figcaption></figure>' +
@@ -82,6 +87,9 @@
       if (i < centers.length) place(ps[i], centers[i] - pw * s / 2, by + 2.5 * s, pw * s, 20 * s);
     }
     place(sdr.querySelector("[data-sdr-sleeper]"), centers[0] - SLEEPER.wide * s / 2, by + SLEEPER.crown * s, SLEEPER.wide * s, SLEEPER.tall * s);
+    var sp = split(d), sl = sdr.querySelector("[data-sdr-split]");
+    sl.hidden = !sp;
+    if (sp) { place(sl, bx + d.w * s / 2, by, 0, sp * s); sdr.querySelector("[data-sdr-splittext]").textContent = sp >= d.l ? "Split" : num(sp) + " in split"; }
     place(sdr.querySelector("[data-sdr-dimw]"), bx, by - 26, d.w * s, 18);
     place(sdr.querySelector("[data-sdr-diml]"), bx - 30, by, 18, d.l * s);
     sdr.querySelector("[data-sdr-wtext]").textContent = num(d.w) + " in";
@@ -100,7 +108,8 @@
     sdr.querySelector('[data-sdr-step="-1"]').setAttribute("aria-disabled", String(at === 0));
     sdr.querySelector('[data-sdr-step="1"]').setAttribute("aria-disabled", String(at === n - 1));
     sdr.querySelector("[data-sdr-title]").textContent = d.name;
-    sdr.querySelector("[data-sdr-meta]").innerHTML = "<span>" + num(d.w) + " × " + num(d.l) + (d.h ? " × " + num(d.h) : "") + " in</span><span>" + ftIn(d.w) + " wide</span><span>" + ftIn(d.l) + " long</span>";
+    sdr.querySelector("[data-sdr-meta]").innerHTML = "<span>" + num(d.w) + " × " + num(d.l) + (d.h ? " × " + num(d.h) : "") + " in</span><span>" + ftIn(d.w) + " wide</span><span>" + ftIn(d.l) + " long</span>" +
+      (split(d) && split(d) < d.l ? "<span>" + num(split(d)) + " in split at the head</span>" : "");
     sdr.querySelector("[data-sdr-cap]").textContent = d.name + " mattress, " + num(d.w) + " by " + num(d.l) + " inches, drawn to scale with a 5 ft 6 in sleeper.";
     [].forEach.call(sdr.querySelectorAll("[data-sdr-row]"), function (tr) {
       var on = +tr.getAttribute("data-sdr-row") === at;
