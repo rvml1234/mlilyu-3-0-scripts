@@ -167,3 +167,12 @@
 /* dark ink on a light page: no antialiasing (the banner keeps it, it stays dark) */
 .theme-light .pdp-page, .theme-light .find-specs { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 .theme-light .product-hero { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Sizes chips (2026-12-01; pdp.js 7c): on mattress pages each chip's name is a button that opens the size drawer; its ::after covers the chip */
+#sizes .facts__size:has(.facts__size-open) { position: relative; cursor: pointer; }
+.facts__size-open { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.facts__size-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.facts__size-open:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.facts__size-open:focus-visible { outline: none; }
+#sizes .facts__size:has(.facts__size-open:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+
