@@ -3,7 +3,9 @@
    loads this file with pdp/lightbox.css the first time one is opened, then calls window.MLILY_LIGHTBOX.open(photos, index, { title, opener }).
    photos: [{ src, thumb, alt, kind }] in the strip's order; kind is "Studio" or "Room" from the list item's data-kind (the Photos collection's Kind field).
    - A modal <dialog>, full screen and dark: Esc, the close button or a click on the dark space around the photo closes it; focus goes back to what opened it.
-   - Bar: the product, "Photo n of N", All / Studio / In a room with counts (only when the page has both kinds), Download (the photo shown), close.
+   - Bar: the product, "Photo n of N", All / Studio / In a room with counts (only when the page has both kinds), Download all, close.
+   - Download all (2026-12-01, Ramir: 'For the download button for the lightbox, use "download all"'): every photo listed (the filter's set when one is on) in one
+     ZIP built in the browser (no library, no server); files numbered and named from their alt text.
    - Moving: arrows, Left / Right / Home / End, the thumbnails, a swipe on touch. Photos cross-fade (out .12 s, in .2 s once the next one is decoded).
    - The page under it doesn't scroll. Reduced motion: no fades. */
 (function () {
@@ -20,7 +22,7 @@
       '<div class="plb__bar">' +
         '<div class="plb__heading"><h2 class="plb__title" id="plb-title" data-plb-title>Photos</h2><p class="plb__count" data-plb-count></p></div>' +
         '<div class="plb__filters" role="group" aria-label="Show photos" data-plb-filters hidden></div>' +
-        '<div class="plb__tools"><button type="button" class="plb__download" data-plb-download>Download</button>' +
+        '<div class="plb__tools"><button type="button" class="plb__download" data-plb-download>Download all</button>' +
           '<button type="button" class="plb__close" data-plb-close aria-label="Close photos">' + ICON.close + "</button></div>" +
       "</div>" +
       '<div class="plb__stage" data-plb-stage>' +
@@ -57,7 +59,7 @@
     filter = f;
     list = f === "all" ? all.slice() : all.filter(function (p) { return kindOf(p) === f; });
     [].forEach.call(filtersEl.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-plb-filter") === f ? "true" : "false"); });
-    renderThumbs();
+    renderThumbs(); dlLabel();
     var keep = list.indexOf(cur);
     show(keep >= 0 ? keep : 0, keep < 0);
   }
@@ -68,7 +70,6 @@
     count.textContent = "Photo " + (at + 1) + " of " + n;
     live.textContent = "Photo " + (at + 1) + " of " + n + ": " + p.alt;
     cap.textContent = p.alt;
-    dl.setAttribute("aria-label", "Download this photo: " + p.alt);
     [].forEach.call(thumbs.querySelectorAll(".plb__thumb"), function (t, k) { t.setAttribute("aria-current", k === at ? "true" : "false"); });
     var cur = thumbs.querySelector('[aria-current="true"]');
     if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest", behavior: quick ? "auto" : "smooth" });
@@ -86,24 +87,58 @@
     });
     [1, -1].forEach(function (d) { var x = list[(at + d + n) % n]; if (x) (new Image()).src = x.src; });   // the neighbours, so the next step is instant
   }
-  // Download: the CDN is another origin, so a plain link would open the photo instead of saving it; fetch it and save the blob (a new tab if that fails)
-  function fileName(p) {
-    var ext = (/\.(jpe?g|png|webp|avif)(?:\?|$)/i.exec(p.src) || [, "jpg"])[1].toLowerCase().replace("jpeg", "jpg");
-    return "mlily-" + String(p.alt || "photo").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "." + ext;
+  // Download all: fetch every photo listed (the CDN allows it) and save them as one ZIP, stored without compression (JPEGs don't shrink)
+  var CRC = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    var parts = [], central = [], offset = 0, enc = new TextEncoder(), d = new Date();
+    var time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+      var h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+      h.setUint16(10, time, true); h.setUint16(12, date, true); h.setUint32(14, crc, true); h.setUint32(18, size, true); h.setUint32(22, size, true);
+      h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, f.data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+      c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, crc, true); c.setUint32(20, size, true); c.setUint32(24, size, true);
+      c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+      central.push(new Uint8Array(c.buffer), name);
+      offset += 30 + name.length + size;
+    });
+    var csize = central.reduce(function (a, x) { return a + x.length; }, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [new Uint8Array(e.buffer)]), { type: "application/zip" });
   }
-  function download() {
-    var p = list[at]; if (!p) return;
-    fetch(p.src, { mode: "cors" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
-      var u = URL.createObjectURL(b), a = document.createElement("a");
-      a.href = u; a.download = fileName(p); document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-    }).catch(function () { window.open(p.src, "_blank", "noopener"); });
+  function slug(t) { return String(t || "photo").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function dlLabel() { dl.setAttribute("aria-label", "Download all " + list.length + " photos" + (filter === "all" ? "" : filter === "studio" ? " (studio)" : " (in a room)") + " as a ZIP"); }
+  var zipName = "photos";
+  function downloadAll() {
+    var items = list.slice();
+    if (!items.length || dl.disabled) return;
+    dl.disabled = true; dl.textContent = "Preparing…";
+    Promise.all(items.map(function (p) { return fetch(p.src, { mode: "cors" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); }))
+      .then(function (bufs) {
+        var blob = zip(items.map(function (p, k) {
+          var ext = (/\.(jpe?g|png|webp|avif)(?:\?|$)/i.exec(p.src) || [, "jpg"])[1].toLowerCase().replace("jpeg", "jpg");
+          return { name: (k + 1 < 10 ? "0" : "") + (k + 1) + "-" + slug(p.alt) + "." + ext, data: new Uint8Array(bufs[k]) };
+        }));
+        var u = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = u; a.download = "mlily-" + zipName + (filter === "all" ? "" : "-" + (filter === "studio" ? "studio" : "in-a-room")) + "-photos.zip";
+        document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+        live.textContent = "Downloading " + items.length + " photos as a ZIP";
+        dl.textContent = "Download all";
+      })
+      .catch(function () { dl.textContent = "Couldn’t download"; live.textContent = "The photos couldn’t be downloaded"; setTimeout(function () { dl.textContent = "Download all"; }, 2400); })
+      .then(function () { dl.disabled = false; });
   }
 
   el.addEventListener("click", function (e) {
     var t = e.target, f, th;
     if (t.closest("[data-plb-close]")) el.close();
-    else if (t.closest("[data-plb-download]")) download();
+    else if (t.closest("[data-plb-download]")) downloadAll();
     else if (t.closest("[data-plb-prev]")) show(at - 1);
     else if (t.closest("[data-plb-next]")) show(at + 1);
     else if ((f = t.closest("[data-plb-filter]"))) { if (f.getAttribute("aria-pressed") !== "true") setFilter(f.getAttribute("data-plb-filter")); }
@@ -146,7 +181,8 @@
       opts = opts || {};
       all = photos.slice(); filter = "all"; list = all.slice();
       title.textContent = opts.title || "Photos";
-      renderFilters(); renderThumbs();
+      zipName = slug(opts.title || "photos");
+      renderFilters(); renderThumbs(); dlLabel();
       img.removeAttribute("src"); img.classList.toggle("is-out", false);
       opener = opts.opener || document.activeElement;
       document.documentElement.classList.add("is-plb-open");
