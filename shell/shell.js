@@ -5,7 +5,8 @@
    mattresses the page already lists.
 
    1  Links: library routes from the 3.0 sitemap (Draft E); mattress links from each index item's data-slug
-   2  Search (top bar): a real field, "/" to focus, local results (mattresses, then pages), arrows + Enter, Esc
+   2  Search (top bar): a real field, "/" to focus, local results (mattresses, then pages), arrows + Enter, Esc; with window.MLILY_ALGOLIA set (site head
+      code), products and SKUs of every category come from Algolia (2026-12-01 test) and the pages stay local
       Under 992 px the search icon opens it as a panel under the bar
    3  Menu drawer (☰): the library nav, utilities, language, sign out; Esc, Tab stays inside, focus returns
    4  Account menu: arrows, Home / End, Esc
@@ -311,6 +312,31 @@
     NAV.utilities.forEach(function (u) { INDEX.push({ kind: "page", label: u.label, sub: u.external ? "Opens in a new tab" : "MLILY U", href: u.href, icon: u.icon, words: u.job || "", external: !!u.external }); });
   })();
   var active = -1, shownHits = [];
+
+  // Algolia (2026-12-01 test, Ramir: "Let's start the Algolia test on the top search"). When the page sets window.MLILY_ALGOLIA = { appId, searchKey, index } (the
+  // site's head code; the search-only key, which is public by design), products and SKUs of every category come from the Algolia index built by
+  // tools/build-algolia-records.py (SKU and UPC, typo tolerance), and the pages stay local. To keep inside the free plan's monthly searches: 2 characters or
+  // more, 160 ms after the last key, each query asked once per visit, the previous request cancelled. Any failure (a wrong key, no network) hands the rest of
+  // the visit back to the local search. The free plan asks for "Search by Algolia" with the results.
+  var ALG = window.MLILY_ALGOLIA && window.MLILY_ALGOLIA.appId && window.MLILY_ALGOLIA.searchKey ? window.MLILY_ALGOLIA : null;
+  var algCache = {}, algTimer = 0, algCtl = null;
+  function algFetch(q) {
+    if (algCache[q]) return Promise.resolve(algCache[q]);
+    if (algCtl) algCtl.abort();
+    algCtl = window.AbortController ? new AbortController() : null;
+    // the keys go in the address, as Algolia's own clients send them, so the browser makes one plain request (no preflight)
+    var url = "https://" + ALG.appId + "-dsn.algolia.net/1/indexes/" + encodeURIComponent(ALG.index || "mlilyu_3_0") + "/query" +
+      "?x-algolia-application-id=" + encodeURIComponent(ALG.appId) + "&x-algolia-api-key=" + encodeURIComponent(ALG.searchKey);
+    return fetch(url, { method: "POST", body: JSON.stringify({ query: q, hitsPerPage: 12 }), signal: algCtl ? algCtl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("Algolia " + r.status); return r.json(); })
+      .then(function (d) { algCache[q] = d.hits || []; return algCache[q]; });
+  }
+  function algItem(h) {
+    var price = h.msrp != null ? "$" + Number(h.msrp).toLocaleString("en-US") : "";
+    if (h.type === "sku") return { kind: "sku", label: h.sku, sub: [h.name, h.feel, h.size, h.color, price].filter(Boolean).join(" · "), href: h.url, icon: "specs" };
+    var count = h.skuCount ? h.skuCount + (h.skuCount === 1 ? " SKU" : " SKUs") : "";
+    return { kind: "product", label: h.name, sub: [h.kind, h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products" };
+  }
   function score(it, q) {
     var l = it.label.toLowerCase(), w = (it.sub + " " + it.words).toLowerCase();
     if (l.indexOf(q) === 0) return 3;
@@ -321,27 +347,47 @@
   function renderResults() {
     var q = input.value.trim().toLowerCase();
     if (!q) { closeResults(); return; }
-    var hits = INDEX.map(function (it) { return { it: it, s: score(it, q) }; }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; });
-    var prods = hits.filter(function (h) { return h.it.kind === "product"; }).slice(0, 6);
-    var pages = hits.filter(function (h) { return h.it.kind === "page"; }).slice(0, 6);
-    shownHits = prods.concat(pages).map(function (h) { return h.it; });
+    var hits = INDEX.map(function (it) { return { it: it, s: score(it, q) }; }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; })
+      .map(function (h) { return h.it; });
+    var prods = hits.filter(function (it) { return it.kind === "product"; }).slice(0, 6), skus = [];
+    var pages = hits.filter(function (it) { return it.kind === "page"; }).slice(0, 6);
+    var fromAlg = !!(ALG && q.length >= 2 && algCache[q]);
+    if (fromAlg) {
+      var ah = algCache[q].map(algItem);
+      prods = ah.filter(function (it) { return it.kind === "product"; }).slice(0, 5);
+      skus = ah.filter(function (it) { return it.kind === "sku"; }).slice(0, 5);
+      pages = pages.slice(0, 4);
+    } else if (ALG && q.length >= 2) {
+      // local results now; Algolia's replace them when they arrive, if the field still says the same
+      clearTimeout(algTimer);
+      algTimer = setTimeout(function () {
+        algFetch(q).then(function () { if (input.value.trim().toLowerCase() === q && document.activeElement === input) renderResults(); }, function (err) {
+          if (err && err.name === "AbortError") return;
+          ALG = null;
+          if (window.console) console.warn("Search: Algolia unavailable, using the local search.", err);
+        });
+      }, 160);
+    }
+    shownHits = prods.concat(skus, pages);
     active = shownHits.length ? 0 : -1;
     var n = 0, html = "";
     function group(label, list) {
       if (!list.length) return;
       html += '<div role="group" aria-label="' + label + '"><p class="sh-results__label" aria-hidden="true">' + label + "</p>";
-      list.forEach(function (h) {
-        var it = h.it, i = n++;
+      list.forEach(function (it) {
+        var i = n++;
         html += '<a class="sh-option' + (i === active ? " is-active" : "") + '" role="option" id="sh-opt-' + i + '" aria-selected="' + (i === active) + '" href="' + esc(it.href) + '"' +
           (it.external ? ' target="_blank" rel="noopener"' : "") + ' data-sh-opt="' + i + '" tabindex="-1">' + icon(it.icon) +
           '<span class="sh-option__text"><span class="sh-option__name">' + esc(it.label) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + esc(it.sub) + "</span></span></a>";
       });
       html += "</div>";
     }
-    group(WORDS.Many, prods);
+    group(fromAlg ? "Products" : WORDS.Many, prods);
+    group("SKUs", skus);
     group("Pages", pages);
-    if (!shownHits.length) html += '<p class="sh-results__note">No pages or ' + WORDS.many + ' match “' + esc(input.value.trim()) + "”.</p>";
-    html += '<p class="sh-results__note">Files and PDFs join this search later. For now it finds pages and ' + WORDS.many + ".</p>";
+    if (!shownHits.length) html += '<p class="sh-results__note">No ' + (fromAlg ? "products, SKUs or pages" : "pages or " + WORDS.many) + ' match “' + esc(input.value.trim()) + "”.</p>";
+    html += fromAlg ? '<p class="sh-results__note">Products and SKUs: <a class="sh-results__credit" href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a>. Files and PDFs join later.</p>'
+      : '<p class="sh-results__note">Files and PDFs join this search later. For now it finds pages and ' + WORDS.many + ".</p>";
     results.innerHTML = html;
     results.hidden = false;
     input.setAttribute("aria-expanded", "true");

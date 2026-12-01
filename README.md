@@ -61,6 +61,7 @@ prototype (mlilyu-3-0-shell: js/shell.js, js/side-index.js, data/nav.js). Webflo
 
 - Links: library routes from the 3.0 sitemap (Draft E: /library, /library/products ...); each mattress link from the index item's `data-slug`
 - Search: a real field in place of the placeholder, "/" to focus, local results (mattresses, then pages), arrows + Enter, Esc.
+  Algolia test (2026-12-01): with `window.MLILY_ALGOLIA` set in the site head code, products and SKUs of every category come from Algolia and the pages stay local; see `algolia/README.md`.
   Under 992 px the search icon opens it as a panel under the bar.
 - Menu drawer (☰), account menu, tooltips on the icon buttons
 - Theme button: pressed state and saved choice only (the light theme isn't built in Webflow yet)

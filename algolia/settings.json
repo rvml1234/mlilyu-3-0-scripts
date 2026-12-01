@@ -1,0 +1,50 @@
+{
+  "searchableAttributes": [
+    "unordered(name)",
+    "unordered(alias)",
+    "sku",
+    "upc",
+    "unordered(feel)",
+    "unordered(size)",
+    "unordered(color)",
+    "unordered(category)",
+    "unordered(kind)",
+    "unordered(meta)",
+    "unordered(title)"
+  ],
+  "attributesForFaceting": [
+    "filterOnly(type)",
+    "filterOnly(category)"
+  ],
+  "customRanking": [
+    "asc(typeRank)"
+  ],
+  "disableTypoToleranceOnAttributes": [
+    "sku",
+    "upc"
+  ],
+  "attributesToRetrieve": [
+    "type",
+    "category",
+    "kind",
+    "name",
+    "alias",
+    "meta",
+    "feel",
+    "size",
+    "color",
+    "sku",
+    "upc",
+    "msrp",
+    "skuCount",
+    "url",
+    "image"
+  ],
+  "attributesToHighlight": [
+    "name",
+    "sku",
+    "upc"
+  ],
+  "ignorePlurals": true,
+  "hitsPerPage": 8
+}

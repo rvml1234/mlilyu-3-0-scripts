@@ -184,3 +184,8 @@ html[data-theme="dark"] [data-sh-theme] .is-sun { display: block; }
 /* the logo in the light theme: Webflow's Shell top bar has a second (blue mark, ink "University") image of each, with the is-light combo (hidden by default) */
 .theme-light .sh-home__mark-img:not(.is-light), .theme-light .sh-home__word:not(.is-light) { display: none; }
 .theme-light .sh-home__mark-img.is-light, .theme-light .sh-home__word.is-light { display: block; }
+
+/* Algolia test (2026-12-01; shell.js "Algolia"): the "Search by Algolia" credit in the results note */
+.sh-results__credit { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sh-results__credit:hover { color: var(--sh-ink); }
+
