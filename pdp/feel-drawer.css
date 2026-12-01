@@ -48,3 +48,12 @@
   .fdr__table { font-size: 13px; }
   .fdr__table th, .fdr__table td { padding-inline: 4px; }
 }
+
+/* Facts in place (2026-12-01; Ramir picked B over spec rows): "Best for" under the line, the feel word under "Where it sits", the layer count beside "What's inside". */
+.fdr__fit { margin: 12px var(--ldr-pad) 0; font: 400 15px/24px var(--sh-font); color: var(--sh-read); }
+.fdr__fit strong { font-weight: 600; color: var(--sh-ink); }
+.fdr__value { margin: -4px 0 0; font: 600 15px/22px var(--sh-font); color: var(--sh-ink); }
+.fdr__count { margin-inline-start: 8px; font: 400 13px/20px var(--sh-font); color: var(--sh-read); }
+@media (max-width: 640px) {
+  .fdr__count { display: block; margin: 2px 0 0; }
+}

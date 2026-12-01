@@ -24,8 +24,11 @@
   var page = null;
   function readPage() {
     var name = text(document.querySelector(".product-hero__title"));
-    var thick = ""; all(document, ".facts__cell").forEach(function (c) { var t = text(c); if (/^Thickness\b/.test(t)) thick = t.replace(/^Thickness\s*/, "").replace(/\s*in$/, "”"); });
-    var build = ""; all(document, ".facts__cell").forEach(function (c) { var t = text(c); if (/^Build\b/.test(t)) build = t.replace(/^Build\s*/, ""); });
+    // At a glance: each cell is .facts__label + .facts__value (Thickness's value is .facts__number + .facts__unit)
+    var cell = function (label) { return all(document, ".facts__cell").filter(function (c) { return text(c.querySelector(".facts__label")) === label; })[0]; };
+    var t = cell("Thickness"), b = cell("Build");
+    var thick = t && filled(t.querySelector(".facts__number")) ? text(t.querySelector(".facts__number")) + "”" : "";
+    var build = b ? text(b.querySelector(".facts__value")) : "";
     var cols = all(document, ".feels__col").map(function (col) {
       var cells = all(col, ".feels__cell");
       var items = function (c) { return c ? all(c, ".feels__item").map(text).filter(Boolean) : []; };
@@ -67,6 +70,10 @@
         '<button type="button" class="ldr__icon" data-fdr-step="1" aria-label="Next feel" aria-disabled="' + (at === n - 1) + '">' + ICON.next + "</button>" : "") +
       '<button type="button" class="ldr__icon" data-fdr-close aria-label="Close">' + ICON.close + "</button></div>";
   }
+  // "Back and combination" -> "back and combination sleepers"; "Side sleepers" stays
+  function sleepers(s) { s = s.charAt(0).toLowerCase() + s.slice(1); return /sleepers$/.test(s) ? s : s + " sleepers"; }
+  // Facts in place (2026-12-01, Ramir picked "B: facts in place"; the boxed stats were "not a fan of this area here"): no stats box. "Best for … sleepers" under
+  // the line, the feel word under "Where it sits", the layer count beside "What's inside", the height in the meta line.
   function body() {
     var f = page.feels[at], c = f.col, last = STEPS.length - 1;
     var layers = [];
@@ -74,14 +81,11 @@
     (c.comfort || []).forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], "Comfort layer"]); });
     (c.support || []).forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], "Support core"]); });
     if (!layers.length) f.list.forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], /\bcover$/i.test(x[1]) ? "Cover" : ""]); });
-    var stats = [];
-    if (c.feel) stats.push([c.feel, "Feel"]);
-    if (c.sleepers) stats.push([c.sleepers, "Sleepers"]);
-    if (layers.length) stats.push([String(layers.filter(function (l) { return l[2] !== "Cover"; }).length), "Layers under the cover"]);
-    if (page.thick) stats.push([page.thick, "Height"]);
+    var under = layers.filter(function (l) { return l[2] !== "Cover"; }).length;
+    var fit = c.sleepers ? '<p class="fdr__fit">Best for <strong>' + esc(sleepers(c.sleepers)) + "</strong></p>" : "";
     var me = stepOf(c.feel), scale = "";
     if (me != null) {
-      scale = '<section class="ldr__sec" aria-labelledby="fdr-scale"><h3 class="ldr__h3" id="fdr-scale">Where it sits</h3>' +
+      scale = '<section class="ldr__sec" aria-labelledby="fdr-scale"><h3 class="ldr__h3" id="fdr-scale">Where it sits</h3><p class="fdr__value">' + esc(c.feel) + "</p>" +
         '<div class="fdr__track" role="img" aria-label="' + esc(f.label + ": " + c.feel + " on MLILY’s 7-step scale, from " + STEPS[0] + " to " + STEPS[last]) + '">' +
         page.feels.map(function (g, k) {
           var s = stepOf(g.col.feel); if (s == null) return "";
@@ -90,7 +94,7 @@
         '<div class="fdr__scale" aria-hidden="true"><span>' + STEPS[0] + "</span><span>" + STEPS[Math.round(last / 2)] + "</span><span>" + STEPS[last] + "</span></div>" +
         '<p class="ldr__small">MLILY’s 7-step feel scale, Mattress Summary p.31.</p></section>';
     }
-    var inside = layers.length ? '<section class="ldr__sec" aria-labelledby="fdr-inside"><h3 class="ldr__h3" id="fdr-inside">What’s inside</h3><ol class="fdr__layers">' +
+    var inside = layers.length ? '<section class="ldr__sec" aria-labelledby="fdr-inside"><h3 class="ldr__h3" id="fdr-inside">What’s inside <span class="fdr__count">' + under + (under === 1 ? " layer" : " layers") + ' under the cover</span></h3><ol class="fdr__layers">' +
       layers.map(function (l, i) {
         return '<li><button type="button" class="fdr__layer" data-fdr-layer="' + i + '"><span class="fdr__in">' + esc(l[0]) + '</span><span class="fdr__name">' + marks(l[1]) + '</span>' + (l[2] ? '<span class="fdr__role">' + esc(l[2]) + "</span>" : "") + "</button></li>";
       }).join("") + "</ol></section>" : "";
@@ -99,9 +103,9 @@
       '</tbody></table><p class="ldr__small">Price Book 2026 MSRP.</p></section>' : "";
     var actions = page.feels.length > 1 && hooks.compare ? '<div class="fdr__actions"><button type="button" class="fdr__action" data-fdr-compare>Compare the feels</button></div>' : "";
     return '<figure class="ldr__media fdr__media"><span class="fdr__pic">' + (f.pic ? '<img src="' + esc(f.pic) + '" alt="" decoding="async">' : "") + '</span><figcaption class="sh-vh">' + esc(f.alt || page.name + " " + f.label) + "</figcaption></figure>" +
-      '<header class="ldr__head"><h2 class="ldr__title" id="fdr-title" tabindex="-1">' + esc(f.label) + '</h2><p class="ldr__meta"><span>' + esc(page.name) + "</span>" + (page.build ? "<span>" + esc(page.build) + "</span>" : "") + "</p></header>" +
+      '<header class="ldr__head"><h2 class="ldr__title" id="fdr-title" tabindex="-1">' + esc(f.label) + '</h2><p class="ldr__meta"><span>' + esc(page.name) + "</span>" + (page.build ? "<span>" + esc(page.build) + "</span>" : "") + (page.thick ? "<span>" + esc(page.thick) + " tall</span>" : "") + "</p></header>" +
       (f.line ? '<p class="ldr__text fdr__line">' + marks(f.line) + "</p>" : "") +
-      (stats.length ? '<dl class="ldr__stats">' + stats.map(function (s) { return '<div class="ldr__stat"><dt>' + esc(s[1]) + "</dt><dd>" + esc(s[0]) + "</dd></div>"; }).join("") + "</dl>" : "") +
+      fit +
       scale + inside + table + actions;
   }
   function render() { fdr.innerHTML = bar() + '<div class="ldr__scroll" data-fdr-scroll>' + body() + '</div><p class="sh-vh" aria-live="polite" data-fdr-live></p>'; }
