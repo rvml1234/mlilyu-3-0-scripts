@@ -1,56 +1,29 @@
-/* MLILY U 3.0, the feel drawer on mattress pages (2026-12-01, Ramir: "do something with this, like having a modal or something pop up when clicking on the
-   variant"). The prototype's feel drawer (mlilyu-3-0-shell: "feel drawer" in js/product-page.js), reading the Webflow page: no second copy of any data.
-   - A Firmness row (.variant-card) opens it. It is the layer drawer's frame (pdp/layer-drawer.css, loaded with it by pdp.js): it slides in from the right over the
-     dimmed page; Esc, the dimmed page and the close button shut it; focus goes back to the row. "Feel n of N", previous / next and the arrow keys step.
-   - Read from the page: the row (stack picture, name, one line), Compare the feels (feel, sleepers, comfort layers, support, cover), the hidden SKU list
-     ([data-pdp-skus]: size, SKU, MSRP for that feel), At a glance (thickness). The 7-step scale position comes from the feel word (MLILY's scale, Mattress
-     Summary p.31).
-   - A layer opens the layer drawer in this drawer's place (never on top): pdp.js passes openLayer(feelIndex, layerIndex).
-   pdp.js loads this file with pdp/feel-drawer.css and pdp/layer-drawer.* the first time a row is hovered, focused or clicked, then calls
-   window.MLILY_FEEL_DRAWER.open(index, opener, { openLayer, compare }). */
+/* MLILY U 3.0, the feel drawer on mattress pages: behaviour only (2026-12-01, Ramir: "Yes, feel drawer", then "i'll go with the best suggestion": fully native).
+   The drawer is built in Designer on the Mattresses template: a native Modal ("Feel drawer", class drawer) with the shared drawer bar and a Collection List of
+   the mattress's Mattress Feels (filter Mattress = Current Mattress), one panel per feel: the stack picture, the label, mattress name, build and height (through the
+   feel's Mattress reference), the card line, Sleep positions, the Feel word, and two nested lists from the feel's own multi-reference fields: Layer rows (thickness,
+   Layer name, Layer kind) and SKUs (size, SKU, MSRP). Each Firmness row (.variant-card) is the Modal's show link. This file adds:
+   - which feel: the row's position picks the panel (is-current); "Feel n of N", previous / next (aria-disabled at the ends) and the arrow keys step.
+   - the words that need a rule: "Best for back and stomach sleepers", "3 layers under the cover", MSRP "$1,999", the inch mark only where a layer has a thickness,
+     and sections with nothing in them (a feel without a picture, layers or SKUs; Compare with one feel) hidden.
+   - where it sits: one dot per feel on MLILY's 7-step scale (Mattress Summary p.31), placed from the Feel word ("Between Medium and Medium plush" sits half way).
+   - a layer opens the layer drawer in this drawer's place (never on top); Compare the feels jumps to that section. pdp.js passes both as hooks.
+   - closing: the close button, Esc and the dimmed page slide it out (pdp.css "Drawers"); focus goes back to the row of the feel last shown. The page doesn't
+     scroll behind it.
+   pdp.js loads this file (with pdp/feel-drawer.css and the layer drawer) the first time a row is hovered, focused or clicked, and calls
+   window.MLILY_FEEL_DRAWER.show(index, hooks). */
 (function () {
   "use strict";
+  var dlg = document.querySelector("dialog[data-fdr]");
+  if (!dlg) return;
   var STEPS = ["Extra firm", "Firm", "Medium firm", "Medium", "Medium plush", "Plush", "Luxury plush"];
-  function svg(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
-  var ICON = { prev: svg('<path d="m15 18-6-6 6-6"/>'), next: svg('<path d="m9 18 6-6-6-6"/>'), close: svg('<path d="M18 6 6 18M6 6l12 12"/>') };
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function marks(s) { return esc(s).replace(/®/g, '<span class="reg-mark">®</span>'); }
-  function all(root, sel) { return [].slice.call((root || document).querySelectorAll(sel)); }
-  function text(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
-  function filled(el) { return !!el && text(el) !== "" && !el.classList.contains("w-dyn-bind-empty"); }
+  function $(sel, root) { return (root || dlg).querySelector(sel); }
+  function $$(sel, root) { return [].slice.call((root || dlg).querySelectorAll(sel)); }
+  function txt(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function empty(el) { return !el || el.classList.contains("w-dyn-bind-empty") || !txt(el) && el.tagName !== "IMG"; }
+  function hide(el, yes) { if (el) el.style.display = yes ? "none" : ""; }
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // the page, once: the feels in the rows' order, with what Compare the feels and the SKU list say about each
-  var page = null;
-  function readPage() {
-    var name = text(document.querySelector(".product-hero__title"));
-    // At a glance: each cell is .facts__label + .facts__value (Thickness's value is .facts__number + .facts__unit)
-    var cell = function (label) { return all(document, ".facts__cell").filter(function (c) { return text(c.querySelector(".facts__label")) === label; })[0]; };
-    var t = cell("Thickness"), b = cell("Build");
-    var thick = t && filled(t.querySelector(".facts__number")) ? text(t.querySelector(".facts__number")) + "”" : "";
-    var build = b ? text(b.querySelector(".facts__value")) : "";
-    var cols = all(document, ".feels__col").map(function (col) {
-      var cells = all(col, ".feels__cell");
-      var items = function (c) { return c ? all(c, ".feels__item").map(text).filter(Boolean) : []; };
-      return { head: text(col.querySelector(".feels__head")), feel: text(cells[0]), sleepers: text(cells[1]), comfort: items(cells[2]), support: items(cells[3]), cover: text(cells[4]) };
-    });
-    var skus = all(document, "[data-pdp-skus] [data-product]").map(function (r) {
-      var f = function (k) { var el = r.querySelector('[data-sku-field="' + k + '"]'); return filled(el) ? text(el) : ""; };
-      return { feel: f("feel"), size: f("size"), sku: f("sku"), msrp: f("msrp") };
-    });
-    // the Layers section's lists, one per feel (first feel, then .layers__alt): names only, no role
-    var lists = all(document, ".layers__lists > .w-dyn-list").map(function (l) { return all(l, ".layers__item .layers__name").map(text).filter(Boolean); });
-    var cards = all(document, ".variant-card");
-    var feels = cards.map(function (card, i) {
-      var label = text(card.querySelector(".variant-card__title")), img = card.querySelector(".variant-card__picture");
-      var col = cols.filter(function (c) { return c.head === label; })[0] || {};
-      return { label: label, line: text(card.querySelector(".variant-card__desc")), pic: img && !img.classList.contains("w-dyn-bind-empty") ? img.getAttribute("src") : "",
-        alt: img ? img.getAttribute("alt") || "" : "", col: col, list: lists[i] || [],
-        // a SKU with no feel belongs to the feel only when the mattress has one (The Dream)
-        skus: skus.filter(function (s) { return s.feel === label || (!s.feel && cards.length === 1); }) };
-    }).filter(function (f) { return f.label; });
-    return { name: name, thick: thick, build: build, feels: feels };
-  }
   // "Medium" -> 3; "Between Medium and Medium plush" -> 3.5
   function stepOf(word) {
     var w = (word || "").toLowerCase(), i = STEPS.map(function (s) { return s.toLowerCase(); }).indexOf(w);
@@ -59,137 +32,156 @@
     if (m) { var a = stepOf(m[1]), b = stepOf(m[2]); if (a != null && b != null) return (a + b) / 2; }
     return null;
   }
-  // "1.5” Copper Gel ..." -> ["1.5”", "Copper Gel ..."]
-  function splitIn(s) { var m = /^([\d.]+[”"])\s*(.+)$/.exec(s); return m ? [m[1], m[2]] : ["", s]; }
-
-  var fdr = null, at = 0, opener = null, hooks = {};
-  function bar() {
-    var n = page.feels.length;
-    return '<div class="ldr__bar"><p class="ldr__crumb"><span>Feel ' + (at + 1) + " of " + n + '</span><span class="ldr__ctx">' + esc(page.name) + "</span></p>" +
-      (n > 1 ? '<button type="button" class="ldr__icon" data-fdr-step="-1" aria-label="Previous feel" aria-disabled="' + (at === 0) + '">' + ICON.prev + "</button>" +
-        '<button type="button" class="ldr__icon" data-fdr-step="1" aria-label="Next feel" aria-disabled="' + (at === n - 1) + '">' + ICON.next + "</button>" : "") +
-      '<button type="button" class="ldr__icon" data-fdr-close aria-label="Close">' + ICON.close + "</button></div>";
-  }
-  // "Back and combination" -> "back and combination sleepers"; "Side sleepers" stays
+  // "Back and combination" -> "back and combination sleepers"; "Side sleepers" -> "side sleepers"
   function sleepers(s) { s = s.charAt(0).toLowerCase() + s.slice(1); return /sleepers$/.test(s) ? s : s + " sleepers"; }
-  // Facts in place (2026-12-01, Ramir picked "B: facts in place"; the boxed stats were "not a fan of this area here"): no stats box. "Best for … sleepers" under
-  // the line, the feel word under "Where it sits", the layer count beside "What's inside", the height in the meta line.
-  function body() {
-    var f = page.feels[at], c = f.col, last = STEPS.length - 1;
-    var layers = [];
-    if (c.cover) layers.push(["Cover", c.cover, "Cover"]);
-    (c.comfort || []).forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], "Comfort layer"]); });
-    (c.support || []).forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], "Support core"]); });
-    if (!layers.length) f.list.forEach(function (s) { var x = splitIn(s); layers.push([x[0], x[1], /\bcover$/i.test(x[1]) ? "Cover" : ""]); });
-    var under = layers.filter(function (l) { return l[2] !== "Cover"; }).length;
-    var fit = c.sleepers ? '<p class="fdr__fit">Best for <strong>' + esc(sleepers(c.sleepers)) + "</strong></p>" : "";
-    var me = stepOf(c.feel), scale = "";
-    if (me != null) {
-      scale = '<section class="ldr__sec" aria-labelledby="fdr-scale"><h3 class="ldr__h3" id="fdr-scale">Where it sits</h3><p class="fdr__value">' + esc(c.feel) + "</p>" +
-        '<div class="fdr__track" role="img" aria-label="' + esc(f.label + ": " + c.feel + " on MLILY’s 7-step scale, from " + STEPS[0] + " to " + STEPS[last]) + '">' +
-        page.feels.map(function (g, k) {
-          var s = stepOf(g.col.feel); if (s == null) return "";
-          return '<span class="fdr__dot' + (k === at ? " is-current" : "") + '" style="left:' + (s / last * 100) + '%"><span class="fdr__dot-label">' + esc(g.label.split(" ")[0]) + "</span></span>";
-        }).join("") + "</div>" +
-        '<div class="fdr__scale" aria-hidden="true"><span>' + STEPS[0] + "</span><span>" + STEPS[Math.round(last / 2)] + "</span><span>" + STEPS[last] + "</span></div>" +
-        '<p class="ldr__small">MLILY’s 7-step feel scale, Mattress Summary p.31.</p></section>';
+
+  var panels = $$("[data-fdr-panel]");
+  if (!panels.length) return;
+  var last = STEPS.length - 1;
+  var feels = panels.map(function (p) { return { label: txt($("[data-fdr-title]", p)), step: empty($("[data-fdr-feel]", p)) ? null : stepOf(txt($("[data-fdr-feel]", p))) }; });
+
+  // each panel once: the words, the empty sections, the scale dots
+  panels.forEach(function (p, k) {
+    var pic = $("[data-fdr-pic]", p);
+    hide($("[data-fdr-media]", p), !pic || pic.classList.contains("w-dyn-bind-empty") || !pic.getAttribute("src"));
+    hide($("[data-fdr-line]", p), empty($("[data-fdr-line]", p)));
+    var sl = $("[data-fdr-sleepers]", p);
+    if (empty(sl)) hide($("[data-fdr-fit]", p), true); else sl.textContent = sleepers(txt(sl));
+    $$("[data-fdr-meta] > *", p).forEach(function (m) { hide(m, !txt(m) || !!m.querySelector(".w-dyn-bind-empty") || m.classList.contains("w-dyn-bind-empty")); });
+
+    // where it sits
+    var where = $("[data-fdr-where]", p), track = $("[data-fdr-track]", p);
+    if (feels[k].step == null || !track) hide(where, true);
+    else {
+      track.setAttribute("role", "img");
+      track.setAttribute("aria-label", feels[k].label + ": " + txt($("[data-fdr-feel]", p)) + " on MLILY’s 7-step scale, from " + STEPS[0] + " to " + STEPS[last]);
+      track.innerHTML = "";
+      feels.forEach(function (f, j) {
+        if (f.step == null) return;
+        var dot = document.createElement("span"), lab = document.createElement("span");
+        dot.className = "feel-drawer__dot" + (j === k ? " is-current" : "");
+        dot.style.left = (f.step / last * 100) + "%";
+        lab.className = "feel-drawer__dot-label";
+        lab.textContent = f.label.split(" ")[0];
+        dot.appendChild(lab);
+        track.appendChild(dot);
+      });
     }
-    var inside = layers.length ? '<section class="ldr__sec" aria-labelledby="fdr-inside"><h3 class="ldr__h3" id="fdr-inside">What’s inside <span class="fdr__count">' + under + (under === 1 ? " layer" : " layers") + ' under the cover</span></h3><ol class="fdr__layers">' +
-      layers.map(function (l, i) {
-        return '<li><button type="button" class="fdr__layer" data-fdr-layer="' + i + '"><span class="fdr__in">' + esc(l[0]) + '</span><span class="fdr__name">' + marks(l[1]) + '</span>' + (l[2] ? '<span class="fdr__role">' + esc(l[2]) + "</span>" : "") + "</button></li>";
-      }).join("") + "</ol></section>" : "";
-    var table = f.skus.length ? '<section class="ldr__sec" aria-labelledby="fdr-sizes"><h3 class="ldr__h3" id="fdr-sizes">Sizes</h3><table class="fdr__table"><thead><tr><th scope="col">Size</th><th scope="col">SKU</th><th scope="col">MSRP</th></tr></thead><tbody>' +
-      f.skus.map(function (r) { return '<tr><th scope="row">' + esc(r.size) + "</th><td>" + esc(r.sku) + "</td><td>" + (r.msrp ? "$" + Number(r.msrp).toLocaleString("en-US") : "") + "</td></tr>"; }).join("") +
-      '</tbody></table><p class="ldr__small">Price Book 2026 MSRP.</p></section>' : "";
-    var actions = page.feels.length > 1 && hooks.compare ? '<div class="fdr__actions"><button type="button" class="fdr__action" data-fdr-compare>Compare the feels</button></div>' : "";
-    return '<figure class="ldr__media fdr__media"><span class="fdr__pic">' + (f.pic ? '<img src="' + esc(f.pic) + '" alt="" decoding="async">' : "") + '</span><figcaption class="sh-vh">' + esc(f.alt || page.name + " " + f.label) + "</figcaption></figure>" +
-      '<header class="ldr__head"><h2 class="ldr__title" id="fdr-title" tabindex="-1">' + esc(f.label) + '</h2><p class="ldr__meta"><span>' + esc(page.name) + "</span>" + (page.build ? "<span>" + esc(page.build) + "</span>" : "") + (page.thick ? "<span>" + esc(page.thick) + " tall</span>" : "") + "</p></header>" +
-      (f.line ? '<p class="ldr__text fdr__line">' + marks(f.line) + "</p>" : "") +
-      fit +
-      scale + inside + table + actions;
-  }
-  function render() { fdr.innerHTML = bar() + '<div class="ldr__scroll" data-fdr-scroll>' + body() + '</div><p class="sh-vh" aria-live="polite" data-fdr-live></p>'; }
-  // the page keeps its scrollbar, doesn't move and doesn't scroll behind: wheel, touch and keys scroll only the drawer (the layer drawer's holdPage)
-  function holdPage() {
-    function box() { return fdr.querySelector("[data-fdr-scroll]"); }
-    fdr.addEventListener("wheel", function (e) {
-      if (e.ctrlKey) return;
-      var sc = box(), max = sc ? sc.scrollHeight - sc.clientHeight : 0;
-      if (!sc || !sc.contains(e.target) || max <= 0 || (e.deltaY < 0 && sc.scrollTop <= 0) || (e.deltaY > 0 && sc.scrollTop >= max - 1)) e.preventDefault();
-    }, { passive: false });
-    fdr.addEventListener("touchmove", function (e) { var sc = box(); if (!sc || !sc.contains(e.target)) e.preventDefault(); }, { passive: false });
-    fdr.addEventListener("keydown", function (e) {
-      if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
-      var t = e.target, sc = box();
-      if (!sc) return;
-      var pg = sc.clientHeight * 0.85, by = { ArrowDown: 48, ArrowUp: -48, PageDown: pg, PageUp: -pg, Home: -sc.scrollHeight, End: sc.scrollHeight }[e.key];
-      if (e.key === " " && !(t.closest && t.closest("button, a"))) by = e.shiftKey ? -pg : pg;
-      if (by == null) return;
-      e.preventDefault();
-      sc.scrollBy({ top: by, behavior: Math.abs(by) > 48 && !reduceMotion.matches ? "smooth" : "auto" });
+
+    // what's inside: the inch mark only with a thickness; the count leaves the cover out
+    var rows = $$("[data-fdr-layer]", p);
+    rows.forEach(function (r, i) {
+      r.setAttribute("data-fdr-i", i);
+      r.setAttribute("role", "button");
+      r.tabIndex = 0;
+      hide($("[data-fdr-unit]", r), empty($("[data-fdr-thick]", r)));
+      hide($("[data-fdr-role]", r), empty($("[data-fdr-role]", r)));
     });
-  }
-  function ensure() {
-    if (fdr) return;
-    fdr = document.createElement("dialog");
-    fdr.className = "ldr fdr";
-    fdr.setAttribute("aria-labelledby", "fdr-title");
-    document.body.appendChild(fdr);
-    fdr.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
-    var downOut = false;
-    fdr.addEventListener("mousedown", function (e) { downOut = e.target === fdr; });
-    fdr.addEventListener("click", function (e) {
-      var t = e.target, b;
-      if (t === fdr) {
-        var box = fdr.getBoundingClientRect();
-        if (downOut && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) close();
-        return;
-      }
-      if (t.closest("[data-fdr-close]")) close();
-      else if ((b = t.closest("[data-fdr-step]"))) { if (b.getAttribute("aria-disabled") !== "true") go(at + +b.getAttribute("data-fdr-step")); }
-      else if ((b = t.closest("[data-fdr-layer]"))) { var f = at, i = +b.getAttribute("data-fdr-layer"); close(true); if (hooks.openLayer) hooks.openLayer(f, i); }
-      else if (t.closest("[data-fdr-compare]")) { close(true); if (hooks.compare) hooks.compare(); }
+    var under = rows.filter(function (r) { return !/cover/i.test(txt($("[data-fdr-role]", r))) && !/cover$/i.test(txt($("[data-fdr-layername]", r))); }).length;
+    var count = $("[data-fdr-count]", p);
+    if (count) count.textContent = under ? under + (under === 1 ? " layer" : " layers") + " under the cover" : "";
+    hide($("[data-fdr-inside]", p), !rows.length);
+
+    // sizes
+    $$("[data-fdr-msrp]", p).forEach(function (m) { var v = txt(m).replace(/[$,]/g, ""); if (/^\d+(\.\d+)?$/.test(v)) m.textContent = "$" + Number(v).toLocaleString("en-US"); });
+    hide($("[data-fdr-sizes]", p), !$$(".w-dyn-item", $("[data-fdr-sizes]", p)).length);
+
+    hide($("[data-fdr-actions]", p), panels.length < 2);
+  });
+
+  var at = 0, hooks = {};
+  function render() {
+    var n = panels.length;
+    panels.forEach(function (p, k) {
+      p.classList.toggle("is-current", k === at);
+      var t = $("[data-fdr-title]", p);
+      if (k === at) t.id = "fdr-title"; else if (t.id === "fdr-title") t.removeAttribute("id");
     });
-    fdr.addEventListener("keydown", function (e) {
-      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(at + (e.key === "ArrowRight" ? 1 : -1)); }
+    dlg.setAttribute("aria-labelledby", "fdr-title");
+    dlg.removeAttribute("aria-label");
+    $("[data-fdr-pos]").textContent = "Feel " + (at + 1) + " of " + n;
+    $$("[data-fdr-step]").forEach(function (b) {
+      var d = +b.getAttribute("data-fdr-step");
+      hide(b, n < 2);
+      b.setAttribute("role", "button");
+      b.setAttribute("aria-disabled", String(d < 0 ? at === 0 : at === n - 1));
     });
-    holdPage();
+    var sc = $("[data-fdr-scroll]");
+    if (sc) sc.scrollTop = 0;
   }
+  function focusTitle() { var t = $("#fdr-title"); if (t) t.focus({ preventScroll: true }); }
   function go(i) {
-    if (i < 0 || i >= page.feels.length || i === at) return;
-    at = i; render();
-    fdr.querySelector(".ldr__title").focus({ preventScroll: true });
-    fdr.querySelector("[data-fdr-live]").textContent = "Feel " + (i + 1) + " of " + page.feels.length + ": " + page.feels[i].label;
+    if (i < 0 || i >= panels.length || i === at) return;
+    at = i; render(); focusTitle();
   }
+  function show(i, h) {
+    at = Math.max(0, Math.min(i || 0, panels.length - 1));
+    hooks = h || {};
+    render();
+    if (!dlg.open) { try { dlg.showModal(); } catch (e) { /* already open */ } }   // browsers without the command attribute
+    focusTitle();
+  }
+
+  // closing: slide out, then close; focus goes to the row of the feel last shown (now = at once, for a layer or Compare taking its place)
   function close(now) {
-    if (!fdr || !fdr.open) return;
+    if (!dlg.open || dlg.classList.contains("is-closing")) return;
     var done = false;
     function shut() {
       if (done) return;
       done = true;
-      fdr.classList.remove("is-closing");
-      if (fdr.open) fdr.close();
+      dlg.classList.remove("is-closing");
+      if (dlg.open) dlg.close();
       if (now) return;
-      var cards = all(document, ".variant-card"), b = cards[at] && cards[at].querySelector("a, button");
-      (b || (opener && opener.isConnected ? opener : null) || { focus: function () {} }).focus();
+      var rows = [].slice.call(document.querySelectorAll("[data-fdr-open]"));
+      if (rows[at]) rows[at].focus();
     }
     if (now || reduceMotion.matches) return shut();
-    fdr.classList.add("is-closing");
-    fdr.addEventListener("animationend", function h(e) { if (e.target === fdr) { fdr.removeEventListener("animationend", h); shut(); } });
+    dlg.classList.add("is-closing");
+    dlg.addEventListener("animationend", function h(e) { if (e.target === dlg) { dlg.removeEventListener("animationend", h); shut(); } });
     setTimeout(shut, 320);
   }
-  function open(i, from, h) {
-    page = page || readPage();
-    if (!page.feels.length) return;
-    hooks = h || {};
-    ensure();
-    at = Math.max(0, Math.min(i || 0, page.feels.length - 1));
-    opener = from || null;
-    fdr.classList.remove("is-closing");
-    render();
-    if (!fdr.open) fdr.showModal();
-    fdr.querySelector(".ldr__title").focus({ preventScroll: true });
-  }
-  window.MLILY_FEEL_DRAWER = { open: open };
+  dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+  var downOut = false;
+  dlg.addEventListener("mousedown", function (e) { downOut = e.target === dlg; });
+  dlg.addEventListener("click", function (e) {
+    var t = e.target, b;
+    if (t === dlg) {
+      var box = dlg.getBoundingClientRect();
+      if (downOut && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) close();
+      return;
+    }
+    if (t.closest("[data-fdr-close]")) { e.preventDefault(); close(); }
+    else if ((b = t.closest("[data-fdr-step]"))) { e.preventDefault(); if (b.getAttribute("aria-disabled") !== "true") go(at + +b.getAttribute("data-fdr-step")); }
+    else if ((b = t.closest("[data-fdr-layer]"))) { var f = at, i = +b.getAttribute("data-fdr-i"); close(true); if (hooks.openLayer) hooks.openLayer(f, i); }
+    else if (t.closest("[data-fdr-compare]")) { e.preventDefault(); close(true); if (hooks.compare) hooks.compare(); }
+  });
+  dlg.addEventListener("keydown", function (e) {
+    if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var r = e.target.closest && e.target.closest("[data-fdr-layer]");
+    if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); return; }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(at + (e.key === "ArrowRight" ? 1 : -1)); }
+  });
+
+  // the page keeps its scrollbar, doesn't move and doesn't scroll behind: wheel, touch and keys scroll only the drawer (the layer drawer's holdPage)
+  (function holdPage() {
+    var sc = $("[data-fdr-scroll]");
+    if (!sc) return;
+    dlg.addEventListener("wheel", function (e) {
+      if (e.ctrlKey) return;
+      var max = sc.scrollHeight - sc.clientHeight;
+      if (!sc.contains(e.target) || max <= 0 || (e.deltaY < 0 && sc.scrollTop <= 0) || (e.deltaY > 0 && sc.scrollTop >= max - 1)) e.preventDefault();
+    }, { passive: false });
+    dlg.addEventListener("touchmove", function (e) { if (!sc.contains(e.target)) e.preventDefault(); }, { passive: false });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
+      var t = e.target, pg = sc.clientHeight * 0.85, by = { ArrowDown: 48, ArrowUp: -48, PageDown: pg, PageUp: -pg, Home: -sc.scrollHeight, End: sc.scrollHeight }[e.key];
+      if (e.key === " " && !(t.closest && t.closest("button, a, [data-fdr-layer]"))) by = e.shiftKey ? -pg : pg;
+      if (by == null) return;
+      e.preventDefault();
+      sc.scrollBy({ top: by, behavior: Math.abs(by) > 48 && !reduceMotion.matches ? "smooth" : "auto" });
+    });
+  })();
+
+  render();
+  window.MLILY_FEEL_DRAWER = { show: show };
 })();

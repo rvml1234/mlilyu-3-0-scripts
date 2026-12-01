@@ -1,28 +1,14 @@
-/* MLILY U 3.0, the size drawer: states only (2026-12-01; pdp/size-drawer.js). The drawer's look lives in Designer (classes size-drawer, size-drawer__*, on the
-   Mattresses template's "Size drawer" Modal). This file adds what Designer can't hold: the slide in and out and the dimmed page, the canvas's resize (0.28 s; none on
-   the first paint or with reduced motion), the hover outline's fade, the hidden pillow and split states, the stepping buttons at the ends and focus rings. */
-.size-drawer[open] { display: block; animation: sdr-in .34s cubic-bezier(.2, .7, .2, 1); }
-.size-drawer::backdrop { background: rgba(0, 0, 0, .66); animation: sdr-fade .26s ease; }
-.size-drawer.is-closing { animation: sdr-out .2s ease-in forwards; }
-.size-drawer.is-closing::backdrop { animation: sdr-fade-out .2s ease-in forwards; }
-@keyframes sdr-in { from { translate: calc(100% + 12px) 0; } }
-@keyframes sdr-out { to { translate: calc(100% + 12px) 0; } }
-@keyframes sdr-fade { from { opacity: 0; } }
-@keyframes sdr-fade-out { to { opacity: 0; } }
-
+/* MLILY U 3.0, the size drawer: states only (2026-12-01; pdp/size-drawer.js). The drawer's look lives in Designer (classes drawer, drawer__* and size-drawer__*,
+   on the Mattresses template's "Size drawer" Modal); its slide in and out is the shared one in pdp.css "Drawers". This file adds what Designer can't hold: the
+   canvas's resize (0.28 s; none on the first paint or with reduced motion), the hover outline's fade, and the hidden pillow, split and row states. */
 .size-drawer__bed, .size-drawer__pillow, .size-drawer__sleeper, .size-drawer__dim, .size-drawer__split { transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease; }
 .size-drawer__ghost { transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease, opacity .2s ease; }
 .size-drawer__ghost.is-on { opacity: 1; }
-.size-drawer.is-still .size-drawer__stage * { transition: none; }
+.drawer.is-still .size-drawer__stage * { transition: none; }
 .size-drawer__pillow[hidden], .size-drawer__split[hidden], .size-drawer__row[hidden] { display: none; }
-
-.size-drawer__icon[aria-disabled="true"] { opacity: .35; cursor: default; background-color: transparent; }
-.size-drawer__icon:focus-visible, .size-drawer__row:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-.size-drawer__title:focus { outline: none; }
+.size-drawer__row:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .size-drawer__cell { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
-  .size-drawer[open] { animation: sdr-fade .15s ease; }
-  .size-drawer.is-closing { animation: sdr-fade-out .12s ease forwards; }
   .size-drawer__stage * { transition: none !important; }
 }

@@ -10,7 +10,7 @@
    5  Training: the checklist collapses to two rows with a fade and "Show more"; the card fires a `video-open` event (no player yet)
    6  Photos: Swiper (endless, free drag with momentum, arrows, keyboard); a photo or "View all photos" opens the lightbox (lightbox.js)
    7  Layers: the feel toggle fades the first feel's rows out and the other feel's in; a row opens the layer drawer (layer-drawer.js);
-      7b a Firmness row opens the feel drawer (feel-drawer.js);
+      7b a Firmness row opens the feel drawer (built in Designer; feel-drawer.js adds the behaviour);
       7c a Sizes chip opens the size drawer (built in Designer; size-drawer.js adds the behaviour)
    8  Common questions: "Show all N questions" swaps the first five for the full list
    9  Pairs with: links to mlilyusa.com open in a new tab */
@@ -621,24 +621,25 @@
     });
   }
 
-  // 7b Firmness rows open the feel drawer (2026-12-01; pdp/feel-drawer.js + .css, with the layer drawer's frame, loaded the first time a row is wanted).
-  // Mattress pages only (the pillow pages' cards link to the other pillow). A layer in the feel drawer opens the layer drawer in its place, on that feel.
-  var firmRows = KIND === "mattress" ? $$(".variant-card") : [], feelDrawer = null;
+  // 7b Firmness rows open the feel drawer (2026-12-01). The drawer is built in Designer (the Mattresses template's "Feel drawer" Modal; each row is its show
+  // link, so the browser opens it); pdp/feel-drawer.js + .css add the behaviour and load, with the layer drawer, the first time a row is hovered, focused or
+  // clicked. Then the row's feel is the one shown. A layer in the feel drawer opens the layer drawer in its place, on that feel; Compare jumps to Compare the feels.
+  var feelDialog = $("dialog[data-fdr]"), feelDrawer = null;
   function loadFeelDrawer() {
     if (!feelDrawer) feelDrawer = Promise.all([loadDrawer(), loadAssets("feel-drawer")]);
     return feelDrawer;
   }
-  if (firmRows.length) {
-    var firmBox = firmRows[0].parentNode;
-    firmRows.forEach(function (row) { var a = $("a, button", row); if (a) { a.setAttribute("aria-haspopup", "dialog"); a.setAttribute("role", "button"); } });
+  var firmOpeners = feelDialog ? $$("[data-fdr-open]") : [];
+  if (firmOpeners.length) {
+    var firmBox = firmOpeners[0].closest(".variant-cards") || firmOpeners[0].parentNode.parentNode;
     ["pointerover", "focusin"].forEach(function (type) { firmBox.addEventListener(type, loadFeelDrawer, { once: true }); });
     firmBox.addEventListener("click", function (e) {
-      var row = e.target.closest && e.target.closest(".variant-card");
-      if (!row) return;
-      e.preventDefault();
-      var opener = $("a, button", row) || row, i = firmRows.indexOf(row);
+      var b = e.target.closest && e.target.closest("[data-fdr-open]");
+      if (!b) return;
+      var i = firmOpeners.indexOf(b);
       loadFeelDrawer().then(function () {
-        window.MLILY_FEEL_DRAWER.open(i, opener, {
+        if (!window.MLILY_FEEL_DRAWER) return;
+        window.MLILY_FEEL_DRAWER.show(i, {
           openLayer: function (f, li) {
             if (typeof pick === "function" && feelBtns[f] && feelBtns[f].getAttribute("aria-pressed") !== "true") pick(f);
             var list = f === 0 ? firstList : altList;
@@ -646,7 +647,7 @@
           },
           compare: function () { jump(".feels"); }
         });
-      }, function () { feelDrawer = null; say("That couldn't be opened. Please try again."); });
+      }, function () { feelDrawer = null; });
     });
   }
 

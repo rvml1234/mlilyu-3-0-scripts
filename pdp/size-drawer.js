@@ -7,7 +7,7 @@
    - the drawing: the bed, pillows (two from 54 in wide, King pillows from 76 in), the split line (34 in on Split Head King, the whole length on Split King and
      Split Cal King), the measurement lines and the 5 ft 6 in sleeper placed to scale; the largest size fills the canvas and every size shares the head end.
      Hovering a row outlines that size.
-   - closing: the close button, Esc and the dimmed page slide it out (pdp/size-drawer.css); focus goes back to the chip of the size last shown.
+   - closing: the close button, Esc and the dimmed page slide it out (pdp.css "Drawers"); focus goes back to the chip of the size last shown.
    - the page doesn't scroll behind it (wheel, touch and keys scroll only the drawer).
    - the rows' text: MSRP "1999" reads "$1,999"; a size without measurements (PowerCool Pro) shows the standard US size, marked "standard".
    pdp.js loads this file (with pdp/size-drawer.css) the first time a chip is hovered, focused or clicked, and calls window.MLILY_SIZE_DRAWER.show(sizeName). */
