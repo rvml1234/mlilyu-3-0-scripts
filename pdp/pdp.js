@@ -503,7 +503,7 @@
   /* 6 Photos ---------------------------------------------------------------------------------------------------------------------------- */
   var strip = $(".photo-strip"), track = strip && $(".photo-strip__track", strip);
   // Photo lightbox (2026-12-01): a photo opens it at that photo, "View all photos" at the first. The photos are read here, before Swiper moves the slides:
-  // src (the full-size CMS image), a small srcset size for the thumbnail, the alt text, and data-kind (Studio / Room) where the list item carries it.
+  // src (the full-size CMS image), a small srcset size for the thumbnail, the alt text, and data-kind (Studio / Room) from the slide link.
   // pdp/lightbox.js + .css load on the first hover, focus or click.
   var photos = strip && track ? $$(".photo-strip__item", track).map(function (it, k) {
     var im = $("img", it); if (!im) return null;
@@ -512,7 +512,8 @@
     (im.getAttribute("srcset") || "").split(",").forEach(function (part) {
       var m = /^\s*(\S+)\s+(\d+)w\s*$/.exec(part); if (m && +m[2] >= 256 && +m[2] < best) { best = +m[2]; thumb = m[1]; }
     });
-    return { src: im.getAttribute("src"), thumb: thumb, alt: im.getAttribute("alt") || "", kind: it.getAttribute("data-kind") || "" };
+    var kindEl = it.hasAttribute("data-kind") ? it : $("[data-kind]", it);   // Webflow binds data-kind (Photos > Kind) on the slide link
+    return { src: im.getAttribute("src"), thumb: thumb, alt: im.getAttribute("alt") || "", kind: kindEl ? kindEl.getAttribute("data-kind") : "" };
   }).filter(function (x) { return x && x.src; }) : [];
   var lightbox = null;
   function loadLightbox() {
