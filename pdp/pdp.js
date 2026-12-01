@@ -134,13 +134,9 @@
     if (!dialogs) dialogs = loadAssets("dialogs");
     return dialogs;
   }
-  function openDialog(kind, trigger) {
-    say("Opening " + (kind === "compare" ? "Compare" : "Find Specs"));
-    var failed = function () { say("That couldn't be opened. Please try again."); };
-    loadDialogs().then(function () {
-      return window.MLILY_DIALOGS.open(kind, trigger).then(function () { say(""); }, failed);
-    }, function () { dialogs = null; failed(); });
-  }
+  // Find Specs and Compare (2026-12-01) are built in Designer: each button is its dialog's show link, so the browser opens it; pdp/dialogs.js + .css add the
+  // behaviour (loaded here on the first hover, focus or click). The S and C keys press the button.
+  function openDialog() { loadDialogs().then(null, function () { dialogs = null; }); }
   var TARGET = { photos: ".photo-strip", layers: ".layers" };
   function jump(sel) {
     var node = $(sel);
@@ -238,7 +234,7 @@
     var b = $('[data-action="' + action + '"]');
     if (!b || b.style.display === "none") return;   // hidden only because the More menu is closed still counts as available
     e.preventDefault();
-    act(action, b);
+    if (TARGET[action]) act(action, b); else b.click();
   });
 
   /* 4 Copy page --------------------------------------------------------------------------------------------------------------------- */
