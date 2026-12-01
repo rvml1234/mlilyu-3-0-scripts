@@ -150,9 +150,10 @@
 .pairs__card.is-static { cursor: default; }
 .pairs__card.is-static .pairs__ext { display: none; }
 
-/* Light theme banner (2026-12-01, the prototype's "C: clear", css/banner-light.css). Webflow's API stores a gradient only as plain values, so the wash's colour stops
-   come from the Theme collection here: dark mode keeps today's navy wash (the same values as the Webflow class), light mode gets a short neutral shade behind the
-   name and nothing else (Banner Wash / Banner Phone variables). The 35 % veil (.product-hero__dim) is the Banner Veil variable, clear in light mode. */
+/* The banner (2026-12-01, the prototype's "C: clear", css/banner-clear.css; Ramir: "apply the same one we created from light mode to dark mode"). Webflow's API
+   stores a gradient only as plain values, so the wash's colour stops come from the Theme collection here (Banner Wash / Banner Phone variables): a short neutral
+   shade behind the name and nothing else, in both themes. The 35 % veil (.product-hero__dim) is the Banner Veil variable, clear in both. The fallbacks are the
+   old navy wash. */
 .product-hero__wash {
   background-image: linear-gradient(90deg, var(--_theme---banner-wash-edge, rgba(16, 24, 32, .85)) 0%, var(--_theme---banner-wash-mid, rgba(16, 24, 32, .55)) 28%, rgba(16, 24, 32, 0) 52%),
     linear-gradient(180deg, var(--_theme---banner-wash-top, rgba(16, 24, 32, .35)) 0%, rgba(16, 24, 32, 0) 40%);
