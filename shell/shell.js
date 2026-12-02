@@ -313,6 +313,20 @@
     NAV.utilities.forEach(function (u) { INDEX.push({ kind: "page", label: u.label, sub: u.external ? "Opens in a new tab" : "MLILY U", href: u.href, icon: u.icon, words: u.job || "", external: !!u.external }); });
   })();
   var active = -1, shownHits = [];
+  // Thumbnails (2026-12-02): products and SKUs show the product's picture, pages keep their icon. Algolia hits carry it (record "image"); the local
+  // products, the suggestions before typing and Recent take it from shell/search-thumbs.json (product path -> picture, written by
+  // tools/build-algolia-records.py), loaded once, from where this file is served, the first time the field is used.
+  var THUMBS = {}, thumbsAsked = false;
+  var SHELL_HERE = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
+  function loadThumbs() {
+    if (thumbsAsked || !SHELL_HERE) return;
+    thumbsAsked = true;
+    fetch(SHELL_HERE + "search-thumbs.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (t) {
+      THUMBS = t || {};
+      if (results && !results.hidden && input) { if (input.value.trim()) renderResults(); else renderEmpty(); }
+    }, function () { /* no thumbnails: the icons stay */ });
+  }
+  function thumbOf(it) { return it.thumb || (it.kind !== "page" && THUMBS[(it.href || "").split("?")[0]]) || ""; }
 
   // Algolia (2026-12-01 test, Ramir: "Let's start the Algolia test on the top search"). When the page sets window.MLILY_ALGOLIA = { appId, searchKey, index } (the
   // site's head code; the search-only key, which is public by design), products and SKUs of every category come from the Algolia index built by
@@ -334,9 +348,9 @@
   }
   function algItem(h) {
     var price = h.msrp != null ? "$" + Number(h.msrp).toLocaleString("en-US") : "";
-    if (h.type === "sku") return { kind: "sku", label: h.sku, sub: [h.name, h.feel, h.size, h.color, price].filter(Boolean).join(" · "), href: h.url, icon: "specs" };
+    if (h.type === "sku") return { kind: "sku", label: h.sku, sub: [h.name, h.feel, h.size, h.color, price].filter(Boolean).join(" · "), href: h.url, icon: "specs", thumb: h.image || "" };
     var count = h.skuCount ? h.skuCount + (h.skuCount === 1 ? " SKU" : " SKUs") : "";
-    return { kind: "product", label: h.name, sub: [h.kind, h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products" };
+    return { kind: "product", label: h.name, sub: [h.kind, h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products", thumb: h.image || "" };
   }
   function score(it, q) {
     var l = it.label.toLowerCase(), w = (it.sub + " " + it.words).toLowerCase();
@@ -375,6 +389,12 @@
       : "Files and PDFs join this search later. For now it finds pages and " + WORDS.many + ".");
     paint([[fromAlg ? "Products" : WORDS.Many, prods], ["SKUs", skus], ["Pages", pages]], notes, 0);
   }
+  // a row's picture: the product photo where there is one (cover-cropped square), else the icon in the same square, so names line up
+  function art(it) {
+    var src = thumbOf(it);
+    return src ? '<span class="sh-option__thumb"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" width="44" height="44"></span>'
+      : '<span class="sh-option__thumb is-icon">' + icon(it.icon) + "</span>";
+  }
   // the open list: labelled groups of options, then notes; `first` is the option highlighted on open (-1: none, so Enter on an empty field goes nowhere)
   function paint(groups, notes, first) {
     shownHits = [].concat.apply([], groups.map(function (g) { return g[1]; }));
@@ -387,7 +407,7 @@
       list.forEach(function (it) {
         var i = n++;
         html += '<a class="sh-option' + (i === active ? " is-active" : "") + '" role="option" id="sh-opt-' + i + '" aria-selected="' + (i === active) + '" href="' + esc(it.href) + '"' +
-          (it.external ? ' target="_blank" rel="noopener"' : "") + ' data-sh-opt="' + i + '" tabindex="-1">' + icon(it.icon) +
+          (it.external ? ' target="_blank" rel="noopener"' : "") + ' data-sh-opt="' + i + '" tabindex="-1">' + art(it) +
           '<span class="sh-option__text"><span class="sh-option__name">' + esc(it.label) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + esc(it.sub) + "</span></span></a>";
       });
       html += "</div>";
@@ -408,7 +428,7 @@
   function remember(it) {
     if (!it || it.external || !it.href) return;
     var r = recent().filter(function (x) { return !(x.href === it.href && x.label === it.label); });
-    r.unshift({ label: it.label, sub: it.sub || "", href: it.href, icon: it.icon || "search" });
+    r.unshift({ label: it.label, sub: it.sub || "", href: it.href, icon: it.icon || "search", kind: it.kind || "", thumb: thumbOf(it) });
     try { localStorage.setItem(RECENT_KEY, JSON.stringify(r.slice(0, 6))); } catch (e) { /* private mode: not kept */ }
   }
   function renderEmpty() {
@@ -457,6 +477,7 @@
     form.className = "sh-search__form"; form.setAttribute("role", "search"); form.setAttribute("aria-label", "Site");
     input = document.createElement("input");
     input.type = "search"; input.id = "sh-q"; input.className = "sh-search__input";
+    ["focus", "pointerenter"].forEach(function (t) { input.addEventListener(t, loadThumbs, { once: true }); });
     input.placeholder = ph ? ph.textContent.trim() : NAV.search.label;
     input.setAttribute("aria-label", NAV.search.label);
     input.autocomplete = "off"; input.spellcheck = false;

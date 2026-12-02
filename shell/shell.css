@@ -28,7 +28,7 @@
 .sh-js-btn--icon { width: 36px; padding: 0; }
 .sh-js-btn:hover, .sh-js-btn[aria-expanded="true"] { background: var(--sh-hover); }
 :is(.sh-js-btn, .sh-item, .sh-option, .sh-menu__item, .sh-sheet__link, .sh-top a, .side-index__product, .side-index__section):focus-visible { outline: 2px solid var(--sh-accent); outline-offset: -2px; }
-.sh-top [aria-expanded="true"] { background: var(--sh-hover); }
+.sh-top [aria-expanded="true"]:not(input) { background: var(--sh-hover); }   /* not the search field: it is "expanded" while results are open (2026-12-02: the two-tone field) */
 html.sh-lock, html.sh-lock body { overflow: hidden; }
 
 /* ---- top bar search ------------------------------------------------------------------------------------------------------------------ */
@@ -40,18 +40,22 @@ html.sh-lock, html.sh-lock body { overflow: hidden; }
 .sh-search__box:focus-within .sh-kbd { visibility: hidden; }
 .sh-search__input {
   flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent;
-  color: var(--sh-ink); font: 400 13px/18px var(--sh-font); -webkit-appearance: none; appearance: none;
+  color: var(--sh-ink); font: 400 15px/20px var(--sh-font); -webkit-appearance: none; appearance: none;   /* 15 px (2026-12-02: the bigger field) */
 }
 .sh-search__input::placeholder { color: var(--sh-mute); opacity: 1; }
 .sh-search__input::-webkit-search-cancel-button, .sh-search__input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
-.sh-results { position: absolute; z-index: 75; top: calc(100% + 6px); right: 0; width: max(100%, 380px); max-height: min(70vh, 520px); overflow: auto;
+.sh-results { position: absolute; z-index: 75; top: calc(100% + 6px); left: 0; width: max(100%, 440px); max-height: min(72vh, 600px); overflow: auto;
   margin: 0; padding: 6px; border: 1px solid var(--sh-line); border-radius: var(--sh-r-pop); background: var(--sh-frame); }
 .sh-results[hidden] { display: none; }
 .sh-results__label { margin: 8px 0 8px; padding-inline: 10px; color: var(--sh-mute-frame); font: 600 13px/18px var(--sh-font); }
-.sh-option { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 10px; border-radius: var(--sh-r); color: var(--sh-ink); text-decoration: none; cursor: pointer; }
-.sh-option .sh-icon { width: 18px; height: 18px; color: var(--sh-read); }
+.sh-option { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 10px; border-radius: var(--sh-r); color: var(--sh-ink); text-decoration: none; cursor: pointer; }
+/* thumbnails (2026-12-02): a 44 px square, the whole product photo on a white tile (the studio shots are on white); pages keep their icon in the same square */
+.sh-option__thumb { display: grid; place-items: center; flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: var(--sh-r); background: #fff; }
+.sh-option__thumb img { display: block; width: 100%; height: 100%; padding: 3px; object-fit: contain; }
+.sh-option__thumb.is-icon { background: var(--sh-hover); }
+.sh-option .sh-icon { width: 20px; height: 20px; color: var(--sh-read); }
 .sh-option__text { display: flex; flex-direction: column; min-width: 0; }
-.sh-option__name { font: 400 14px/20px var(--sh-font); }
+.sh-option__name { font: 500 15px/22px var(--sh-font); }
 .sh-option__sub { color: var(--sh-mute-frame); font: 400 13px/18px var(--sh-font); }
 .sh-option:hover, .sh-option.is-active { background: var(--sh-page); }
 .sh-results__note { margin: 6px 0 2px; padding: 8px 10px 4px; color: var(--sh-mute-frame); font: 400 13px/21px var(--sh-font); }

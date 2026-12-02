@@ -19,6 +19,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "algolia")
 TABS = {"mattress": ("Mattresses", "Mattress", "/mattresses/"), "pillow": ("Pillows", "Pillow", "/pillows/"),
         "base": ("Adjustable bases", "Base", None), "bedding": ("Bedding", "Bedding", None), "protector": ("Protectors", "Protector", None)}
+# search thumbnails (2026-12-02, Ramir: "make smaller thumbnails"): 88 x 88 pictures in Webflow's assets, one per product, listed in tools/search-thumbs.json
+# by product key. A record's image is its product's thumbnail; THUMB_KEY names the key where the page slug or the Find Specs name doesn't match it.
+THUMBS = json.load(open(os.path.join(HERE, "search-thumbs.json")))
+THUMB_KEY = {
+    "powercool-adjustable-base": "powercool-base", "soft-washed-down-alternative-comforter-set": "soft-washed-comforter", "soft-washed-sheet-set": "soft-washed-sheets",
+    "super-cooling-duvet-insert": "super-cooling-duvet", "full-encasement-protector": "fully-encased-protector",
+    "polyester-knit-mattress-protector": "polyester-knit-protector", "rayon-bamboo-mattress-protector": "rayon-bamboo-protector",
+    "super-cooling-mattress-protector": "super-cooling-protector",
+}
+
+
+def thumb_of(p):
+    """the product's thumbnail: by its page slug (/pillows/soft-washed), else its Find Specs name (ms300-adjustable-base -> ms300), else the old picture"""
+    page = p["url"].split("?")[0]
+    keys = [page.rsplit("/", 1)[-1]] if not page.startswith("/find-specs") else []
+    keys += [THUMB_KEY.get(p["slug"], ""), p["slug"], re.sub(r"-adjustable-base$", "", p["slug"])]
+    for k in keys:
+        if k in THUMBS:
+            return THUMBS[k]
+    return p["image"]
+
+
 SIZE_ORDER = ["Twin", "Twin XL", "Full", "Queen", "King", "Cal King", "Split Head King", "Split King", "Split Cal King", "Standard", "Queen pillow", "King pillow"]
 
 
@@ -133,14 +155,14 @@ def main():
         sizes = sorted(p["sizes"], key=lambda s: SIZE_ORDER.index(s) if s in SIZE_ORDER else 99)
         records.append({"objectID": "product-" + p["tab"] + "-" + p["slug"], "type": "product", "typeRank": 0, "category": label, "kind": one,
                         "name": p["name"], "alias": p.get("alias", ""), "meta": p["meta"], "feels": p["feels"], "sizes": sizes, "skuCount": len(p["skus"]),
-                        "url": p["url"], "image": p["image"]})
+                        "url": p["url"], "image": thumb_of(p)})
     for r in skus:
         p = products[r["key"]]
         label, one, _ = TABS[r["tab"]]
         url = p["url"] if not p["url"].startswith("/find-specs") else "/find-specs?type=" + r["tab"] + "&q=" + r["sku"]
         records.append({"objectID": "sku-" + r["sku"], "type": "sku", "typeRank": 1, "category": label, "kind": one,
                         "name": p["name"], "alias": p.get("alias", ""), "feel": r["feel"], "size": r["size"], "color": r["color"], "sku": r["sku"], "upc": r["upc"],
-                        "msrp": r["msrp"], "title": r["title"], "url": url, "image": p["image"]})
+                        "msrp": r["msrp"], "title": r["title"], "url": url, "image": thumb_of(p)})
     ids = [r["objectID"] for r in records]
     assert len(ids) == len(set(ids)), "duplicate objectIDs"
 
@@ -160,6 +182,12 @@ def main():
         json.dump(records, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "settings.json"), "w") as f:
         json.dump(settings, f, ensure_ascii=False, indent=2)
+    # the top-bar search's thumbnails before typing and in Recent (2026-12-02): each product page's picture, by its path
+    thumbs = {r["url"]: r["image"] for r in records if r["type"] == "product" and r.get("image") and not r["url"].startswith("/find-specs")}
+    for section, keys in (("/bases/", ("ms100", "ms200", "ms300", "ms600", "powercool-base", "value-base", "folding-base")),):   # pages that aren't in the records yet
+        thumbs.update({section + k: THUMBS[k] for k in keys if k in THUMBS and section + k not in thumbs})
+    with open(os.path.join(HERE, "..", "shell", "search-thumbs.json"), "w") as f:
+        json.dump(thumbs, f, ensure_ascii=False, separators=(",", ":"))
     by = {}
     for r in records:
         by.setdefault(r["type"] + " · " + r["category"], 0)

@@ -65,6 +65,10 @@ prototype (mlilyu-3-0-shell: js/shell.js, js/side-index.js, data/nav.js). Webflo
   Algolia test (2026-12-01): with `window.MLILY_ALGOLIA` set in the site head code, products and SKUs of every category come from Algolia and the pages stay local; see `algolia/README.md`.
   Before typing (2026-12-01): clicking or tabbing into the field opens suggestions: Recent (the last results opened, kept in this browser as "mlilyu-search-recent"), this page's products, then Find Specs. Nothing is highlighted, so Enter on an empty field does nothing.
   Under 992 px the search icon opens it as a panel under the bar.
+  Bigger, centred, thumbnails (2026-12-02): in the Shell top bar component the search box sits between `sh-top__start` and `sh-top__end` (both flex 1 1 0, so the
+  field is exactly centred when there is room), `sh-search` is flex 0 1 560px (min 280px) and `sh-search__box` 44 px tall. Product and SKU rows show an 88 px
+  thumbnail (Webflow assets `mlily-search-thumb-<key>.jpg`, listed in `tools/search-thumbs.json`); pages keep their icon. Algolia records carry the thumbnail as
+  `image`; the suggestions before typing and Recent read `shell/search-thumbs.json` (page path -> thumbnail). Both are written by `tools/build-algolia-records.py`.
 - Menu drawer (☰), account menu, tooltips on the icon buttons
 - Theme button: pressed state and saved choice only (the light theme isn't built in Webflow yet)
 - Mattress index (992 px and up): the sections move under the current mattress, jump under the bar, follow the scroll; its search
