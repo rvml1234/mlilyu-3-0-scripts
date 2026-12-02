@@ -55,7 +55,7 @@
       var note = row.querySelector('[data-sku-field="msrp-note"]'); if (note) note.style.display = r.msrp ? "none" : "";
       ["sku", "upc"].forEach(function (k) {
         var el = row.querySelector('[data-sku-field="' + k + '"]'), b = row.querySelector('[data-specs-copy="' + k + '"]');
-        if (!r[k]) { if (el) { el.textContent = "—"; el.classList.add("is-none"); } if (b) b.style.display = "none"; }
+        if (!r[k]) { if (el) { el.textContent = "—"; el.classList.remove("w-dyn-bind-empty"); el.classList.add("is-none"); } if (b) b.style.display = "none"; }   // Webflow hides empty bindings
         else if (b) { b.setAttribute("role", "button"); b.setAttribute("aria-label", "Copy " + k.toUpperCase() + " " + r[k]); }
       });
       ["dims", "printed", "box"].forEach(function (k) { var el = row.querySelector('[data-sku-field="' + k + '"]'); if (el && txt(el)) el.textContent = txt(el).replace(/\s*x\s*/gi, " × "); });
