@@ -175,7 +175,8 @@
         var html = '<table class="compare-dialog__grid"><thead><tr><th scope="col"><span class="compare-dialog__vh">Detail</span></th><th scope="col">' + esc(a.name) + '</th><th scope="col">' + esc(b.name) + "</th></tr></thead><tbody>";
         a.rows.forEach(function (row, i) {
           var other = b.rows[i][1];
-          html += "<tr" + (row[1] !== other ? ' class="is-different"' : "") + '><th scope="row">' + esc(row[0]) + "</th><td>" + esc(row[1]) + "</td><td>" + esc(other) + "</td></tr>";
+          // an empty value reads "—", as in Find Specs
+          html += "<tr" + (row[1] !== other ? ' class="is-different"' : "") + '><th scope="row">' + esc(row[0]) + "</th><td>" + esc(row[1] || "—") + "</td><td>" + esc(other || "—") + "</td></tr>";
         });
         table.innerHTML = html + "</tbody></table>";
       }).catch(function () {
