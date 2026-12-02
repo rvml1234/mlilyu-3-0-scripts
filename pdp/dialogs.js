@@ -10,7 +10,7 @@
    pdp.js loads this file (with pdp/dialogs.css) the first time a button is hovered, focused or clicked; the dialogs set themselves up when they open. */
 (function () {
   "use strict";
-  var PRODUCT = window.MLILY_PRODUCT || { kind: "mattress", base: "/mattresses/" }, PILLOW = PRODUCT.kind === "pillow";
+  var PRODUCT = window.MLILY_PRODUCT || { kind: "mattress", base: "/mattresses/" }, PILLOW = PRODUCT.kind === "pillow", BASE = PRODUCT.kind === "base";
   function txt(el) { return el && !el.classList.contains("w-dyn-bind-empty") ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function all(root, sel) { return [].slice.call(root.querySelectorAll(sel)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -138,7 +138,9 @@
     var box = document.querySelector("dialog[data-compare]");
     if (!box) return;
     var table = box.querySelector("[data-compare-table]"), pick = box.querySelector("[data-compare-pick]"), label = box.querySelector("[data-compare-label]");
-    var PAIR = { "wellflex": "wellflex-ice", "wellflex-ice": "wellflex", "midnight": "midnight-ice", "midnight-ice": "midnight", "chiropro": "midnight", "powercool-pro": "midnight-ice", "the-dream": "wellflex" };
+    var PAIR = { "wellflex": "wellflex-ice", "wellflex-ice": "wellflex", "midnight": "midnight-ice", "midnight-ice": "midnight", "chiropro": "midnight", "powercool-pro": "midnight-ice", "the-dream": "wellflex",
+      // bases (2026-12-01): the next model up, and the two platforms with each other
+      "ms100": "ms200", "ms200": "ms300", "ms300": "ms600", "ms600": "powercool-base", "powercool-base": "ms600", "value-base": "folding-base", "folding-base": "value-base" };
     var pages = {}, asked = 0, select = null;
     function pageSlug() { return document.documentElement.getAttribute("data-wf-item-slug") || location.pathname.split("/").pop(); }
     function facts(doc) {
@@ -151,6 +153,10 @@
         .filter(function (s, i, a) { return a.indexOf(s) === i; }).join(", ");
       var highlights = all(doc, ".icon-set__caption").map(txt).filter(Boolean).join(", ");
       var name = txt(doc.querySelector(".product-hero__title"));
+      if (BASE) {   // a base's At a glance labels differ by model (Value and Folding have their own), so every label either page has is a row
+        var labels = all(doc, ".facts__cell .facts__label").map(txt).filter(Boolean);
+        return { name: name, cell: cell, labels: labels, rows: labels.map(function (l) { return [l, cell(l)]; }).concat([["Highlights", highlights], ["Sizes", sizes]]) };
+      }
       if (PILLOW) return { name: name, rows: [["Cover", cell("Cover")], ["Fill", cell("Fill")], ["Warranty", cell("Warranty")], ["Case pack", cell("Case pack")], ["Highlights", highlights], ["Sizes", sizes]] };
       return { name: name, rows: [
         ["Build", (height ? height + " " : "") + cell("Build")],
@@ -172,6 +178,13 @@
       table.setAttribute("aria-busy", "true");
       load(select.value).then(function (b) {
         if (ticket !== asked) return;
+        if (BASE) {   // line both up on the labels either page has
+          var names = a.labels.concat(b.labels.filter(function (l) { return a.labels.indexOf(l) < 0; }));
+          var pick = function (p, l) { return p.rows.filter(function (r) { return r[0] === l; }).map(function (r) { return r[1]; })[0] || ""; };
+          var tail = [["Highlights"], ["Sizes"]];
+          a = { name: a.name, rows: names.concat(tail.map(function (t) { return t[0]; })).map(function (l) { return [l, pick(a, l)]; }) };
+          b = { name: b.name, rows: a.rows.map(function (r) { return [r[0], pick(b, r[0])]; }) };
+        }
         var html = '<table class="compare-dialog__grid"><thead><tr><th scope="col"><span class="compare-dialog__vh">Detail</span></th><th scope="col">' + esc(a.name) + '</th><th scope="col">' + esc(b.name) + "</th></tr></thead><tbody>";
         a.rows.forEach(function (row, i) {
           var other = b.rows[i][1];
@@ -181,7 +194,7 @@
         table.innerHTML = html + "</tbody></table>";
       }).catch(function () {
         delete pages[select.value];
-        if (ticket === asked) table.innerHTML = '<p class="compare-dialog__note">' + (PILLOW ? "That pillow" : "That mattress") + " could not be loaded. Please try again.</p>";
+        if (ticket === asked) table.innerHTML = '<p class="compare-dialog__note">' + (PILLOW ? "That pillow" : BASE ? "That base" : "That mattress") + " could not be loaded. Please try again.</p>";
       }).then(function () { if (ticket === asked) table.removeAttribute("aria-busy"); });
     }
     // the picker: the other products, from the page's side index (the CMS); the usual pair first selected

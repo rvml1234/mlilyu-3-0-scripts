@@ -29,8 +29,10 @@
 @container (max-width: 439.98px) { .pairs__grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* At a glance: one row, the first four facts that have a value (Build, Thickness, Certified, Warranty, Made in, Ships) */
-.facts__cell:has(.w-dyn-bind-empty),
-.facts__cell:nth-child(n+5 of .facts__cell:not(:has(.w-dyn-bind-empty))) { display: none; }
+/* a cell hides when its label or value is empty; an empty note under the value (bases: warranty note) only hides the note */
+.facts__cell:has(.facts__label.w-dyn-bind-empty, .facts__value.w-dyn-bind-empty),
+.facts__cell:nth-child(n+5 of .facts__cell:not(:has(.facts__label.w-dyn-bind-empty, .facts__value.w-dyn-bind-empty))) { display: none; }
+.facts__sub.w-dyn-bind-empty, .facts__dims.w-dyn-bind-empty, .facts__note.w-dyn-bind-empty { display: none; }
 
 /* Highlights: each pictogram cropped to its drawing, so the badge is as wide as the drawing needs (same boxes as the prototype) */
 .icon-set__art { position: relative; display: block; width: var(--art-w, 16px); height: var(--art-h, 16px); overflow: visible; }
@@ -189,3 +191,13 @@
   .drawer.is-closing { animation: drawer-fade-out .12s ease forwards; }
 }
 
+/* Bases (2026-12-01): what Designer can't hold. Features is a rich text list (one bullet per line, ticks), Compare bases marks this page's column */
+.features__list ul { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .features__list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.features__list li { position: relative; margin: 0; padding: 12px 0 12px 32px; border-top: 1px solid var(--_theme---line); }
+.features__list li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 16px; height: 16px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.6'/%3E%3C/svg%3E") center / 16px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.6'/%3E%3C/svg%3E") center / 16px no-repeat; }
+[data-base-compare] .is-current { background: color-mix(in srgb, var(--_theme---text) 4%, transparent); padding-left: 10px; }
+[data-base-compare] .compare__cell.is-current, [data-base-compare] .compare__head.is-current { color: var(--_theme---text); }
+[data-base-compare] .feels__here { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--_theme---text-read); }

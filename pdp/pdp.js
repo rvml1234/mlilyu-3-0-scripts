@@ -3,6 +3,7 @@
    Needs Swiper 11 (cdnjs) for the photo strip; without it the strip stays a native scroller. Everything here is optional on top of a
    page that already reads correctly without JavaScript.
 
+   Bases (2026-12-01): the Bases template sets data-product-kind="base"; Compare bases marks this page's column (and hides itself on a base it doesn't list).
    1  ® marks: wrapped in .reg-mark (60 %, raised)
    2  "#" links that are buttons: no jump to the top; 2b empty facts and sections
    3  Actions row: Find Specs / Compare open their dialogs (dialogs.js); Photos / Layers scroll to their section; keys S, C, P and L
@@ -18,8 +19,8 @@
   "use strict";
   var main = document.querySelector(".pdp-page");
   if (!main) return;
-  var KIND = main.getAttribute("data-product-kind") === "pillow" ? "pillow" : "mattress";   // set on main.pdp-page in the Pillows template
-  var PRODUCT_BASE = KIND === "pillow" ? "/pillows/" : "/mattresses/";
+  var KIND = { pillow: "pillow", base: "base" }[main.getAttribute("data-product-kind")] || "mattress";   // set on main.pdp-page in the Pillows and Bases templates
+  var PRODUCT_BASE = { pillow: "/pillows/", base: "/bases/" }[KIND] || "/mattresses/";
   window.MLILY_PRODUCT = { kind: KIND, base: PRODUCT_BASE };
   var HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, "") : "";   // where this file (and its dialogs) is served from
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -93,12 +94,31 @@
   $$(".rail__step-up-link[data-slug]").forEach(function (a) {
     var slug = a.getAttribute("data-slug");
     if (slug) a.setAttribute("href", PRODUCT_BASE + slug);
+    else if (a.closest(".rail__step-up")) a.closest(".rail__step-up").style.display = "none";   // bases: the top models step up to nothing
   });
+  // Compare bases (static table of the five adjustables): this page's column, or no table on Value and Folding
+  var baseTable = $("[data-base-compare]");
+  if (baseTable) {
+    var here = document.documentElement.getAttribute("data-wf-item-slug") || location.pathname.split("/").pop();
+    var cols = $$('[data-base-col="' + here + '"]', baseTable);
+    if (!cols.length) baseTable.style.display = "none";
+    cols.forEach(function (c) { c.classList.add("is-current"); });
+    var head = cols.filter(function (c) { return c.tagName === "TH"; })[0], link = head && $("a", head);
+    if (link) {
+      var cur = document.createElement("span");
+      cur.setAttribute("aria-current", "page");
+      cur.textContent = text(link);
+      var tag = document.createElement("span");
+      tag.className = "feels__here";
+      tag.textContent = "This page";
+      link.replaceWith(cur, tag);
+    }
+  }
   // No feels: no Firmness section. One feel (The Dream): nothing to compare.
   var countItems = function (el) { return el ? $$(".w-dyn-item", el).length : 0; };
   var firmness = $(".variant-group");
   if (firmness && !$(".variant-card", firmness)) firmness.style.display = "none";
-  var feelsSec = $(".feels");
+  var feelsSec = $(".feels:not([data-base-compare])");
   if (feelsSec && $$(".feels__cells", feelsSec).length < 2) feelsSec.style.display = "none";
   var faqSec = $(".faq");
   if (faqSec && !countItems(faqSec)) faqSec.style.display = "none";
@@ -286,7 +306,7 @@
     }).filter(function (s) { return s.rows.length; });
   }
   function filledFacts() {
-    return $$(".facts__cell").filter(function (c) { return !$(".w-dyn-bind-empty", c); }).map(function (c) { return [text($(".facts__label", c)), text($(".facts__value", c))]; }).filter(function (r) { return r[1]; });
+    return $$(".facts__cell").filter(function (c) { return !$(".facts__label.w-dyn-bind-empty, .facts__value.w-dyn-bind-empty", c); }).map(function (c) { return [text($(".facts__label", c)), text($(".facts__value", c))]; }).filter(function (r) { return r[1]; });
   }
   function pageMarkdown() {
     var out = [], name = text($(".product-hero__title")), specs = window.MLILY_MATTRESS_SPECS;
@@ -307,7 +327,7 @@
     if (specs) {
       var multi = specs.rows.some(function (r) { return r.feel; });
       out.push("## Sizes and specs");
-      out.push(mdTable((multi ? ["Feel"] : []).concat(["Size", "MSRP", "SKU", "UPC", KIND === "pillow" ? "Pillow" : "Mattress", "Box", "Box weight"]), specs.rows.map(function (r) {
+      out.push(mdTable((multi ? ["Feel"] : []).concat(["Size", "MSRP", "SKU", "UPC", { pillow: "Pillow", base: "Base" }[KIND] || "Mattress", "Box", "Box weight"]), specs.rows.map(function (r) {
         return (multi ? [r.feel || ""] : []).concat([r.size || "One size", r.msrp != null ? "$" + Number(r.msrp).toLocaleString("en-US") : r.note || "", r.sku, r.upc || "", dimsOf(r), trio(r.box), r.weight != null ? r.weight + " lb" : ""]);
       })));
     }
