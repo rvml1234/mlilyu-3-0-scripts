@@ -70,8 +70,10 @@ def cell(seg, col):
     rest = seg[m.end():]
     if m.group(1) == "p":
         return text(rest[: rest.index("</p>")])
-    v = re.search(r'<p class="specs-td__value(?![^"]*w-dyn-bind-empty)[^"]*">(.*?)</p>', rest[:4000], re.S)
-    return text(v.group(1)) if v else ""
+    # the cell's own value is the first .specs-td__value after it; an empty one (w-dyn-bind-empty) means no value, not "read on" (Sierra Topper has no UPC,
+    # and skipping it read the MSRP cell instead, 2026-12-02)
+    v = re.search(r'<p class="specs-td__value([^"]*)">(.*?)</p>', rest[:4000], re.S)
+    return "" if not v or "w-dyn-bind-empty" in v.group(1) else text(v.group(2))
 
 
 def main():
@@ -85,7 +87,8 @@ def main():
         pieces = re.split(r'(?=<div[^>]*class="specs-item w-dyn-item")', panel)[1:]
         for seg in pieces:
             head = seg[: seg.index(">")]
-            name = text(re.search(r'class="specs-item__name">(.*?)</p>', seg, re.S).group(1)) if 'specs-item__name' in seg else ""
+            nm = re.search(r'class="specs-item__name(?: [^"]*)?">(.*?)</p>', seg, re.S)   # empty when a SKU has no spec sheet (class gains w-dyn-bind-empty)
+            name = text(nm.group(1)) if nm else ""
             if not name:
                 pm = re.search(r'class="specs-product__name">(.*?)</p>', seg, re.S)
                 name = text(pm.group(1)) if pm else ""
