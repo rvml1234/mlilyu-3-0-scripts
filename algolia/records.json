@@ -208,7 +208,7 @@
    "Split Cal King"
   ],
   "skuCount": 6,
-  "url": "/find-specs?type=base&q=MS100%20Adjustable%20Base",
+  "url": "/bases/ms100",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
  },
  {
@@ -231,7 +231,7 @@
    "Split Cal King"
   ],
   "skuCount": 7,
-  "url": "/find-specs?type=base&q=MS200%20Adjustable%20Base",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -254,7 +254,7 @@
    "Split Cal King"
   ],
   "skuCount": 7,
-  "url": "/find-specs?type=base&q=MS300%20Adjustable%20Base",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -273,7 +273,7 @@
    "Split Cal King"
   ],
   "skuCount": 3,
-  "url": "/find-specs?type=base&q=MS600%20Adjustable%20Base",
+  "url": "/bases/ms600",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581739641f06df11b1e_mlily-search-thumb-ms600.jpg"
  },
  {
@@ -283,7 +283,7 @@
   "category": "Adjustable bases",
   "kind": "Base",
   "name": "PowerCool Adjustable Base",
-  "alias": "",
+  "alias": "PowerCool Pro Base",
   "meta": "",
   "feels": [],
   "sizes": [
@@ -292,7 +292,7 @@
    "Split Cal King"
   ],
   "skuCount": 3,
-  "url": "/find-specs?type=base&q=PowerCool%20Adjustable%20Base",
+  "url": "/bases/powercool-base",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817a873ae24d30c22d_mlily-search-thumb-powercool-base.jpg"
  },
  {
@@ -670,6 +670,50 @@
   "skuCount": 1,
   "url": "/pillows/essential-ventilated-foam",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458314d69c48bb0799d0_mlily-search-thumb-essential-ventilated-foam.jpg"
+ },
+ {
+  "objectID": "product-base-value-base",
+  "type": "product",
+  "typeRank": 0,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Value Base",
+  "alias": "",
+  "meta": "",
+  "feels": [],
+  "sizes": [
+   "Twin",
+   "Twin XL",
+   "Full",
+   "Queen",
+   "King",
+   "Cal King"
+  ],
+  "skuCount": 6,
+  "url": "/bases/value-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+ },
+ {
+  "objectID": "product-base-folding-base",
+  "type": "product",
+  "typeRank": 0,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Folding Base",
+  "alias": "",
+  "meta": "",
+  "feels": [],
+  "sizes": [
+   "Twin",
+   "Twin XL",
+   "Full",
+   "Queen",
+   "King",
+   "Cal King"
+  ],
+  "skuCount": 6,
+  "url": "/bases/folding-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
  },
  {
   "objectID": "sku-MWX120T000FT",
@@ -2054,7 +2098,7 @@
   "upc": "799",
   "msrp": 799.0,
   "title": "MS100 Adjustable Base Twin XL",
-  "url": "/find-specs?type=base&q=AMS100TXL0NT",
+  "url": "/bases/ms100",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
  },
  {
@@ -2072,7 +2116,7 @@
   "upc": "999",
   "msrp": 999.0,
   "title": "MS100 Adjustable Base Full",
-  "url": "/find-specs?type=base&q=AMS100F000NT",
+  "url": "/bases/ms100",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
  },
  {
@@ -2090,7 +2134,7 @@
   "upc": "1099",
   "msrp": 1099.0,
   "title": "MS100 Adjustable Base Queen",
-  "url": "/find-specs?type=base&q=AMS100Q000NT",
+  "url": "/bases/ms100",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
  },
  {
@@ -2108,7 +2152,7 @@
   "upc": "1199",
   "msrp": 1199.0,
   "title": "MS100 Adjustable Base King",
-  "url": "/find-specs?type=base&q=AMS100K000NT",
+  "url": "/bases/ms100",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
  },
  {
@@ -2126,7 +2170,7 @@
   "upc": "1199",
   "msrp": 1199.0,
   "title": "MS100 Adjustable Base Cal King",
-  "url": "/find-specs?type=base&q=AMS100CK00NT",
+  "url": "/bases/ms100",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
  },
  {
@@ -2144,7 +2188,7 @@
   "upc": "799",
   "msrp": 799.0,
   "title": "MS100 Adjustable Base Split Cal King",
-  "url": "/find-specs?type=base&q=AMS100CKS0NT",
+  "url": "/bases/ms100",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
  },
  {
@@ -2162,7 +2206,7 @@
   "upc": "00810141755819",
   "msrp": 1199.0,
   "title": "MS200 Adjustable Base Twin",
-  "url": "/find-specs?type=base&q=AMS200T0000T",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -2180,7 +2224,7 @@
   "upc": "00810141755826",
   "msrp": 1199.0,
   "title": "MS200 Adjustable Base Twin XL",
-  "url": "/find-specs?type=base&q=AMS200TXL00T",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -2198,7 +2242,7 @@
   "upc": "00810141755840",
   "msrp": 1299.0,
   "title": "MS200 Adjustable Base Full",
-  "url": "/find-specs?type=base&q=AMS200F0000T",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -2216,7 +2260,7 @@
   "upc": "00810141755857",
   "msrp": 1399.0,
   "title": "MS200 Adjustable Base Queen",
-  "url": "/find-specs?type=base&q=AMS200Q0000T",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -2234,7 +2278,7 @@
   "upc": "00810141755864",
   "msrp": 1599.0,
   "title": "MS200 Adjustable Base King",
-  "url": "/find-specs?type=base&q=AMS200K0000T",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -2252,7 +2296,7 @@
   "upc": "00810141755871",
   "msrp": 1599.0,
   "title": "MS200 Adjustable Base Cal King",
-  "url": "/find-specs?type=base&q=AMS200CK000T",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -2270,7 +2314,7 @@
   "upc": "00840418693445",
   "msrp": 1199.0,
   "title": "MS200 Adjustable Base Split Cal King",
-  "url": "/find-specs?type=base&q=AMS200SCK00T",
+  "url": "/bases/ms200",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
  },
  {
@@ -2288,7 +2332,7 @@
   "upc": "00810141755888",
   "msrp": 1499.0,
   "title": "MS300 Adjustable Base Twin XL",
-  "url": "/find-specs?type=base&q=AMS300TXL00T",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -2306,7 +2350,7 @@
   "upc": "00810141755901",
   "msrp": 1599.0,
   "title": "MS300 Adjustable Base Full",
-  "url": "/find-specs?type=base&q=AMS300F0000T",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -2324,7 +2368,7 @@
   "upc": "00810141755918",
   "msrp": 1799.0,
   "title": "MS300 Adjustable Base Queen",
-  "url": "/find-specs?type=base&q=AMS300Q0000T",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -2342,7 +2386,7 @@
   "upc": "00810141755925",
   "msrp": 1999.0,
   "title": "MS300 Adjustable Base King",
-  "url": "/find-specs?type=base&q=AMS300K0000T",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -2360,7 +2404,7 @@
   "upc": "00810141755932",
   "msrp": 1999.0,
   "title": "MS300 Adjustable Base Cal King",
-  "url": "/find-specs?type=base&q=AMS300CK000T",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -2378,7 +2422,7 @@
   "upc": "2099",
   "msrp": 2099.0,
   "title": "MS300 Adjustable Base Split Head King",
-  "url": "/find-specs?type=base&q=AMS300SHK00T",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -2396,7 +2440,7 @@
   "upc": "00840418693452",
   "msrp": 1499.0,
   "title": "MS300 Adjustable Base Split Cal King",
-  "url": "/find-specs?type=base&q=AMS300SCK00T",
+  "url": "/bases/ms300",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
  },
  {
@@ -2414,7 +2458,7 @@
   "upc": "00840418683545",
   "msrp": 2099.0,
   "title": "MS600 Adjustable Base Twin XL",
-  "url": "/find-specs?type=base&q=AMS600TXL00T",
+  "url": "/bases/ms600",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581739641f06df11b1e_mlily-search-thumb-ms600.jpg"
  },
  {
@@ -2432,7 +2476,7 @@
   "upc": "00840418683552",
   "msrp": 2399.0,
   "title": "MS600 Adjustable Base Queen",
-  "url": "/find-specs?type=base&q=AMS600Q0000T",
+  "url": "/bases/ms600",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581739641f06df11b1e_mlily-search-thumb-ms600.jpg"
  },
  {
@@ -2450,7 +2494,7 @@
   "upc": "00840418683569",
   "msrp": 2099.0,
   "title": "MS600 Adjustable Base Split Cal King",
-  "url": "/find-specs?type=base&q=AMS600SCK00T",
+  "url": "/bases/ms600",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581739641f06df11b1e_mlily-search-thumb-ms600.jpg"
  },
  {
@@ -2460,7 +2504,7 @@
   "category": "Adjustable bases",
   "kind": "Base",
   "name": "PowerCool Adjustable Base",
-  "alias": "",
+  "alias": "PowerCool Pro Base",
   "feel": "",
   "size": "Twin XL",
   "color": "Black",
@@ -2468,7 +2512,7 @@
   "upc": "2999",
   "msrp": 2999.0,
   "title": "PowerCool Pro Base Twin XL",
-  "url": "/find-specs?type=base&q=AMBPC2STXL0T",
+  "url": "/bases/powercool-base",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817a873ae24d30c22d_mlily-search-thumb-powercool-base.jpg"
  },
  {
@@ -2478,7 +2522,7 @@
   "category": "Adjustable bases",
   "kind": "Base",
   "name": "PowerCool Adjustable Base",
-  "alias": "",
+  "alias": "PowerCool Pro Base",
   "feel": "",
   "size": "Queen",
   "color": "Black",
@@ -2486,7 +2530,7 @@
   "upc": "3999",
   "msrp": 3999.0,
   "title": "PowerCool Pro Base Queen",
-  "url": "/find-specs?type=base&q=AMBPC2SQ000T",
+  "url": "/bases/powercool-base",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817a873ae24d30c22d_mlily-search-thumb-powercool-base.jpg"
  },
  {
@@ -2496,7 +2540,7 @@
   "category": "Adjustable bases",
   "kind": "Base",
   "name": "PowerCool Adjustable Base",
-  "alias": "",
+  "alias": "PowerCool Pro Base",
   "feel": "",
   "size": "Split Cal King",
   "color": "Black",
@@ -2504,7 +2548,7 @@
   "upc": "2999",
   "msrp": 2999.0,
   "title": "PowerCool Pro Base Split Cal King",
-  "url": "/find-specs?type=base&q=AMBPC2SCKS0T",
+  "url": "/bases/powercool-base",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817a873ae24d30c22d_mlily-search-thumb-powercool-base.jpg"
  },
  {
@@ -3658,5 +3702,221 @@
   "title": "",
   "url": "/pillows/essential-ventilated-foam",
   "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458314d69c48bb0799d0_mlily-search-thumb-essential-ventilated-foam.jpg"
+ },
+ {
+  "objectID": "sku-BQLMPT000VMC",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Value Base",
+  "alias": "",
+  "feel": "",
+  "size": "Twin",
+  "color": "",
+  "sku": "BQLMPT000VMC",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/value-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLMPTXL0VMC",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Value Base",
+  "alias": "",
+  "feel": "",
+  "size": "Twin XL",
+  "color": "",
+  "sku": "BQLMPTXL0VMC",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/value-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLMPF000VMC",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Value Base",
+  "alias": "",
+  "feel": "",
+  "size": "Full",
+  "color": "",
+  "sku": "BQLMPF000VMC",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/value-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLMPQ000VMC",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Value Base",
+  "alias": "",
+  "feel": "",
+  "size": "Queen",
+  "color": "",
+  "sku": "BQLMPQ000VMC",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/value-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLMPK000VMC",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Value Base",
+  "alias": "",
+  "feel": "",
+  "size": "King",
+  "color": "",
+  "sku": "BQLMPK000VMC",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/value-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLMPCK00VMC",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Value Base",
+  "alias": "",
+  "feel": "",
+  "size": "Cal King",
+  "color": "",
+  "sku": "BQLMPCK00VMC",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/value-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLFPT00000C",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Folding Base",
+  "alias": "",
+  "feel": "",
+  "size": "Twin",
+  "color": "",
+  "sku": "BQLFPT00000C",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/folding-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLFPTXL000C",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Folding Base",
+  "alias": "",
+  "feel": "",
+  "size": "Twin XL",
+  "color": "",
+  "sku": "BQLFPTXL000C",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/folding-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLFPF00000C",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Folding Base",
+  "alias": "",
+  "feel": "",
+  "size": "Full",
+  "color": "",
+  "sku": "BQLFPF00000C",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/folding-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLFPQ00000C",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Folding Base",
+  "alias": "",
+  "feel": "",
+  "size": "Queen",
+  "color": "",
+  "sku": "BQLFPQ00000C",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/folding-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLFPK00000C",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Folding Base",
+  "alias": "",
+  "feel": "",
+  "size": "King",
+  "color": "",
+  "sku": "BQLFPK00000C",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/folding-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
+ },
+ {
+  "objectID": "sku-BQLFPCK0000C",
+  "type": "sku",
+  "typeRank": 1,
+  "category": "Adjustable bases",
+  "kind": "Base",
+  "name": "Folding Base",
+  "alias": "",
+  "feel": "",
+  "size": "Cal King",
+  "color": "",
+  "sku": "BQLFPCK0000C",
+  "upc": "",
+  "msrp": null,
+  "title": "",
+  "url": "/bases/folding-base",
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
  }
 ]

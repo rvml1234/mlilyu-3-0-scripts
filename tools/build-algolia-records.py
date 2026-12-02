@@ -8,8 +8,8 @@ Re-run it after the CMS changes and upload records.json again (replace the index
 
 Product links come from the product pages themselves: each template's product index ([data-slug] on the Mattresses and Pillows pages) lists every page, and
 each page's hidden SKU list says which SKUs it sells, so a SKU links to the page that carries it (Find Specs names a few products differently: "MUFC Classic
-Pillow" is the page manchester-united-classic). A page whose SKUs Find Specs doesn't list (the two Essential pillows) is added from the page. Bases, bedding and
-protectors have no product pages yet, so they open Find Specs on their tab, searched for the product (or the SKU).
+Pillow" is the page manchester-united-classic). A page whose SKUs Find Specs doesn't list (the two Essential pillows, the Value and Folding bases) is added from
+the page. Bases have pages since 2026-12-02; bedding and protectors don't yet, so they open Find Specs on their tab, searched for the product (or the SKU).
 Usage: python3 tools/build-algolia-records.py
 """
 import html, json, os, re, sys, urllib.request
@@ -18,7 +18,7 @@ SITE = "https://mlily-u-3-0.webflow.io"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "algolia")
 TABS = {"mattress": ("Mattresses", "Mattress", "/mattresses/"), "pillow": ("Pillows", "Pillow", "/pillows/"),
-        "base": ("Adjustable bases", "Base", None), "bedding": ("Bedding", "Bedding", None), "protector": ("Protectors", "Protector", None)}
+        "base": ("Adjustable bases", "Base", "/bases/"), "bedding": ("Bedding", "Bedding", None), "protector": ("Protectors", "Protector", None)}
 # search thumbnails (2026-12-02, Ramir: "make smaller thumbnails"): 88 x 88 pictures in Webflow's assets, one per product, listed in tools/search-thumbs.json
 # by product key. A record's image is its product's thumbnail; THUMB_KEY names the key where the page slug or the Find Specs name doesn't match it.
 THUMBS = json.load(open(os.path.join(HERE, "search-thumbs.json")))
@@ -111,7 +111,7 @@ def main():
 
     # the product pages: every slug in each template's product index, then each page's own SKU list
     page_of, title_of = {}, {}   # SKU -> page path; page path -> the page's own product name
-    for tab, seed in (("mattress", "/mattresses/wellflex"), ("pillow", "/pillows/harmony-classic")):
+    for tab, seed in (("mattress", "/mattresses/wellflex"), ("pillow", "/pillows/harmony-classic"), ("base", "/bases/ms300")):
         base = TABS[tab][2]
         _, seed_html = get(SITE + seed)
         for slug in dict.fromkeys(re.findall(r'data-slug="([a-z0-9-]+)"', seed_html)):
@@ -184,7 +184,7 @@ def main():
         json.dump(settings, f, ensure_ascii=False, indent=2)
     # the top-bar search's thumbnails before typing and in Recent (2026-12-02): each product page's picture, by its path
     thumbs = {r["url"]: r["image"] for r in records if r["type"] == "product" and r.get("image") and not r["url"].startswith("/find-specs")}
-    for section, keys in (("/bases/", ("ms100", "ms200", "ms300", "ms600", "powercool-base", "value-base", "folding-base")),):   # pages that aren't in the records yet
+    for section, keys in (("/bases/", ("ms100", "ms200", "ms300", "ms600", "powercool-base", "value-base", "folding-base")),):   # fallback for a base page the records missed
         thumbs.update({section + k: THUMBS[k] for k in keys if k in THUMBS and section + k not in thumbs})
     with open(os.path.join(HERE, "..", "shell", "search-thumbs.json"), "w") as f:
         json.dump(thumbs, f, ensure_ascii=False, separators=(",", ":"))
