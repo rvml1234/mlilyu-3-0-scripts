@@ -10,7 +10,8 @@
    pdp.js loads this file (with pdp/dialogs.css) the first time a button is hovered, focused or clicked; the dialogs set themselves up when they open. */
 (function () {
   "use strict";
-  var PRODUCT = window.MLILY_PRODUCT || { kind: "mattress", base: "/mattresses/" }, PILLOW = PRODUCT.kind === "pillow", BASE = PRODUCT.kind === "base";
+  var PRODUCT = window.MLILY_PRODUCT || { kind: "mattress", base: "/mattresses/" }, PILLOW = PRODUCT.kind === "pillow", BASE = PRODUCT.kind === "base" || PRODUCT.kind === "bedding",   // bedding (2026-12-02) lines up its At a glance labels like a base
+    BEDDING = PRODUCT.kind === "bedding", NOUN = { pillow: "pillow", base: "base", bedding: "product" }[PRODUCT.kind] || "mattress";
   function txt(el) { return el && !el.classList.contains("w-dyn-bind-empty") ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function all(root, sel) { return [].slice.call(root.querySelectorAll(sel)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -87,8 +88,8 @@
     feel = feels[0] || "";
     render();
     function tableText() {
-      var noun = PILLOW ? "Pillow" : "Mattress", name = txt(box.querySelector("[data-specs-title]"));
-      var head = [noun, "Feel", "Size", "SKU", "UPC", "MSRP (USD)", PILLOW ? "Pillow dimensions" : "Mattress W x L x H (in)", "Box L x W x H (in)", "Box weight (lb)"];
+      var noun = NOUN.charAt(0).toUpperCase() + NOUN.slice(1), name = txt(box.querySelector("[data-specs-title]"));
+      var head = [noun, BEDDING ? "Color" : "Feel", "Size", "SKU", "UPC", "MSRP (USD)", PILLOW ? "Pillow dimensions" : "Mattress W x L x H (in)", "Box L x W x H (in)", "Box weight (lb)"];
       return [head].concat(shown().map(function (r) {
         return [name, r.feel, r.size || "One size", r.sku, r.upc, r.msrp.replace(/[$,]/g, "") || r.note, r.dims, r.box, r.weight];
       })).map(function (line) { return line.join("\t"); }).join("\n");
@@ -194,7 +195,7 @@
         table.innerHTML = html + "</tbody></table>";
       }).catch(function () {
         delete pages[select.value];
-        if (ticket === asked) table.innerHTML = '<p class="compare-dialog__note">' + (PILLOW ? "That pillow" : BASE ? "That base" : "That mattress") + " could not be loaded. Please try again.</p>";
+        if (ticket === asked) table.innerHTML = '<p class="compare-dialog__note">' + "That " + NOUN + " could not be loaded. Please try again.</p>";
       }).then(function () { if (ticket === asked) table.removeAttribute("aria-busy"); });
     }
     // the picker: the other products, from the page's side index (the CMS); the usual pair first selected

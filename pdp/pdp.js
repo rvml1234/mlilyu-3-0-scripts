@@ -19,8 +19,8 @@
   "use strict";
   var main = document.querySelector(".pdp-page");
   if (!main) return;
-  var KIND = { pillow: "pillow", base: "base" }[main.getAttribute("data-product-kind")] || "mattress";   // set on main.pdp-page in the Pillows and Bases templates
-  var PRODUCT_BASE = { pillow: "/pillows/", base: "/bases/" }[KIND] || "/mattresses/";
+  var KIND = { pillow: "pillow", base: "base", bedding: "bedding" }[main.getAttribute("data-product-kind")] || "mattress";   // set on main.pdp-page in the Pillows, Bases and Bedding templates
+  var PRODUCT_BASE = { pillow: "/pillows/", base: "/bases/", bedding: "/bedding/" }[KIND] || "/mattresses/";
   window.MLILY_PRODUCT = { kind: KIND, base: PRODUCT_BASE };
   var HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, "") : "";   // where this file (and its dialogs) is served from
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -102,6 +102,9 @@
     var here = document.documentElement.getAttribute("data-wf-item-slug") || location.pathname.split("/").pop();
     var cols = $$('[data-base-col="' + here + '"]', baseTable);
     if (!cols.length) baseTable.style.display = "none";
+    // bedding: one template serves sheets, duvets and protectors; the protectors' full specs live on the Protectors tab
+    var fullSpecs = $("[data-specs-full]");
+    if (KIND === "bedding" && cols.length && fullSpecs) fullSpecs.setAttribute("href", "/find-specs?type=protector");
     cols.forEach(function (c) { c.classList.add("is-current"); });
     var head = cols.filter(function (c) { return c.tagName === "TH"; })[0], link = head && $("a", head);
     if (link) {
@@ -122,9 +125,11 @@
   if (feelsSec && $$(".feels__cells", feelsSec).length < 2) feelsSec.style.display = "none";
   var faqSec = $(".faq");
   if (faqSec && !countItems(faqSec)) faqSec.style.display = "none";
-  // Pillows: the collection's two pillows link to each other and keep the catalog order on both pages; What's inside markers sit where the CMS puts them
+  // Pillows, and the two duvet inserts (bedding, 2026-12-02): the pair link to each other and keep the catalog order on both pages; What's inside markers sit where the CMS puts them
   var pillowCards = $(".variant-cards");
-  if (KIND === "pillow" && pillowCards) {
+  var sibCard = $('[data-pillow-card="sibling"]');
+  if (KIND === "bedding" && sibCard && !sibCard.getAttribute("data-slug")) { $(".variant-group").style.display = "none"; pillowCards = null; }   // bedding without a sibling: no cards
+  if ((KIND === "pillow" || KIND === "bedding") && pillowCards) {
     var cardOrder = function (card) { return Number($("[data-pillow-card]", card).getAttribute("data-order")) || 0; };
     $$(".variant-card", pillowCards).sort(function (a, b) { return cardOrder(a) - cardOrder(b); }).forEach(function (card) {
       var link = $("[data-pillow-card]", card), to = link.getAttribute("data-slug");
@@ -282,13 +287,14 @@
     function number(v) { return v === "" || isNaN(v) ? null : Number(v); }
     function triple(v) { var a = v ? v.split(/\s*x\s*/i).map(Number) : []; return a.length === 3 && a.every(isFinite) ? a : null; }
     function sizeAt(r) { var i = SIZE_ORDER.indexOf(r.size); return i < 0 ? 99 : i; }
-    var rows = $$("[data-pdp-skus] [data-product]").filter(function (row) { return row.getAttribute("data-product") === slug; }).map(function (row, i) {
+    // bedding: the size chips hold one color (White); every color's SKU is in the Find Specs rows, the color in their "feel" field
+    var rows = $$(KIND === "bedding" ? "[data-specs-rows] [data-product]" : "[data-pdp-skus] [data-product]").filter(function (row) { return row.getAttribute("data-product") === slug; }).map(function (row, i) {
       return {
         at: i, feel: field(row, "feel"), size: field(row, "size"), sku: field(row, "sku"), upc: field(row, "upc"), part: field(row, "part"),
         msrp: number(field(row, "msrp")), note: field(row, "msrp-note"), printed: field(row, "printed"), dims: triple(field(row, "dims")), box: triple(field(row, "box")), weight: number(field(row, "weight")),
         notes: raw(row, "notes").split(/\n+/).map(function (n) { return n.trim(); }).filter(Boolean)
       };
-    }).sort(function (a, b) { return sizeAt(a) - sizeAt(b) || a.at - b.at; });
+    }).sort(function (a, b) { return KIND === "bedding" ? a.at - b.at : sizeAt(a) - sizeAt(b) || a.at - b.at; });   // bedding: the CMS order, color by color
     return rows.length ? { name: text($(".product-hero__title")), slug: slug, source: "MLILY 2026 Ecommerce Guide (Universal), Oct 26" + (KIND === "pillow" ? "; dimensions from the Pocket Catalog 2026" : ""), msrpSource: "MLILY Price Book 2026", rows: rows } : null;
   }
   window.MLILY_MATTRESS_SPECS = readSpecs();
@@ -319,15 +325,25 @@
     var chips = $$(".icon-set__caption").map(text).filter(Boolean);
     if (chips.length) out.push("**Highlights:** " + chips.join(", "));
     var feels = $$(".variant-card").map(function (c) { return { label: text($(".variant-card__title", c)), line: text($(".variant-card__desc", c)) }; }).filter(function (f) { return f.label; });
-    if (feels.length) { out.push(KIND === "pillow" ? "## Collection" : "## Firmness"); out.push(feels.map(function (f) { return "- **" + f.label + "**" + (f.line ? ": " + f.line : ""); }).join("\n")); }
+    if (feels.length && shown($(".variant-group"))) { out.push({ pillow: "## Collection", bedding: "## Duvet inserts" }[KIND] || "## Firmness"); out.push(feels.map(function (f) { return "- **" + f.label + "**" + (f.line ? ": " + f.line : ""); }).join("\n")); }
     var sizes = sizeLabels();
     if (sizes.length) out.push("**Sizes:** " + sizes.join(", "));
+    // bedding (2026-12-02): Colors and Inside the package are rich text, one paragraph per color or size
+    var richLines = function (el) {   // "<strong>White</strong> Twin, Full" reads "**White:** Twin, Full"
+      return el && !el.classList.contains("w-dyn-bind-empty") ? $$("p, li", el).map(function (p) {
+        var b = $("strong, b", p), lead = b ? text(b) : "", all = text(p);
+        return lead && all.indexOf(lead) === 0 ? "**" + lead + ":** " + all.slice(lead.length).replace(/^[\s:]+/, "") : all;
+      }).filter(Boolean) : [];
+    };
+    var colors = richLines($("[data-colors-list]")), pack = richLines($("[data-package-list]"));
+    if (colors.length) { out.push("## Colors"); out.push(colors.map(function (l) { return "- " + l; }).join("\n") + (filled($("[data-colors-note]")) ? "\n\n" + text($("[data-colors-note]")) : "")); }
     var facts = $$(".facts__cell").filter(shown).map(function (c) { return [text($(".facts__label", c)), text($(".facts__value", c))]; }).filter(function (r) { return r[1]; });
     if (facts.length) { out.push("## At a glance"); out.push(facts.map(function (r) { return "- " + r[0] + ": " + r[1]; }).join("\n")); }
+    if (pack.length) { out.push("## Inside the package"); out.push(pack.map(function (l) { return "- " + l; }).join("\n") + (filled($("[data-package-source]")) ? "\n\n" + text($("[data-package-source]")) + "." : "")); }
     if (specs) {
       var multi = specs.rows.some(function (r) { return r.feel; });
       out.push("## Sizes and specs");
-      out.push(mdTable((multi ? ["Feel"] : []).concat(["Size", "MSRP", "SKU", "UPC", { pillow: "Pillow", base: "Base" }[KIND] || "Mattress", "Box", "Box weight"]), specs.rows.map(function (r) {
+      out.push(mdTable((multi ? [KIND === "bedding" ? "Color" : "Feel"] : []).concat(["Size", "MSRP", "SKU", "UPC", { pillow: "Pillow", base: "Base", bedding: "Product" }[KIND] || "Mattress", "Box", "Box weight"]), specs.rows.map(function (r) {
         return (multi ? [r.feel || ""] : []).concat([r.size || "One size", r.msrp != null ? "$" + Number(r.msrp).toLocaleString("en-US") : r.note || "", r.sku, r.upc || "", dimsOf(r), trio(r.box), r.weight != null ? r.weight + " lb" : ""]);
       })));
     }

@@ -9,7 +9,8 @@ Re-run it after the CMS changes and upload records.json again (replace the index
 Product links come from the product pages themselves: each template's product index ([data-slug] on the Mattresses and Pillows pages) lists every page, and
 each page's hidden SKU list says which SKUs it sells, so a SKU links to the page that carries it (Find Specs names a few products differently: "MUFC Classic
 Pillow" is the page manchester-united-classic). A page whose SKUs Find Specs doesn't list (the two Essential pillows, the Value and Folding bases) is added from
-the page. Bases have pages since 2026-12-02; bedding and protectors don't yet, so they open Find Specs on their tab, searched for the product (or the SKU).
+the page. Bases have pages since 2026-12-02, and bedding and protectors share /bedding/ (same day); a product without a page opens Find Specs on its tab,
+searched for the product (or the SKU).
 Usage: python3 tools/build-algolia-records.py
 """
 import html, json, os, re, sys, urllib.request
@@ -18,7 +19,7 @@ SITE = "https://mlily-u-3-0.webflow.io"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "algolia")
 TABS = {"mattress": ("Mattresses", "Mattress", "/mattresses/"), "pillow": ("Pillows", "Pillow", "/pillows/"),
-        "base": ("Adjustable bases", "Base", "/bases/"), "bedding": ("Bedding", "Bedding", None), "protector": ("Protectors", "Protector", None)}
+        "base": ("Adjustable bases", "Base", "/bases/"), "bedding": ("Bedding", "Bedding", "/bedding/"), "protector": ("Protectors", "Protector", "/bedding/")}
 # search thumbnails (2026-12-02, Ramir: "make smaller thumbnails"): 88 x 88 pictures in Webflow's assets, one per product, listed in tools/search-thumbs.json
 # by product key. A record's image is its product's thumbnail; THUMB_KEY names the key where the page slug or the Find Specs name doesn't match it.
 THUMBS = json.load(open(os.path.join(HERE, "search-thumbs.json")))
@@ -111,7 +112,7 @@ def main():
 
     # the product pages: every slug in each template's product index, then each page's own SKU list
     page_of, title_of = {}, {}   # SKU -> page path; page path -> the page's own product name
-    for tab, seed in (("mattress", "/mattresses/wellflex"), ("pillow", "/pillows/harmony-classic"), ("base", "/bases/ms300")):
+    for tab, seed in (("mattress", "/mattresses/wellflex"), ("pillow", "/pillows/harmony-classic"), ("base", "/bases/ms300"), ("bedding", "/bedding/soft-washed-sheets")):   # protectors live under /bedding/ too
         base = TABS[tab][2]
         _, seed_html = get(SITE + seed)
         for slug in dict.fromkeys(re.findall(r'data-slug="([a-z0-9-]+)"', seed_html)):
