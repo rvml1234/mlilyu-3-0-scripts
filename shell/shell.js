@@ -93,8 +93,13 @@
   var PRODUCTS = $$(".side-index__product[data-slug]").map(function (a) {
     return { slug: a.getAttribute("data-slug"), name: a.textContent.replace(/\s+/g, " ").trim(), sub: a.getAttribute("data-sub") || "", el: a };
   }).filter(function (p) { return p.slug; });
-  var PRODUCT_PAGE = document.querySelector('[data-product-kind="pillow"]') ? "pillow" : "mattress";
-  var WORDS = PRODUCT_PAGE === "pillow" ? { one: "pillow", many: "pillows", One: "Pillow", Many: "Pillows", base: "/pillows/" } : { one: "mattress", many: "mattresses", One: "Mattress", Many: "Mattresses", base: "/mattresses/" };
+  // product templates mark main.pdp-page with data-product-kind (pillow, base); none means mattress. Bases added 2026-12-02 (index links under /bases/).
+  var PRODUCT_PAGE = ({ pillow: "pillow", base: "base" })[(document.querySelector("[data-product-kind]") || { getAttribute: function () { return ""; } }).getAttribute("data-product-kind")] || "mattress";
+  var WORDS = {
+    pillow: { one: "pillow", many: "pillows", One: "Pillow", Many: "Pillows", base: "/pillows/" },
+    base: { one: "base", many: "bases", One: "Base", Many: "Bases", base: "/bases/" },
+    mattress: { one: "mattress", many: "mattresses", One: "Mattress", Many: "Mattresses", base: "/mattresses/" }
+  }[PRODUCT_PAGE];
   function productHref(slug) { return WORDS.base + slug; }
   PRODUCTS.forEach(function (p) {
     p.el.setAttribute("href", productHref(p.slug));
