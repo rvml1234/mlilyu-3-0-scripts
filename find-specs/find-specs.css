@@ -18,6 +18,41 @@
   .find-specs__panel { background-image: linear-gradient(var(--_theme---frame), var(--_theme---frame)); background-size: 100% 96px; background-repeat: no-repeat; }
 }
 
+/* Panel edge that stays while you scroll (2026-12-03, Ramir: "maintain the curve as we scroll down as well", then "add this sort of shadow the way
+   runway does it": Runway App Studio's panel has 0 0 0 1px rgba(0,0,0,.05), 0 1px 2px rgba(19,19,22,.04), 0 2px 8px rgba(19,19,22,.04)). The window
+   scrolls, not the panel, so the panel's rounded top and its top edge scroll away under the sticky breadcrumb row. The row draws them instead: its
+   ::before / ::after hang 8 px below it on the panel's top corners (frame tone outside an 8 px curve, the ring on the curve) and reach 10 px past the
+   panel's sides, over the panel's own ring and shadow beside the row (fading out under the corner); its bottom pixel row is the ring along the top edge.
+   At the top of the page they sit exactly on the banner's own corners. Dark: a faint light ring instead (a dark one doesn't show on the dark frame).
+   Desktop layout only (992 px and up); the same rules as pdp.css. */
+:root { --pnl-ring: rgba(255, 255, 255, .06); --pnl-lift: rgba(0, 0, 0, .2); }
+.theme-light { --pnl-ring: rgba(0, 0, 0, .05); --pnl-lift: rgba(19, 19, 22, .04); }
+@media (min-width: 992px) {
+  .find-specs__panel { box-shadow: 0 0 0 1px var(--pnl-ring), 0 1px 2px var(--pnl-lift), 0 2px 8px var(--pnl-lift); }
+  .find-specs__panel > .page-crumbs { background-image: linear-gradient(var(--pnl-ring), var(--pnl-ring)); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; }
+  .find-specs__panel > .page-crumbs::before, .find-specs__panel > .page-crumbs::after { content: ""; position: absolute; top: 0; width: 18px; height: calc(100% + 8px); pointer-events: none; background-repeat: no-repeat; }
+  .find-specs__panel > .page-crumbs::before {
+    left: -10px;
+    background-image:
+      radial-gradient(circle at 100% 100%, transparent 7.5px, var(--pnl-ring) 8.5px, var(--pnl-ring) 8.75px, transparent 9.5px),
+      radial-gradient(circle at 100% 100%, transparent 7.5px, var(--_theme---frame) 8.5px),
+      linear-gradient(var(--_theme---frame), var(--_theme---frame)),
+      linear-gradient(var(--_theme---frame), transparent);
+    background-size: 9px 9px, 9px 9px, 10px calc(100% - 8px), 9px 8px;
+    background-position: 100% 100%, 100% 100%, 0 0, 0 100%;
+  }
+  .find-specs__panel > .page-crumbs::after {
+    right: -10px;
+    background-image:
+      radial-gradient(circle at 0 100%, transparent 7.5px, var(--pnl-ring) 8.5px, var(--pnl-ring) 8.75px, transparent 9.5px),
+      radial-gradient(circle at 0 100%, transparent 7.5px, var(--_theme---frame) 8.5px),
+      linear-gradient(var(--_theme---frame), var(--_theme---frame)),
+      linear-gradient(var(--_theme---frame), transparent);
+    background-size: 9px 9px, 9px 9px, 10px calc(100% - 8px), 9px 8px;
+    background-position: 0 100%, 0 100%, 100% 0, 100% 100%;
+  }
+}
+
 /* Each row carries its product's header; only the first row of a group shows it */
 .specs-item__group { display: none; }
 .specs-item.is-first .specs-item__group { display: block; }
