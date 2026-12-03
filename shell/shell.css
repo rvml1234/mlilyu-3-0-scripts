@@ -40,7 +40,7 @@ html.sh-lock, html.sh-lock body { overflow: hidden; }
 .sh-search__box:focus-within .sh-kbd { visibility: hidden; }
 .sh-search__input {
   flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent;
-  color: var(--sh-ink); font: 400 15px/20px var(--sh-font); -webkit-appearance: none; appearance: none;   /* 15 px (2026-12-02: the bigger field) */
+  color: var(--sh-ink); font: 400 12px/16px var(--sh-font); -webkit-appearance: none; appearance: none;   /* 12 px (2026-12-03, Ramir: the top search matches the index search's size; the dashboard search will be the big one). Under 992 px the open panel keeps 44 px / 15 px */
 }
 .sh-search__input::placeholder { color: var(--sh-mute); opacity: 1; }
 .sh-search__input::-webkit-search-cancel-button, .sh-search__input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
