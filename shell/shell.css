@@ -38,31 +38,12 @@ html.sh-lock, html.sh-lock body { overflow: hidden; }
 .sh-search:hover .sh-search__box { border-color: var(--sh-field-on); }
 .sh-search:focus-visible { outline: none; }
 .sh-search:focus-visible .sh-search__box { border-color: var(--sh-field-on); outline: 2px solid var(--sh-accent); outline-offset: 2px; }
-.sh-palette { position: fixed; inset: 0; z-index: 90; }
-.sh-palette[hidden] { display: none; }
-.sh-palette__scrim { position: absolute; inset: 0; background: var(--sh-scrim); opacity: 0; transition: opacity .2s ease; }
-.sh-palette__panel { position: relative; display: flex; flex-direction: column; width: min(680px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 20vh));
-  margin: 12vh auto 0; overflow: hidden; border: 1px solid var(--sh-line); border-radius: var(--sh-r-panel); background: var(--sh-frame); color: var(--sh-ink);
-  opacity: 0; transform: translateY(-8px) scale(.985); transition: opacity .2s var(--sh-ease), transform .2s var(--sh-ease); }
+/* The modal itself is built in Webflow (Shell top bar component, sh-palette__* classes: layout, type, colours, the phone layout). Here: only its states. */
+.sh-palette:not([hidden]) { display: block; }
 .sh-palette.is-open .sh-palette__scrim, .sh-palette.is-open .sh-palette__panel { opacity: 1; }
 .sh-palette.is-open .sh-palette__panel { transform: none; }
-.sh-palette__form { display: flex; flex: none; align-items: center; gap: 8px; height: 60px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--sh-line); }
-.sh-palette__field { display: flex; flex: 1; align-items: center; gap: 14px; height: 100%; min-width: 0; margin: 0; cursor: text; }
-.sh-palette__icon { width: 20px; height: 20px; color: var(--sh-accent); }
-.sh-palette__input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--sh-ink);
-  font: 400 16px/24px var(--sh-font); -webkit-appearance: none; appearance: none; }
-.sh-palette__input::placeholder { color: var(--sh-mute); opacity: 1; }
+.sh-palette__input { -webkit-appearance: none; appearance: none; }
 .sh-palette__input::-webkit-search-cancel-button, .sh-palette__input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
-.sh-palette__close { color: var(--sh-read); }
-.sh-palette__close:hover { color: var(--sh-ink); }
-.sh-results.sh-palette__results { position: static; flex: 1 1 auto; width: auto; max-height: none; min-height: 0; padding: 4px 8px 8px; border: 0; border-radius: 0; background: transparent; overscroll-behavior: contain; }
-.sh-palette__foot { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--sh-line);
-  color: var(--sh-mute-frame); font: 400 12px/16px var(--sh-font); }
-.sh-palette__keys { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.sh-palette__key { display: inline-flex; align-items: center; gap: 4px; }
-.sh-palette__key kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 2px; padding: 0 5px; border: 1px solid var(--sh-control);
-  border-radius: var(--sh-r); color: var(--sh-read); font: 500 11px/1 var(--sh-font); }
-.sh-palette__credit { flex: none; }
 .sh-results { margin: 0; overflow: auto; }
 .sh-results[hidden] { display: none; }
 .sh-results__label { margin: 8px 0 8px; padding-inline: 10px; color: var(--sh-mute-frame); font: 600 13px/18px var(--sh-font); }
@@ -79,14 +60,8 @@ html.sh-lock, html.sh-lock body { overflow: hidden; }
 .sh-option.is-active .sh-option__enter { visibility: visible; }
 .sh-option.is-active { background: var(--sh-page); }
 .sh-results__note { margin: 6px 0 2px; padding: 8px 10px 4px; color: var(--sh-mute-frame); font: 400 13px/21px var(--sh-font); }
-/* under 768 px the modal fills the screen; the key hints go (touch) */
-@media screen and (max-width: 767px) {
-  .sh-palette__panel { width: 100%; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; }
-  .sh-palette__form { height: var(--sh-top); padding-left: 16px; }
-  .sh-palette__keys { display: none; }
-  .sh-palette__foot { justify-content: flex-end; padding: 10px 16px; }
-  .sh-palette__foot:not(:has(a)) { display: none; }
-}
+/* under 768 px the modal fills the screen (Webflow); with no Algolia credit the footer has nothing left to show */
+@media screen and (max-width: 767px) { .sh-palette__foot:not(:has(a)) { display: none; } }
 
 /* ---- account menu --------------------------------------------------------------------------------------------------------------------- */
 .sh-menu { position: fixed; z-index: 75; min-width: 240px; margin: 0; padding: 6px; border: 1px solid var(--sh-line); border-radius: var(--sh-r-pop); background: var(--sh-frame); }

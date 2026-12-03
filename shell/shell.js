@@ -480,7 +480,6 @@
     if (openLayerEl === palette) closeLayer(restore);
   }
   if (searchBox) {
-    var ph = $(".sh-search__placeholder", searchBox);
     // the top bar field: a button that opens the modal, still drawn as a field
     searchBox.setAttribute("role", "button"); searchBox.tabIndex = 0;
     searchBox.setAttribute("aria-haspopup", "dialog"); searchBox.setAttribute("aria-controls", "sh-palette"); searchBox.setAttribute("aria-expanded", "false");
@@ -490,28 +489,22 @@
     searchBox.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPalette(searchBox); }
     });
-    palette = document.createElement("div");
-    palette.className = "sh-palette"; palette.id = "sh-palette"; palette.hidden = true;
-    palette.setAttribute("role", "dialog"); palette.setAttribute("aria-modal", "true"); palette.setAttribute("aria-label", "Search");
-    var keys = function (k, t) { return '<span class="sh-palette__key">' + k.map(function (x) { return "<kbd>" + x + "</kbd>"; }).join("") + t + "</span>"; };
-    palette.innerHTML = '<div class="sh-palette__scrim" data-sh-close></div><div class="sh-palette__panel">' +
-      '<form class="sh-palette__form" role="search" aria-label="Site"><label class="sh-palette__field" for="sh-q">' + icon("search", "sh-palette__icon") + "</label>" +
-      '<button type="button" class="sh-js-btn sh-js-btn--icon sh-palette__close" aria-label="Close search" data-sh-close>' + icon("close") + "</button></form>" +
-      '<div class="sh-palette__foot">' + '<span class="sh-palette__keys" aria-hidden="true">' + keys(["↓", "↑"], "Navigate") + keys(["↵"], "Select") + keys(["Esc"], "Close") + "</span>" +
-      (ALG ? '<a class="sh-results__credit sh-palette__credit" href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a>' : "") + "</div></div>";
-    var form = $(".sh-palette__form", palette), field = $(".sh-palette__field", palette);
-    input = document.createElement("input");
-    input.type = "search"; input.id = "sh-q"; input.className = "sh-palette__input";
-    input.placeholder = ph ? ph.textContent.trim() : NAV.search.label;
-    input.setAttribute("aria-label", NAV.search.label);
-    input.autocomplete = "off"; input.spellcheck = false;
-    input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list"); input.setAttribute("aria-expanded", "false"); input.setAttribute("aria-controls", "sh-results");
-    field.appendChild(input);
-    results = document.createElement("div");
-    results.className = "sh-results sh-palette__results"; results.id = "sh-results"; results.hidden = true;
-    results.setAttribute("role", "listbox"); results.setAttribute("aria-label", "Search results");
-    form.parentNode.insertBefore(results, form.nextSibling);
+    // The modal is built in Webflow, in the Shell top bar component (2026-12-03, Ramir: "make sure our changes ... are reflected in the webflow designer"):
+    // [data-sh-palette] with its scrim, field row, results list and keys row. The script only moves it to <body> (the top bar is fixed at z-index 70, which
+    // would cap the modal under the drawers) and drives it.
+    palette = $("[data-sh-palette]");
+  }
+  if (searchBox && palette) {
+    palette.hidden = true;
+    if (!palette.id) palette.id = "sh-palette";
     document.body.appendChild(palette);
+    var form = $("[data-sh-palette-form]", palette);
+    input = $("[data-sh-palette-input]", palette);
+    results = $("[data-sh-palette-results]", palette);
+    results.classList.add("sh-results"); results.hidden = true;
+    input.setAttribute("aria-label", NAV.search.label);
+    var credit = $(".sh-palette__credit", palette);
+    if (credit) { credit.target = "_blank"; credit.rel = "noopener"; if (!ALG) credit.remove(); }
     form.addEventListener("submit", function (e) { e.preventDefault(); go(active >= 0 ? shownHits[active] : input.value.trim() ? shownHits[0] : null); });
     input.addEventListener("input", renderResults);
     input.addEventListener("keydown", function (e) {
