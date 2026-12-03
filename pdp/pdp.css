@@ -180,6 +180,14 @@
       linear-gradient(270deg, var(--_theme---banner-phone-side, #101820) 0%, rgba(16, 24, 32, 0) 18%), linear-gradient(90deg, var(--_theme---banner-phone-side, #101820) 0%, rgba(16, 24, 32, 0) 18%);
   }
 }
+/* Banner corners (2026-12-03, Ramir: "Add the corner edging on the top for the hero banner"). The breadcrumb row used to overlap the banner by 8 px, which hid
+   its rounded top corners; Webflow now has .page-crumbs margin-bottom 0. Behind those corners the panel's top takes the frame tone, so they cut into the frame
+   like the top bar and the index, not into the darker panel. 96 px: deeper than the row (52) plus a corner (8), shallower than any banner (360 and up), so only
+   the corners show it. Here, not in Webflow: the API can't keep a theme colour inside a gradient. From 1101 px (the banner is square below that,
+   pdp-laptop.css). Find Specs has the same rule in find-specs.css. */
+@media (min-width: 1100.02px) {
+  .page-panel { background-image: linear-gradient(var(--_theme---frame), var(--_theme---frame)); background-size: 100% 96px; background-repeat: no-repeat; }
+}
 /* dark ink on a light page: no antialiasing (the banner keeps it, it stays dark) */
 .theme-light .pdp-page, .theme-light .find-specs { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 .theme-light .product-hero { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }

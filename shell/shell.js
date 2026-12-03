@@ -5,14 +5,14 @@
    mattresses the page already lists.
 
    1  Links: library routes from the 3.0 sitemap (Draft E); mattress links from each index item's data-slug
-   2  Search (top bar): a real field, "/" to focus, suggestions before typing (recent, this page's products, Find Specs), local results (mattresses, then pages),
+   2  Search (top bar): a real field, ⌘K / Ctrl K to focus, suggestions before typing (recent, this page's products, Find Specs), local results (mattresses, then pages),
       arrows + Enter, Esc; with window.MLILY_ALGOLIA set (site head
       code), products and SKUs of every category come from Algolia (2026-12-01 test) and the pages stay local
       Under 992 px the search icon opens it as a panel under the bar
    3  Menu drawer (☰): the library nav, utilities, language, sign out; Esc, Tab stays inside, focus returns
    4  Account menu: arrows, Home / End, Esc
    5  Theme button: switches the light theme (class theme-light on <html>, the Theme collection's Light mode) and saves the choice
-   6  Mattress index (1101 px and up): the current mattress lists this page's sections; jump + scroll spy; search filters; ⌘K / Ctrl K
+   6  Mattress index (1101 px and up): the current mattress lists this page's sections; jump + scroll spy; search filters; "/" to focus
    7  1100 px and under: a bar under the top bar once the title has scrolled past: switch mattress, jump to a section
    8  Tooltips on the icon buttons */
 (function () {
@@ -52,7 +52,7 @@
       { id: "portal", label: "Partner Portal", href: "https://mlily2020org.my.site.com", external: true, icon: "portal", job: "Stock orders and order questions." }
     ],
     account: { name: "Your store", note: "Shared login from your MLILY rep", language: { label: "Français", href: "/fr" }, signOut: { label: "Sign out", href: "/sign-out" } },
-    search: { label: "Search products and files", key: "/" },
+    search: { label: "Search products and files" },
     extras: [
       { label: "Price Book", parent: "floor-tools", href: "/library/floor-tools/price-book", words: "price book msrp prices" },
       { label: "Display order request", parent: "display", href: "/library/display", words: "display order pop standee headboard" },
@@ -527,14 +527,17 @@
     });
     mqDesk.addEventListener("change", function () { closeSearchPanel(); closeResults(); closeLayer(false); });
   }
-  // "/" opens search (not while typing, not over a dialog)
+  // ⌘K (Mac) / Ctrl K opens search, even from another field; not over a dialog or an open menu. 2026-12-03, Ramir: "k command to the top
+  // and / to the left nav" (it was "/" here and ⌘K on the index). The key cap says which: Webflow's text, set here too so other platforms read Ctrl K.
+  var topKbd = $(".sh-kbd", top);
+  if (topKbd) topKbd.textContent = isMac ? "⌘K" : "Ctrl K";
+  if (input) input.setAttribute("aria-keyshortcuts", isMac ? "Meta+K" : "Control+K");
   document.addEventListener("keydown", function (e) {
-    if (e.key !== NAV.search.key || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (openLayerEl || document.querySelector("dialog[open]")) return;
+    if (!(isMac ? e.metaKey : e.ctrlKey) || e.altKey || e.shiftKey || (e.key !== "k" && e.key !== "K") || e.defaultPrevented) return;
+    if (!input || openLayerEl || document.querySelector("dialog[open]")) return;
     e.preventDefault();
     openSearchPanel();
+    input.select();
   });
 
   /* ---- 6 Mattress index ----------------------------------------------------------------------------------------------------------------- */
@@ -566,7 +569,8 @@
     sInput.setAttribute("aria-label", "Search " + WORDS.many + " and sections");
     sInput.autocomplete = "off"; sInput.spellcheck = false;
     if (sPh) sPh.parentNode.replaceChild(sInput, sPh);
-    if (sKbd && !isMac) sKbd.textContent = "Ctrl K";
+    if (sKbd) sKbd.textContent = "/";   // was ⌘K / Ctrl K (2026-12-03, Ramir: "/ to the left nav")
+    sInput.setAttribute("aria-keyshortcuts", "/");
     if (sBox) sBox.addEventListener("click", function (e) { if (e.target !== sInput) sInput.focus(); });
 
     var setSection = function (id) {
@@ -637,9 +641,12 @@
         else m.click();
       }
     });
+    // "/" focuses the index search: not while typing, not over a dialog or an open menu. Tablet and phone have no index, so "/" stays the browser's there.
     document.addEventListener("keydown", function (e) {
-      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || (e.key !== "k" && e.key !== "K")) return;
-      if (!shown(aside)) return;   // tablet and phone: no index, the shortcut stays the browser's
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (openLayerEl || document.querySelector("dialog[open]") || !shown(aside)) return;
       e.preventDefault();
       sInput.focus(); sInput.select();
     });

@@ -10,6 +10,14 @@
 .specs [hidden] { display: none !important; }
 .specs .w-dyn-empty { display: none; }
 
+/* Banner corners (2026-12-03, Ramir: "Add the corner edging on the top for the hero banner"): the breadcrumb row no longer overlaps the banner
+   (Webflow: .page-crumbs margin-bottom 0, was -8 px), so its rounded top corners show; behind them the panel's top takes the frame tone, not the
+   darker panel. 96 px: deeper than the row (52) plus a corner (8), shallower than the banner. Same rule as pdp.css (.page-panel); Webflow's API
+   can't keep a theme colour inside a gradient. Desktop layout only: the banner is square under 992 px. */
+@media (min-width: 992px) {
+  .find-specs__panel { background-image: linear-gradient(var(--_theme---frame), var(--_theme---frame)); background-size: 100% 96px; background-repeat: no-repeat; }
+}
+
 /* Each row carries its product's header; only the first row of a group shows it */
 .specs-item__group { display: none; }
 .specs-item.is-first .specs-item__group { display: block; }

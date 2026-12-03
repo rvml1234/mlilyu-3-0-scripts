@@ -61,7 +61,8 @@ The Pillows template loads the same `pdp/` and `shell/` files as Mattresses. `ma
 prototype (mlilyu-3-0-shell: js/shell.js, js/side-index.js, data/nav.js). Webflow draws the bar and the index; the script adds:
 
 - Links: library routes from the 3.0 sitemap (Draft E: /library, /library/products ...); each mattress link from the index item's `data-slug`
-- Search: a real field in place of the placeholder, "/" to focus, local results (mattresses, then pages), arrows + Enter, Esc.
+- Search: a real field in place of the placeholder, ⌘K / Ctrl K to focus (from anywhere, even another field; was "/" until 2026-12-03), local results (mattresses, then pages), arrows + Enter, Esc.
+  The key cap (`sh-kbd` in the Shell top bar component) reads ⌘K in Webflow; the script sets Ctrl K on other platforms.
   Algolia test (2026-12-01): with `window.MLILY_ALGOLIA` set in the site head code, products and SKUs of every category come from Algolia and the pages stay local; see `algolia/README.md`.
   Before typing (2026-12-01): clicking or tabbing into the field opens suggestions: Recent (the last results opened, kept in this browser as "mlilyu-search-recent"), this page's products, then Find Specs. Nothing is highlighted, so Enter on an empty field does nothing.
   Under 992 px the search icon opens it as a panel under the bar.
@@ -72,7 +73,8 @@ prototype (mlilyu-3-0-shell: js/shell.js, js/side-index.js, data/nav.js). Webflo
 - Menu drawer (☰), account menu, tooltips on the icon buttons
 - Theme button: pressed state and saved choice only (the light theme isn't built in Webflow yet)
 - Mattress index (992 px and up): the sections move under the current mattress, jump under the bar, follow the scroll; its search
-  filters mattresses and sections; ⌘K / Ctrl K focuses it
+  filters mattresses and sections; "/" focuses it (not while typing; was ⌘K / Ctrl K until 2026-12-03, Ramir: "k command to the top and / to the left nav").
+  Its key cap (`side-index__kbd`, one per product template) reads "/".
 - Tablet and phone: a bar under the top bar once the title has scrolled past, with two dropdowns (switch mattress, jump to a section)
 
 Load order on the template page: `pdp/pdp.css`, `pdp/pdp-laptop.css`, then `shell/shell.css` in the head; `shell/shell.js` in the footer after `pdp/pdp.js`
@@ -148,4 +150,5 @@ Ramir: "Build the light theme in Webflow." Dark stays the default.
 - **Logo:** the Shell top bar component has a second (blue mark, ink "University") image of each, with the `is-light` combo; `shell.css` swaps them.
 - **Script CSS** (`shell.css`, `pdp/dialogs.css`, `pdp/pdp.css`, `find-specs/find-specs.css`, ): their tokens point at the Theme variables, with the dark values as fallbacks. The lightbox stays dark in both themes.
 - **Banner, both themes** = the prototype's "C: clear": the 35 % veil is the `Banner Veil` variable (clear), and the wash's colour stops are the `Banner Wash` / `Banner Phone` variables (a short shade behind the name), drawn in `pdp/pdp.css` (Webflow's API stores a gradient only with plain colours). Both modes hold the same values.
+- **Banner corners** (2026-12-03, Ramir: "Add the corner edging on the top for the hero banner"): the breadcrumb row (`page-crumbs`) no longer overlaps the banner (Webflow margin-bottom 0, was -8 px), so the banner's rounded top corners show. Behind them the panel's top 96 px takes the `Frame` tone, drawn in `pdp/pdp.css` (`page-panel`, from 1101 px) and `find-specs/find-specs.css` (`find-specs__panel`, from 992 px), for the same API reason as the banner wash.
 - After publishing tablet changes, rerun `tools/build-laptop-css.py` (the generated tablet rules now carry Theme variables).
