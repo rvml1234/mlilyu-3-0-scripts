@@ -92,7 +92,8 @@ html[data-theme="dark"] [data-sh-theme] .is-sun { display: block; }
   background: var(--sh-frame); border-radius: 0 var(--sh-r-panel) var(--sh-r-panel) 0; color: var(--sh-ink); transform: translateX(-100%); transition: transform .24s var(--sh-ease); }
 .sh-drawer.is-open .sh-drawer__scrim { opacity: 1; }
 .sh-drawer.is-open .sh-drawer__panel { transform: none; }
-.sh-drawer__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; height: var(--sh-top); padding: 0 8px 0 16px; background: var(--sh-frame); }
+.sh-drawer__head { position: sticky; top: 0; z-index: 1; display: flex; flex: none; align-items: center; gap: 8px; height: var(--sh-top);   /* flex: none (12-03): the panel is a scrolling column, so without it the head shrank to 40 px and the logo touched the top */
+  padding: 0 8px 0 16px; background: var(--sh-frame); }
 .sh-drawer__head .sh-js-btn { margin-left: auto; }
 .sh-drawer__body { padding: 8px 12px 24px; }
 .sh-drawer__section { margin-top: 28px; }
