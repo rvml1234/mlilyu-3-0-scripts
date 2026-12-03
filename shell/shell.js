@@ -5,10 +5,9 @@
    mattresses the page already lists.
 
    1  Links: library routes from the 3.0 sitemap (Draft E); mattress links from each index item's data-slug
-   2  Search (top bar): a real field, ⌘K / Ctrl K to focus, suggestions before typing (recent, this page's products, Find Specs), local results (mattresses, then pages),
-      arrows + Enter, Esc; with window.MLILY_ALGOLIA set (site head
-      code), products and SKUs of every category come from Algolia (2026-12-01 test) and the pages stay local
-      Under 992 px the search icon opens it as a panel under the bar
+   2  Search: the top bar field (under 992 px the search icon) or ⌘K / Ctrl K opens a search modal: suggestions before typing (recent, this page's products,
+      Find Specs), local results (mattresses, then pages), arrows + Enter, Esc; with window.MLILY_ALGOLIA set (site head code), products and SKUs of every
+      category come from Algolia (2026-12-01 test) and the pages stay local
    3  Menu drawer (☰): the library nav, utilities, language, sign out; Esc, Tab stays inside, focus returns
    4  Account menu: arrows, Home / End, Esc
    5  Theme button: switches the light theme (class theme-light on <html>, the Theme collection's Light mode) and saves the choice
@@ -159,7 +158,7 @@
     hideTip(); closeAccount(false); closeResults();
     openLayerEl = layer; opener = from || null;
     layer.hidden = false;
-    if (layer.classList.contains("sh-drawer")) root.classList.add("sh-lock");
+    if (layer.classList.contains("sh-drawer") || layer.classList.contains("sh-palette")) root.classList.add("sh-lock");
     if (opener) opener.setAttribute("aria-expanded", "true");
     void layer.offsetWidth;
     layer.classList.add("is-open");
@@ -391,7 +390,7 @@
     }
     var notes = [];
     if (!prods.length && !skus.length && !pages.length) notes.push('No ' + (fromAlg ? "products, SKUs or pages" : "pages or " + WORDS.many) + ' match “' + esc(input.value.trim()) + "”.");
-    notes.push(fromAlg ? 'Products and SKUs: <a class="sh-results__credit" href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a>. Files and PDFs join later.'
+    notes.push(fromAlg ? "Files and PDFs join this search later."   // the "Search by Algolia" credit sits in the modal's footer
       : "Files and PDFs join this search later. For now it finds pages and " + WORDS.many + ".");
     paint([[fromAlg ? "Products" : WORDS.Many, prods], ["SKUs", skus], ["Pages", pages]], notes, 0);
   }
@@ -414,7 +413,8 @@
         var i = n++;
         html += '<a class="sh-option' + (i === active ? " is-active" : "") + '" role="option" id="sh-opt-' + i + '" aria-selected="' + (i === active) + '" href="' + esc(it.href) + '"' +
           (it.external ? ' target="_blank" rel="noopener"' : "") + ' data-sh-opt="' + i + '" tabindex="-1">' + art(it) +
-          '<span class="sh-option__text"><span class="sh-option__name">' + esc(it.label) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + esc(it.sub) + "</span></span></a>";
+          '<span class="sh-option__text"><span class="sh-option__name">' + esc(it.label) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + esc(it.sub) + "</span></span>" +
+          '<span class="sh-option__enter" aria-hidden="true">↵</span></a>';
       });
       html += "</div>";
     });
@@ -444,13 +444,13 @@
     var pages = INDEX.filter(function (it) { return it.kind === "page" && it.href === "/find-specs" && here !== "/find-specs"; });
     paint([["Recent", rec], [WORDS.Many, prods], ["Go to", pages]], [ALG ? "Search a product, SKU or UPC." : "Search a product or page."], -1);
   }
-  function setActive(i) {
+  function setActive(i, byPointer) {
     var opts = $$("[data-sh-opt]", results);
     if (!opts.length) return;
     active = (i + opts.length) % opts.length;
     opts.forEach(function (o, k) { o.classList.toggle("is-active", k === active); o.setAttribute("aria-selected", k === active ? "true" : "false"); });
     input.setAttribute("aria-activedescendant", "sh-opt-" + active);
-    opts[active].scrollIntoView({ block: "nearest" });
+    if (!byPointer) opts[active].scrollIntoView({ block: "nearest" });
   }
   function closeResults() {
     if (!results) return;
@@ -460,55 +460,63 @@
   function go(it) {
     if (!it) return;
     remember(it);
-    if (it.external) { window.open(it.href, "_blank", "noopener"); return; }
-    closeResults(); input.value = ""; closeSearchPanel(); input.blur();
+    if (it.external) { window.open(it.href, "_blank", "noopener"); closePalette(); return; }
+    input.value = ""; closePalette();
     location.href = it.href;
   }
-  function openSearchPanel() {
-    if (!input) return;
-    if (mqDesk.matches) { input.focus(); return; }
-    closeLayer(false); closeAccount(false);
-    root.classList.add("sh-search-open");
-    if (searchToggle) searchToggle.setAttribute("aria-expanded", "true");
-    input.focus();
+  // Search modal (2026-12-03, Ramir, with the Algolia dashboard's command palette: "change up the search to have it open a modal type look like this"). The top bar
+  // field is now the button that opens it (click, Enter or Space, ⌘K); under 992 px the search icon does. A centred panel over a scrim: the field, the same
+  // suggestions and results, then the keys (↓↑ Navigate, ↵ Select, Esc Close). It is a layer like the drawer: Esc, the scrim or × close it, Tab stays
+  // inside, focus goes back to what opened it. Not over another dialog. Under 768 px it fills the screen. What was typed stays for the next open.
+  var palette = null;
+  function openPalette(from) {
+    if (!palette) return;
+    if (openLayerEl === palette) { input.focus(); return; }
+    loadThumbs();
+    openLayer(palette, from || null, input);
+    renderResults();
   }
-  function closeSearchPanel() {
-    if (!root.classList.contains("sh-search-open")) return;
-    root.classList.remove("sh-search-open");
-    if (searchToggle) searchToggle.setAttribute("aria-expanded", "false");
+  function closePalette(restore) {
+    if (openLayerEl === palette) closeLayer(restore);
   }
   if (searchBox) {
     var ph = $(".sh-search__placeholder", searchBox);
-    var form = document.createElement("form");
-    form.className = "sh-search__form"; form.setAttribute("role", "search"); form.setAttribute("aria-label", "Site");
+    // the top bar field: a button that opens the modal, still drawn as a field
+    searchBox.setAttribute("role", "button"); searchBox.tabIndex = 0;
+    searchBox.setAttribute("aria-haspopup", "dialog"); searchBox.setAttribute("aria-controls", "sh-palette"); searchBox.setAttribute("aria-expanded", "false");
+    searchBox.setAttribute("aria-label", NAV.search.label);
+    searchBox.addEventListener("pointerenter", loadThumbs, { once: true });
+    searchBox.addEventListener("click", function () { openPalette(searchBox); });
+    searchBox.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPalette(searchBox); }
+    });
+    palette = document.createElement("div");
+    palette.className = "sh-palette"; palette.id = "sh-palette"; palette.hidden = true;
+    palette.setAttribute("role", "dialog"); palette.setAttribute("aria-modal", "true"); palette.setAttribute("aria-label", "Search");
+    var keys = function (k, t) { return '<span class="sh-palette__key">' + k.map(function (x) { return "<kbd>" + x + "</kbd>"; }).join("") + t + "</span>"; };
+    palette.innerHTML = '<div class="sh-palette__scrim" data-sh-close></div><div class="sh-palette__panel">' +
+      '<form class="sh-palette__form" role="search" aria-label="Site"><label class="sh-palette__field" for="sh-q">' + icon("search", "sh-palette__icon") + "</label>" +
+      '<button type="button" class="sh-js-btn sh-js-btn--icon sh-palette__close" aria-label="Close search" data-sh-close>' + icon("close") + "</button></form>" +
+      '<div class="sh-palette__foot">' + '<span class="sh-palette__keys" aria-hidden="true">' + keys(["↓", "↑"], "Navigate") + keys(["↵"], "Select") + keys(["Esc"], "Close") + "</span>" +
+      (ALG ? '<a class="sh-results__credit sh-palette__credit" href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a>' : "") + "</div></div>";
+    var form = $(".sh-palette__form", palette), field = $(".sh-palette__field", palette);
     input = document.createElement("input");
-    input.type = "search"; input.id = "sh-q"; input.className = "sh-search__input";
-    ["focus", "pointerenter"].forEach(function (t) { input.addEventListener(t, loadThumbs, { once: true }); });
+    input.type = "search"; input.id = "sh-q"; input.className = "sh-palette__input";
     input.placeholder = ph ? ph.textContent.trim() : NAV.search.label;
     input.setAttribute("aria-label", NAV.search.label);
     input.autocomplete = "off"; input.spellcheck = false;
     input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list"); input.setAttribute("aria-expanded", "false"); input.setAttribute("aria-controls", "sh-results");
-    if (ph) ph.parentNode.replaceChild(input, ph);
-    searchBox.removeAttribute("role");
-    searchBox.id = "sh-search";
-    // the box is wrapped in a form so Enter submits without leaving the page
-    searchBox.parentNode.insertBefore(form, searchBox);
-    form.appendChild(searchBox);
+    field.appendChild(input);
     results = document.createElement("div");
-    results.className = "sh-results"; results.id = "sh-results"; results.hidden = true;
+    results.className = "sh-results sh-palette__results"; results.id = "sh-results"; results.hidden = true;
     results.setAttribute("role", "listbox"); results.setAttribute("aria-label", "Search results");
-    searchBox.appendChild(results);
+    form.parentNode.insertBefore(results, form.nextSibling);
+    document.body.appendChild(palette);
     form.addEventListener("submit", function (e) { e.preventDefault(); go(active >= 0 ? shownHits[active] : input.value.trim() ? shownHits[0] : null); });
     input.addEventListener("input", renderResults);
-    input.addEventListener("focus", renderResults);   // typed results, or the suggestions when the field is empty
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); if (results.hidden) renderResults(); else setActive(active + 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === "Escape") {
-        e.preventDefault();
-        if (!results.hidden) closeResults();
-        else { input.value = ""; input.blur(); if (root.classList.contains("sh-search-open")) { closeSearchPanel(); if (searchToggle) searchToggle.focus(); } }
-      }
     });
     results.addEventListener("mousedown", function (e) { e.preventDefault(); });   // keep the field focused while picking
     results.addEventListener("click", function (e) {
@@ -517,26 +525,28 @@
       e.preventDefault();
       go(shownHits[+o.getAttribute("data-sh-opt")]);
     });
-    input.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== input) closeResults(); }, 120); });
-    if (searchToggle) {
-      searchToggle.setAttribute("aria-expanded", "false"); searchToggle.setAttribute("aria-controls", "sh-search");
-      searchToggle.addEventListener("click", function () { if (root.classList.contains("sh-search-open")) closeSearchPanel(); else openSearchPanel(); });
-    }
-    document.addEventListener("click", function (e) {
-      if (root.classList.contains("sh-search-open") && !e.target.closest("#sh-search, [data-sh-search]")) closeSearchPanel();
+    // the pointer picks the row it is over, so ↵ and the highlight agree
+    results.addEventListener("mousemove", function (e) {
+      var o = e.target.closest("[data-sh-opt]");
+      if (o && +o.getAttribute("data-sh-opt") !== active) setActive(+o.getAttribute("data-sh-opt"), true);
     });
-    mqDesk.addEventListener("change", function () { closeSearchPanel(); closeResults(); closeLayer(false); });
+    if (searchToggle) {
+      searchToggle.setAttribute("aria-haspopup", "dialog"); searchToggle.setAttribute("aria-controls", "sh-palette"); searchToggle.setAttribute("aria-expanded", "false");
+      searchToggle.addEventListener("click", function () { openPalette(searchToggle); });
+    }
   }
-  // ⌘K (Mac) / Ctrl K opens search, even from another field; not over a dialog or an open menu. 2026-12-03, Ramir: "k command to the top
-  // and / to the left nav" (it was "/" here and ⌘K on the index). The key cap says which: Webflow's text, set here too so other platforms read Ctrl K.
+  // ⌘K (Mac) / Ctrl K opens search, even from another field, and closes it again; not over another dialog or an open menu. 2026-12-03, Ramir: "k command
+  // to the top and / to the left nav". The key cap says which: Webflow's text, set here too so other platforms read Ctrl K.
   var topKbd = $(".sh-kbd", top);
   if (topKbd) topKbd.textContent = isMac ? "⌘K" : "Ctrl K";
-  if (input) input.setAttribute("aria-keyshortcuts", isMac ? "Meta+K" : "Control+K");
+  if (searchBox) searchBox.setAttribute("aria-keyshortcuts", isMac ? "Meta+K" : "Control+K");
   document.addEventListener("keydown", function (e) {
     if (!(isMac ? e.metaKey : e.ctrlKey) || e.altKey || e.shiftKey || (e.key !== "k" && e.key !== "K") || e.defaultPrevented) return;
-    if (!input || openLayerEl || document.querySelector("dialog[open]")) return;
+    if (!palette) return;
+    if (openLayerEl === palette) { e.preventDefault(); closePalette(true); return; }
+    if (openLayerEl || document.querySelector("dialog[open]")) return;
     e.preventDefault();
-    openSearchPanel();
+    openPalette(mqDesk.matches ? searchBox : searchToggle);
     input.select();
   });
 

@@ -15,8 +15,8 @@
 @media screen and (max-width: 991px) { :root { --sh-top: 56px; } }
 
 /* ---- shared ------------------------------------------------------------------------------------------------------------------------------ */
-.sh-drawer, .sh-sheet, .sh-menu, .sh-results, .sh-tip, .sh-pdpbar { font-family: var(--sh-font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-.sh-drawer *, .sh-sheet *, .sh-menu *, .sh-results *, .sh-pdpbar * { box-sizing: border-box; }
+.sh-drawer, .sh-sheet, .sh-menu, .sh-results, .sh-tip, .sh-pdpbar, .sh-palette { font-family: var(--sh-font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.sh-drawer *, .sh-sheet *, .sh-menu *, .sh-results *, .sh-pdpbar *, .sh-palette * { box-sizing: border-box; }
 .sh-icon { display: block; flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .sh-ext-js { display: inline-block; width: 10px; height: 10px; margin-inline-start: 4px; vertical-align: 1px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .sh-vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -31,21 +31,39 @@
 .sh-top [aria-expanded="true"]:not(input) { background: var(--sh-hover); }   /* not the search field: it is "expanded" while results are open (2026-12-02: the two-tone field) */
 html.sh-lock, html.sh-lock body { overflow: hidden; }
 
-/* ---- top bar search ------------------------------------------------------------------------------------------------------------------ */
-.sh-search__form { display: contents; }
-.sh-search { position: relative; }
-.sh-search__box { cursor: text; transition: border-color .15s ease; }
-.sh-search__box:hover { border-color: var(--sh-field-on); }
-.sh-search__box:focus-within { border-color: var(--sh-ink); outline: 2px solid var(--sh-accent); outline-offset: 2px; color: var(--sh-ink); }
-.sh-search__box:focus-within .sh-kbd { visibility: hidden; }
-.sh-search__input {
-  flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent;
-  color: var(--sh-ink); font: 400 12px/16px var(--sh-font); -webkit-appearance: none; appearance: none;   /* 12 px (2026-12-03, Ramir: the top search matches the index search's size; the dashboard search will be the big one). Under 992 px the open panel keeps 44 px / 15 px */
-}
-.sh-search__input::placeholder { color: var(--sh-mute); opacity: 1; }
-.sh-search__input::-webkit-search-cancel-button, .sh-search__input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
-.sh-results { position: absolute; z-index: 75; top: calc(100% + 6px); left: 0; width: max(100%, 440px); max-height: min(72vh, 600px); overflow: auto;
-  margin: 0; padding: 6px; border: 1px solid var(--sh-line); border-radius: var(--sh-r-pop); background: var(--sh-frame); }
+/* ---- search: the top bar field opens a modal (2026-12-03, after the Algolia dashboard's command palette) ------------------------------------ */
+.sh-search { position: relative; cursor: pointer; }
+.sh-search__box { cursor: pointer; transition: border-color .15s ease; }
+.sh-search__placeholder { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }   /* Webflow's text, kept: the field opens the modal */
+.sh-search:hover .sh-search__box { border-color: var(--sh-field-on); }
+.sh-search:focus-visible { outline: none; }
+.sh-search:focus-visible .sh-search__box { border-color: var(--sh-field-on); outline: 2px solid var(--sh-accent); outline-offset: 2px; }
+.sh-palette { position: fixed; inset: 0; z-index: 90; }
+.sh-palette[hidden] { display: none; }
+.sh-palette__scrim { position: absolute; inset: 0; background: var(--sh-scrim); opacity: 0; transition: opacity .2s ease; }
+.sh-palette__panel { position: relative; display: flex; flex-direction: column; width: min(680px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 20vh));
+  margin: 12vh auto 0; overflow: hidden; border: 1px solid var(--sh-line); border-radius: var(--sh-r-panel); background: var(--sh-frame); color: var(--sh-ink);
+  opacity: 0; transform: translateY(-8px) scale(.985); transition: opacity .2s var(--sh-ease), transform .2s var(--sh-ease); }
+.sh-palette.is-open .sh-palette__scrim, .sh-palette.is-open .sh-palette__panel { opacity: 1; }
+.sh-palette.is-open .sh-palette__panel { transform: none; }
+.sh-palette__form { display: flex; flex: none; align-items: center; gap: 8px; height: 60px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--sh-line); }
+.sh-palette__field { display: flex; flex: 1; align-items: center; gap: 14px; height: 100%; min-width: 0; margin: 0; cursor: text; }
+.sh-palette__icon { width: 20px; height: 20px; color: var(--sh-accent); }
+.sh-palette__input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--sh-ink);
+  font: 400 16px/24px var(--sh-font); -webkit-appearance: none; appearance: none; }
+.sh-palette__input::placeholder { color: var(--sh-mute); opacity: 1; }
+.sh-palette__input::-webkit-search-cancel-button, .sh-palette__input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.sh-palette__close { color: var(--sh-read); }
+.sh-palette__close:hover { color: var(--sh-ink); }
+.sh-results.sh-palette__results { position: static; flex: 1 1 auto; width: auto; max-height: none; min-height: 0; padding: 4px 8px 8px; border: 0; border-radius: 0; background: transparent; overscroll-behavior: contain; }
+.sh-palette__foot { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--sh-line);
+  color: var(--sh-mute-frame); font: 400 12px/16px var(--sh-font); }
+.sh-palette__keys { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.sh-palette__key { display: inline-flex; align-items: center; gap: 4px; }
+.sh-palette__key kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 2px; padding: 0 5px; border: 1px solid var(--sh-control);
+  border-radius: var(--sh-r); color: var(--sh-read); font: 500 11px/1 var(--sh-font); }
+.sh-palette__credit { flex: none; }
+.sh-results { margin: 0; overflow: auto; }
 .sh-results[hidden] { display: none; }
 .sh-results__label { margin: 8px 0 8px; padding-inline: 10px; color: var(--sh-mute-frame); font: 600 13px/18px var(--sh-font); }
 .sh-option { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 10px; border-radius: var(--sh-r); color: var(--sh-ink); text-decoration: none; cursor: pointer; }
@@ -54,19 +72,20 @@ html.sh-lock, html.sh-lock body { overflow: hidden; }
 .sh-option__thumb img { display: block; width: 100%; height: 100%; padding: 3px; object-fit: contain; }
 .sh-option__thumb.is-icon { background: var(--sh-hover); }
 .sh-option .sh-icon { width: 20px; height: 20px; color: var(--sh-read); }
-.sh-option__text { display: flex; flex-direction: column; min-width: 0; }
+.sh-option__text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .sh-option__name { font: 500 15px/22px var(--sh-font); }
-.sh-option__sub { color: var(--sh-mute-frame); font: 400 13px/18px var(--sh-font); }
-.sh-option:hover, .sh-option.is-active { background: var(--sh-page); }
+.sh-option__sub { overflow: hidden; color: var(--sh-mute-frame); font: 400 13px/18px var(--sh-font); white-space: nowrap; text-overflow: ellipsis; }
+.sh-option__enter { flex: none; visibility: hidden; color: var(--sh-read); font: 500 15px/1 var(--sh-font); }
+.sh-option.is-active .sh-option__enter { visibility: visible; }
+.sh-option.is-active { background: var(--sh-page); }
 .sh-results__note { margin: 6px 0 2px; padding: 8px 10px 4px; color: var(--sh-mute-frame); font: 400 13px/21px var(--sh-font); }
-/* under 992 px the search icon opens the field as a panel under the bar */
-@media screen and (max-width: 991px) {
-  html.sh-search-open .sh-search { display: block; position: fixed; z-index: 72; top: var(--sh-top); left: 0; right: 0; width: auto; margin: 0;
-    padding: 12px 16px 16px; background: var(--sh-frame); border-radius: 0 0 var(--sh-r-panel) var(--sh-r-panel); }
-  html.sh-search-open .sh-search__box { height: 44px; }
-  html.sh-search-open .sh-search__input { font-size: 15px; }
-  html.sh-search-open .sh-kbd { display: none; }
-  .sh-results { position: static; width: auto; max-height: 60vh; margin-top: 8px; border-left: 0; border-right: 0; border-bottom: 0; }
+/* under 768 px the modal fills the screen; the key hints go (touch) */
+@media screen and (max-width: 767px) {
+  .sh-palette__panel { width: 100%; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .sh-palette__form { height: var(--sh-top); padding-left: 16px; }
+  .sh-palette__keys { display: none; }
+  .sh-palette__foot { justify-content: flex-end; padding: 10px 16px; }
+  .sh-palette__foot:not(:has(a)) { display: none; }
 }
 
 /* ---- account menu --------------------------------------------------------------------------------------------------------------------- */
@@ -179,13 +198,13 @@ html[data-theme="dark"] [data-sh-theme] .is-sun { display: block; }
 .sh-tip.is-on { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sh-drawer__scrim, .sh-drawer__panel, .sh-sheet__scrim, .sh-sheet__panel, .sh-pdpbar, html.sh-pdpbar-on .sh-pdpbar, .sh-tip { transition: none; }
+  .sh-palette__scrim, .sh-palette__panel, .sh-drawer__scrim, .sh-drawer__panel, .sh-sheet__scrim, .sh-sheet__panel, .sh-pdpbar, html.sh-pdpbar-on .sh-pdpbar, .sh-tip { transition: none; }
   .sh-sheet__panel { transform: none; }
 }
 
 /* light theme (2026-12-01): the scrim is lighter over a light page, as in the prototype */
 .theme-light { --sh-scrim: rgba(16, 24, 32, .4); }
-.theme-light :is(.sh-drawer, .sh-sheet, .sh-menu, .sh-results, .sh-tip, .sh-pdpbar) { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+.theme-light :is(.sh-drawer, .sh-sheet, .sh-menu, .sh-results, .sh-tip, .sh-pdpbar, .sh-palette) { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 /* the logo in the light theme: Webflow's Shell top bar has a second (blue mark, ink "University") image of each, with the is-light combo (hidden by default) */
 .theme-light .sh-home__mark-img:not(.is-light), .theme-light .sh-home__word:not(.is-light) { display: none; }
 .theme-light .sh-home__mark-img.is-light, .theme-light .sh-home__word.is-light { display: block; }
