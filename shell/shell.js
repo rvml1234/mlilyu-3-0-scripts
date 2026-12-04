@@ -34,19 +34,24 @@
   /* ---- nav (the prototype's data/nav.js; routes are the 3.0 sitemap's, Draft E) ------------------------------------------------------- */
   var NAV = {
     home: { id: "home", label: "Home", href: "/home", icon: "home" },   // the dashboard (2026-12-04, moved from /library; Ramir: "/home is better than /library")
+    /* Tools (2026-12-04, Ramir: "i feel like find specs and downloads dont occupy any of those of learn sell and market", then "that looks solid"): two
+       lookups every job uses, right under Home with no group (the Shell rail in Designer matches). Find Specs left Sell; Downloads holds the brand files
+       and product photos (Brand keeps the guidelines). */
+    tools: [
+      { id: "find-specs", label: "Find Specs", href: "/find-specs", icon: "specs", meta: "164 SKUs", job: "Every SKU, UPC, MSRP and box size, with filters, copy and CSV." },
+      { id: "downloads", label: "Downloads", href: "/library/downloads", icon: "download", meta: "551 photos · every brand file", job: "Logos, fonts, ad toolkits, social posts, templates, 3D renders and 551 product photos, ready to download." } ],
     groups: [
       { id: "learn", label: "Learn", items: [
         { id: "products", label: "Products", href: "/library/products", icon: "products", meta: "37 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
         { id: "training", label: "Training", href: "/library/training", icon: "training", meta: "27 videos", job: "Six training videos, one per mattress line, and 21 product videos in one list." } ] },
       { id: "sell", label: "Sell", items: [
         { id: "floor-tools", label: "Floor tools", href: "/library/floor-tools", icon: "floor", meta: "68 cards · Price Book", job: "Fillable price cards, spec cards, quick guides and manuals, some in French, plus the current Price Book." },
-        { id: "find-specs", label: "Find Specs", href: "/find-specs", icon: "specs", meta: "164 SKUs", job: "Every SKU, UPC, MSRP and box size, with filters, copy and CSV." },
         { id: "display", label: "Display", href: "/library/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." },
         { id: "selling-online", label: "Selling online", href: "/library/selling-online", icon: "online", meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ] },
       { id: "market", label: "Market", items: [
         // 2026-12-03, Ramir: "Split": Campaigns (seasonal kits) and Brand (guidelines + files), as in the prototype's data/nav.js
         { id: "campaigns", label: "Campaigns", href: "/library/campaigns", icon: "campaigns", meta: "One page per sale", job: "Sale kits for every promotion, with one page per campaign: the offer and terms, ads and videos." },
-        { id: "brand", label: "Brand", href: "/library/brand", icon: "brand", meta: "551 photos · 60 icons", job: "Logos, colors, type, icons, 551 product photos and the 2026 brand guidelines, with every file ready to download." } ] }
+        { id: "brand", label: "Brand", href: "/library/brand", icon: "brand", meta: "12 guideline pages", job: "The 2026 brand guidelines: logo, colors, type, icons, voice and photography, and how to use them." } ] }
     ],
     utilities: [
       { id: "whats-new", label: "What’s new", href: "/whats-new", icon: "new" },
@@ -63,7 +68,8 @@
   };
   // Home first, then every group item (2026-12-04 fix: this was [NAV.home].concat.apply([], ...), which dropped Home, so no drawer row was current on /home
   // and the search index, which skips ALL[0] as Home, lost Products)
-  var ALL = [].concat.apply([NAV.home], NAV.groups.map(function (g) { return g.items; }));
+  var TOOLS = NAV.tools || [];
+  var ALL = [].concat.apply([NAV.home].concat(TOOLS), NAV.groups.map(function (g) { return g.items; }));
   function byId(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }
 
   /* ---- icons (the prototype's set: 24 px grid, 1.5 stroke) ------------------------------------------------------------------------------- */
@@ -72,6 +78,7 @@
     products: '<path d="M3 5v15"/><path d="M3 12.5h16a2 2 0 0 1 2 2V20"/><path d="M3 16.75h18"/><rect x="5.75" y="8.5" width="6" height="4" rx="1.5"/>',
     training: '<path d="M2.5 9.25 12 4.75l9.5 4.5-9.5 4.5z"/><path d="M6.25 11.5v4.25c0 1.4 2.6 2.75 5.75 2.75s5.75-1.35 5.75-2.75V11.5"/><path d="M21.5 9.25v5"/>',
     floor: '<rect x="4" y="6.5" width="12.5" height="14.5" rx="2"/><path d="M8 3.5h10a2 2 0 0 1 2 2v12"/><path d="M7.25 11h6M7.25 14.25h6M7.25 17.5h3.5"/>',
+    download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>',
     specs: '<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/>',
     display: '<path d="M4.75 4.5h14.5l1.75 5H3z"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M3 20h18"/>',
     online: '<rect x="2.75" y="3.5" width="18.5" height="13.5" rx="2"/><path d="M9 21h6M12 17v4"/><path d="M7.25 7h1.5l1.3 5.25h5.6l1.1-3.6H9.15"/><circle cx="10.6" cy="14.3" r=".5"/><circle cx="15.1" cy="14.3" r=".5"/>',
@@ -212,7 +219,7 @@
   drawer.setAttribute("role", "dialog"); drawer.setAttribute("aria-modal", "true"); drawer.setAttribute("aria-label", "Library menu");
   drawer.innerHTML = '<div class="sh-drawer__scrim" data-sh-close></div><div class="sh-drawer__panel">' +
     '<div class="sh-drawer__head">' + (homeEl ? homeEl.outerHTML : "") + '<button type="button" class="sh-js-btn sh-js-btn--icon" aria-label="Close menu" data-sh-close>' + icon("close") + "</button></div>" +
-    '<div class="sh-drawer__body"><nav aria-label="Library"><ul class="sh-list">' + itemHtml(NAV.home) + "</ul>" +
+    '<div class="sh-drawer__body"><nav aria-label="Library"><ul class="sh-list">' + [NAV.home].concat(TOOLS).map(itemHtml).join("") + "</ul>" +
     NAV.groups.map(function (g) {
       return '<div class="sh-group" role="group" aria-labelledby="sh-g-' + g.id + '"><span class="sh-group__label" id="sh-g-' + g.id + '">' + esc(g.label) + '</span><ul class="sh-list">' + g.items.map(itemHtml).join("") + "</ul></div>";
     }).join("") + "</nav>" +
@@ -369,7 +376,7 @@
       INDEX.push({ kind: "product", label: p.name, sub: p.sub || WORDS.One, href: productHref(p.slug), icon: "products", words: (p.sub + " " + WORDS.one).toLowerCase() });
     });
     INDEX.push({ kind: "page", label: "Home", sub: "MLILY U", href: NAV.home.href, icon: "home", words: "home dashboard library start" });
-    ALL.slice(1).forEach(function (it) { INDEX.push({ kind: "page", label: it.label, sub: groupOf[it.id] + " · " + it.meta, href: it.href, icon: it.icon, words: it.job || "" }); });
+    ALL.slice(1).forEach(function (it) { INDEX.push({ kind: "page", label: it.label, sub: (groupOf[it.id] ? groupOf[it.id] + " · " : "") + it.meta, href: it.href, icon: it.icon, words: it.job || "" }); });
     NAV.extras.forEach(function (x) { var p = byId(x.parent); INDEX.push({ kind: "page", label: x.label, sub: p ? p.label : "MLILY U", href: x.href, icon: p ? p.icon : "help", words: x.words || "" }); });
     NAV.utilities.forEach(function (u) { INDEX.push({ kind: "page", label: u.label, sub: u.external ? "Opens in a new tab" : "MLILY U", href: u.href, icon: u.icon, words: u.job || "", external: !!u.external }); });
   })();
