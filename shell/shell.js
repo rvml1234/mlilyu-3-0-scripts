@@ -61,7 +61,9 @@
       { label: "Help request form", parent: "help", href: "/help", words: "help request login form contact" }
     ]
   };
-  var ALL = [NAV.home].concat.apply([], NAV.groups.map(function (g) { return g.items; }));
+  // Home first, then every group item (2026-12-04 fix: this was [NAV.home].concat.apply([], ...), which dropped Home, so no drawer row was current on /home
+  // and the search index, which skips ALL[0] as Home, lost Products)
+  var ALL = [].concat.apply([NAV.home], NAV.groups.map(function (g) { return g.items; }));
   function byId(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }
 
   /* ---- icons (the prototype's set: 24 px grid, 1.5 stroke) ------------------------------------------------------------------------------- */
@@ -234,7 +236,7 @@
     return /^\/(mattresses|pillows|bases|bedding)(\/|$)/.test(path) ? byId("products").href : null;
   }
   var HERE = hereHref();
-  $$(".sh-item", drawer).forEach(function (a) { if (a.getAttribute("href") === HERE) a.setAttribute("aria-current", "true"); });
+  if (HERE) $$(".sh-item", drawer).forEach(function (a) { if (a.getAttribute("href") === HERE) a.setAttribute("aria-current", "true"); });
 
   /* ---- 3b library rail (the Webflow component "Shell rail", 2026-12-04) ----------------------------------------------------------------
      Designer draws it expanded (248 px). From 1300 px it stays expanded unless collapsed by hand (remembered in localStorage "mlilyu-rail");
@@ -262,7 +264,7 @@
   }
   function closeOverlay() { if (railOver) { railOver = false; applyRail(); } }
   if (rail) {
-    $$(".sh-rail__item", rail).forEach(function (a) { if (a.getAttribute("href") === HERE) a.setAttribute("aria-current", "page"); });
+    if (HERE) $$(".sh-rail__item", rail).forEach(function (a) { if (a.getAttribute("href") === HERE) a.setAttribute("aria-current", "page"); });
     [mqDesk, mqWide].forEach(function (mq) {
       var on = function () { railOver = false; applyRail(); };
       if (mq.addEventListener) mq.addEventListener("change", on); else mq.addListener(on);

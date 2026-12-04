@@ -161,7 +161,9 @@ Ramir: "Build the light theme in Webflow." Dark stays the default.
 
 ## Library home (`/home`, was `/library`; 2026-12-04)
 
-Moved to `/home` on 2026-12-04 (Ramir: "/home is better than /library for dashboard"): `shell.js` NAV.home.href is `/home` (logo, drawer and rail Home, the search entry "Home"); in Designer the Shell top bar logo and the Shell rail Home link point at `/home`. The sections stay under `/library/...` for now. Needs a 301 redirect `/library` → `/home` in Site settings (the API can't add redirects).
+Moved to `/home` on 2026-12-04 (Ramir: "/home is better than /library for dashboard"): `shell.js` NAV.home.href is `/home` (logo, drawer and rail Home, the search entry "Home"); in Designer the Shell top bar logo and the Shell rail Home link point at `/home`. The sections stay under `/library/...` for now. Needs a 301 redirect `/library` → `/home` in Site settings (the API can't add redirects). The page is titled "Home", slug `home`, live on webflow.io with all six shell pages (Home, Find Specs and the four product templates) pinned to `b95d5b5144c73ec76b20d7a25b5dfd15700f489b`; `/library` returns 404 until the redirect is added.
+
+Fix after the move (2026-12-04): `ALL` (the nav list behind the current-page marker and the search index) was built with `[NAV.home].concat.apply([], ...)`, which leaves Home out. So on the dashboard no drawer row was current (and the theme button, which has no `href`, matched the empty lookup and got `aria-current`), and the search index, which skips `ALL[0]` as Home, lost Products. Now it is `[].concat.apply([NAV.home], ...)`, and the drawer and rail only mark a row when there is a match.
 
 The hero, the search card and the Sales calendar are Designer-built; the page's head code holds the CSS Designer can't (gradients with variables, pseudo-elements, keyframes, the ads' `[data-pos]` states) and its footer code the behaviour (greeting, hero search, sale dates and timeline, the ads' hover carousel, the GSAP "View toolkit" motion).
 
