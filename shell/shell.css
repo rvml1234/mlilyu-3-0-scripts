@@ -35,7 +35,7 @@ html.sh-lock, html.sh-lock body { overflow: hidden; }
 .sh-search { position: relative; cursor: pointer; }
 .sh-search__box { cursor: pointer; transition: border-color .15s ease; }
 .sh-search__placeholder { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }   /* Webflow's text, kept: the field opens the modal */
-.sh-search:hover .sh-search__box { border-color: var(--sh-field-on); }
+.sh-search:hover .sh-search__box { border-color: var(--_theme---line-hover, var(--sh-field-on)); }   /* 12-04: hover = Line Hover 30%, rest = Search Line 18% (Webflow) */
 .sh-search:focus-visible { outline: none; }
 .sh-search:focus-visible .sh-search__box { border-color: var(--sh-field-on); outline: 2px solid var(--sh-accent); outline-offset: 2px; }
 /* The modal itself is built in Webflow (Shell top bar component, sh-palette__* classes: layout, type, colours, the phone layout). Here: only its states. */
@@ -109,7 +109,8 @@ html[data-theme="dark"] [data-sh-theme] .is-sun { display: block; }
 .side-index__product[aria-current="page"] { color: var(--sh-ink); }
 .side-index__section[aria-current="true"] { background: var(--sh-page); color: var(--sh-ink); }
 .side-index__search { cursor: text; transition: border-color .2s ease, color .2s ease; }
-.side-index__search:hover, .side-index__search:focus-within { border-color: var(--sh-field-on); color: var(--sh-ink); }
+.side-index__search:hover { border-color: var(--_theme---line-hover, var(--sh-field-on)); color: var(--sh-ink); }   /* 12-04: subtler hover */
+.side-index__search:focus-within { border-color: var(--sh-field-on); color: var(--sh-ink); }
 .side-index__search:focus-within { border-color: var(--sh-ink); outline: 2px solid var(--sh-accent); outline-offset: 2px; }
 .side-index__input { flex: 1; min-width: 0; height: 14.4px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none;
   color: var(--sh-ink); font: 400 12px/14.4px var(--sh-font); -webkit-appearance: none; appearance: none; }
