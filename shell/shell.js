@@ -8,7 +8,8 @@
    2  Search: the top bar field (under 992 px the search icon) or ⌘K / Ctrl K opens a search modal: suggestions before typing (recent, this page's products,
       Find Specs), local results (mattresses, then pages), arrows + Enter, Esc; with window.MLILY_ALGOLIA set (site head code), products and SKUs of every
       category come from Algolia (2026-12-01 test) and the pages stay local
-   3  Menu drawer (☰): the library nav, utilities, language, sign out; Esc, Tab stays inside, focus returns
+   3  Menu drawer (☰): the library nav, utilities, language, sign out; Esc, Tab stays inside, focus returns. On library pages with the left rail
+      (Webflow component "Shell rail") the ☰ collapses / expands the rail from 992 px instead
    4  Account menu: arrows, Home / End, Esc
    5  Theme button: switches the light theme (class theme-light on <html>, the Theme collection's Light mode) and saves the choice
    6  Mattress index (1101 px and up): the current mattress lists this page's sections; jump + scroll spy; search filters; "/" to focus
@@ -43,7 +44,9 @@
         { id: "display", label: "Display", href: "/library/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." },
         { id: "selling-online", label: "Selling online", href: "/library/selling-online", icon: "online", meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ] },
       { id: "market", label: "Market", items: [
-        { id: "brand", label: "Campaigns & brand", href: "/library/brand", icon: "brand", meta: "551 photos · 68 icons", job: "Sale kits, photos, 3D models, icons, logos, fonts, colours, guidelines and templates." } ] }
+        // 2026-12-03, Ramir: "Split": Campaigns (seasonal kits) and Brand (guidelines + files), as in the prototype's data/nav.js
+        { id: "campaigns", label: "Campaigns", href: "/library/campaigns", icon: "campaigns", meta: "One page per sale", job: "Sale kits for every promotion, with one page per campaign: the offer and terms, ads and videos." },
+        { id: "brand", label: "Brand", href: "/library/brand", icon: "brand", meta: "551 photos · 60 icons", job: "Logos, colors, type, icons, 551 product photos and the 2026 brand guidelines, with every file ready to download." } ] }
     ],
     utilities: [
       { id: "whats-new", label: "What’s new", href: "/whats-new", icon: "new" },
@@ -70,7 +73,8 @@
     specs: '<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/>',
     display: '<path d="M4.75 4.5h14.5l1.75 5H3z"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M3 20h18"/>',
     online: '<rect x="2.75" y="3.5" width="18.5" height="13.5" rx="2"/><path d="M9 21h6M12 17v4"/><path d="M7.25 7h1.5l1.3 5.25h5.6l1.1-3.6H9.15"/><circle cx="10.6" cy="14.3" r=".5"/><circle cx="15.1" cy="14.3" r=".5"/>',
-    brand: '<path d="M4 9.5h3.5L15 5v14l-7.5-4.5H4z"/><path d="M7.5 14.5v4a1.5 1.5 0 0 0 3 0v-2.75"/><path d="M18.25 9.25a3.75 3.75 0 0 1 0 5.5"/>',
+    campaigns: '<path d="M4 9.5h3.5L15 5v14l-7.5-4.5H4z"/><path d="M7.5 14.5v4a1.5 1.5 0 0 0 3 0v-2.75"/><path d="M18.25 9.25a3.75 3.75 0 0 1 0 5.5"/>',
+    brand: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.7-.7 1.7-1.6 0-.9-.7-1.4-.7-2.3 0-.9.8-1.6 1.7-1.6h2.1a3.7 3.7 0 0 0 3.7-3.7C20.5 7 16.7 3.5 12 3.5z"/><circle cx="7.75" cy="11.5" r="1"/><circle cx="9.75" cy="7.75" r="1"/><circle cx="14.25" cy="7.75" r="1"/>',
     "new": '<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14z"/><path d="M10 21h4"/>',
     help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 0 1 4.6 1c0 1.6-2.3 2.1-2.3 3.6"/><path d="M12 17.2v.1"/>',
     portal: '<rect x="3.5" y="6.5" width="17" height="13"/><path d="M8.5 6.5V4.5h7v2M3.5 11.5h17"/>',
@@ -222,13 +226,63 @@
   document.body.appendChild(drawer);
   $$(".sh-home", drawer).forEach(function (a) { a.removeAttribute("id"); });
   // the drawer's row for where this page sits
-  var hereHref = location.pathname === byId("find-specs").href ? byId("find-specs").href : byId("products").href;
-  $$(".sh-item", drawer).forEach(function (a) { if (a.getAttribute("href") === hereHref) a.setAttribute("aria-current", "true"); });
-  if (menuBtn) {
-    menuBtn.setAttribute("aria-haspopup", "dialog"); menuBtn.setAttribute("aria-controls", "sh-drawer"); menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.setAttribute("data-sh-tip", "Menu");
-    menuBtn.addEventListener("click", function () { openLayer(drawer, menuBtn, $(".sh-item[aria-current]", drawer)); });
+  // where this page sits: the nav item whose address is the longest start of the path; product pages sit under Products
+  function hereHref() {
+    var path = location.pathname.replace(/\/+$/, "") || "/", best = null;
+    ALL.forEach(function (it) { if ((path === it.href || path.indexOf(it.href + "/") === 0) && (!best || it.href.length > best.length)) best = it.href; });
+    if (best) return best;
+    return /^\/(mattresses|pillows|bases|bedding)(\/|$)/.test(path) ? byId("products").href : null;
   }
+  var HERE = hereHref();
+  $$(".sh-item", drawer).forEach(function (a) { if (a.getAttribute("href") === HERE) a.setAttribute("aria-current", "true"); });
+
+  /* ---- 3b library rail (the Webflow component "Shell rail", 2026-12-04) ----------------------------------------------------------------
+     Designer draws it expanded (248 px). From 1300 px it stays expanded unless collapsed by hand (remembered in localStorage "mlilyu-rail");
+     at 992-1299 px it is compact (64 px, icons with tooltips) and the menu button lays it open over the content (overlay); under 992 px it is
+     hidden and the menu button opens the drawer. The page head sets html[data-rail] before first paint; shell.css holds the states. */
+  var rail = $(".sh-rail"), RAIL_KEY = "mlilyu-rail", mqWide = window.matchMedia("(min-width: 1300px)"), railOver = false;
+  function railPref() { try { return localStorage.getItem(RAIL_KEY); } catch (err) { return null; } }
+  function railMode() {
+    if (!rail || !mqDesk.matches) return "none";
+    if (mqWide.matches) return railPref() === "compact" ? "compact" : "expanded";
+    return railOver ? "overlay" : "compact";
+  }
+  function applyRail() {
+    var m = railMode();
+    if (rail) root.setAttribute("data-rail", m);
+    if (!menuBtn) return;
+    if (m === "none") {
+      menuBtn.setAttribute("aria-haspopup", "dialog"); menuBtn.setAttribute("aria-controls", "sh-drawer"); menuBtn.setAttribute("aria-expanded", openLayerEl === drawer ? "true" : "false");
+      menuBtn.setAttribute("aria-label", "Open menu"); menuBtn.setAttribute("data-sh-tip", "Menu");
+    } else {
+      var open = m !== "compact";
+      menuBtn.removeAttribute("aria-haspopup"); menuBtn.setAttribute("aria-controls", "sh-rail"); menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Collapse menu" : "Expand menu"); menuBtn.setAttribute("data-sh-tip", open ? "Collapse menu" : "Expand menu");
+    }
+  }
+  function closeOverlay() { if (railOver) { railOver = false; applyRail(); } }
+  if (rail) {
+    $$(".sh-rail__item", rail).forEach(function (a) { if (a.getAttribute("href") === HERE) a.setAttribute("aria-current", "page"); });
+    [mqDesk, mqWide].forEach(function (mq) {
+      var on = function () { railOver = false; applyRail(); };
+      if (mq.addEventListener) mq.addEventListener("change", on); else mq.addListener(on);
+    });
+    document.addEventListener("click", function (e) {   // overlay: a click outside the rail, or following one of its links, folds it back
+      if (!railOver || !e.target.closest) return;
+      if (e.target.closest(".sh-rail__item") || (!e.target.closest(".sh-rail") && !e.target.closest("[data-sh-menu]"))) closeOverlay();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && railOver && !openLayerEl) { closeOverlay(); if (menuBtn) menuBtn.focus({ preventScroll: true }); } });
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () {
+      var m = railMode();
+      if (m === "none") { openLayer(drawer, menuBtn, $(".sh-item[aria-current]", drawer)); return; }
+      if (mqWide.matches) { try { localStorage.setItem(RAIL_KEY, m === "expanded" ? "compact" : "expanded"); } catch (err) { /* private mode: this visit only */ } }
+      else railOver = !railOver;
+      hideTip(); applyRail();
+    });
+  }
+  applyRail();
 
   /* ---- 5 theme ------------------------------------------------------------------------------------------------------------------------- */
   // Light theme (2026-12-01, Ramir: "Build the light theme in Webflow"): Webflow's Theme variable collection has a Dark base mode and a Light mode, applied by the
@@ -762,9 +816,12 @@
   function showTip(el) {
     var text = el.getAttribute("data-sh-tip");
     if (!text) return;
+    var inRail = !!el.closest(".sh-rail");
+    if (inRail && root.getAttribute("data-rail") !== "compact") return;   // the labels are showing
     tipBox.textContent = text;
     var r = el.getBoundingClientRect(), w = tipBox.offsetWidth;
     var x = Math.min(window.innerWidth - w - 8, Math.max(8, r.left + (r.width - w) / 2)), y = r.bottom + 8;
+    if (inRail) { x = r.right + 8; y = r.top + (r.height - tipBox.offsetHeight) / 2; }   // compact rail: beside the icon
     tipBox.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
     tipBox.classList.add("is-on");
     tipFor = el;

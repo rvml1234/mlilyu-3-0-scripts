@@ -27,7 +27,7 @@
 }
 .sh-js-btn--icon { width: 36px; padding: 0; }
 .sh-js-btn:hover, .sh-js-btn[aria-expanded="true"] { background: var(--sh-hover); }
-:is(.sh-js-btn, .sh-item, .sh-option, .sh-menu__item, .sh-sheet__link, .sh-top a, .side-index__product, .side-index__section):focus-visible { outline: 2px solid var(--sh-accent); outline-offset: -2px; }
+:is(.sh-js-btn, .sh-item, .sh-rail__item, .sh-option, .sh-menu__item, .sh-sheet__link, .sh-top a, .side-index__product, .side-index__section):focus-visible { outline: 2px solid var(--sh-accent); outline-offset: -2px; }
 .sh-top [aria-expanded="true"]:not(input) { background: var(--sh-hover); }   /* not the search field: it is "expanded" while results are open (2026-12-02: the two-tone field) */
 html.sh-lock, html.sh-lock body { overflow: hidden; }
 
@@ -189,3 +189,16 @@ html[data-theme="dark"] [data-sh-theme] .is-sun { display: block; }
 .sh-results__credit { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .sh-results__credit:hover { color: var(--sh-ink); }
 
+
+/* ---- library rail states (2026-12-04). The rail is the Webflow component "Shell rail" (classes sh-rail*), drawn expanded in Designer;
+   shell.js sets html[data-rail]: expanded (248 px), compact (64 px: icons, labels kept for screen readers and the tooltip), overlay
+   (drawn wide over the content at 992-1299 px, the content keeps the compact room), none (under 992 px). ------------------------------ */
+.sh-rail__item[aria-current] { background-color: var(--sh-page); color: var(--sh-ink); }   /* the current page: a notch in the content's tone */
+html[data-rail="compact"] .sh-rail { width: 64px; }
+html[data-rail="compact"] .sh-rail__list { align-items: center; }
+html[data-rail="compact"] .sh-rail__item { width: 36px; padding: 0; justify-content: center; }
+html[data-rail="compact"] .sh-rail__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-rail="compact"] .sh-rail__heading { height: 0; margin: 0 0 8px; padding: 0; overflow: hidden; font-size: 0; color: transparent; }   /* groups part by space */
+html[data-rail="compact"] .library__panel, html[data-rail="overlay"] .library__panel { margin-left: 64px; }
+html[data-rail="overlay"] .sh-rail { z-index: 68; }
+@media (prefers-reduced-motion: reduce) { .sh-rail, .library__panel { transition: none; } }
