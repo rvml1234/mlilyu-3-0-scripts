@@ -33,7 +33,7 @@
 
   /* ---- nav (the prototype's data/nav.js; routes are the 3.0 sitemap's, Draft E) ------------------------------------------------------- */
   var NAV = {
-    home: { id: "home", label: "Home", href: "/library", icon: "home" },
+    home: { id: "home", label: "Home", href: "/home", icon: "home" },   // the dashboard (2026-12-04, moved from /library; Ramir: "/home is better than /library")
     groups: [
       { id: "learn", label: "Learn", items: [
         { id: "products", label: "Products", href: "/library/products", icon: "products", meta: "37 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
@@ -366,7 +366,7 @@
     PRODUCTS.forEach(function (p) {
       INDEX.push({ kind: "product", label: p.name, sub: p.sub || WORDS.One, href: productHref(p.slug), icon: "products", words: (p.sub + " " + WORDS.one).toLowerCase() });
     });
-    INDEX.push({ kind: "page", label: "Library home", sub: "MLILY U", href: NAV.home.href, icon: "home", words: "home library start" });
+    INDEX.push({ kind: "page", label: "Home", sub: "MLILY U", href: NAV.home.href, icon: "home", words: "home dashboard library start" });
     ALL.slice(1).forEach(function (it) { INDEX.push({ kind: "page", label: it.label, sub: groupOf[it.id] + " · " + it.meta, href: it.href, icon: it.icon, words: it.job || "" }); });
     NAV.extras.forEach(function (x) { var p = byId(x.parent); INDEX.push({ kind: "page", label: x.label, sub: p ? p.label : "MLILY U", href: x.href, icon: p ? p.icon : "help", words: x.words || "" }); });
     NAV.utilities.forEach(function (u) { INDEX.push({ kind: "page", label: u.label, sub: u.external ? "Opens in a new tab" : "MLILY U", href: u.href, icon: u.icon, words: u.job || "", external: !!u.external }); });

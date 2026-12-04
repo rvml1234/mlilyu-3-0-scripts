@@ -7,7 +7,7 @@ Page scripts for the MLILY U 3.0 Webflow site, served to Webflow through jsDeliv
 - `pdp/`: the product page template (Mattresses).
 - `shell/`: the 3.0 shell (top bar, menus, Mattress index).
 - `find-specs/`: the Find Specs page and its data.
-- `library/`: the library home (`/library`).
+- `library/`: the dashboard (`/home`; it was `/library` until 2026-12-04).
 
 Each Webflow page loads a fixed version, so a change only goes live when the page is pointed at it:
 
@@ -159,7 +159,9 @@ Ramir: "Build the light theme in Webflow." Dark stays the default.
 - **Search modal** (2026-12-03, Ramir, with the Algolia dashboard's command palette: "change up the search to have it open a modal type look like this"): the top bar field is now a button drawn as a field (Webflow's placeholder text and ⌘K key stay); clicking it, Enter or Space on it, ⌘K / Ctrl K, or the search icon under 992 px opens `#sh-palette`, a centred 680 px panel 12vh from the top over the scrim (frame tone, 1 px line, 8 px corners, no shadow). Inside: a 60 px row with the blue search icon, a 16 px field and ×; the same suggestions and results (thumbnails, Recent, Algolia products and SKUs, local pages), the highlighted row shows ↵ and follows the pointer; a footer with ↓↑ Navigate, ↵ Select, Esc Close and the "Search by Algolia" credit (it left the results note). It is a layer like the drawer: Esc, the scrim, × or ⌘K again close it, Tab stays inside, the page doesn't scroll, focus goes back to the field or icon; it doesn't open over another dialog. What was typed stays for the next open. Under 768 px it fills the screen and the key hints go. The old under-992 panel is gone. Built in Webflow since 2026-12-03 (Ramir: "make sure our changes we've discussed are reflected in the webflow designer"): the modal is `[data-sh-palette]` in the Shell top bar component (scrim, `[data-sh-palette-form]` field row with `#sh-q`, `[data-sh-palette-results]` `#sh-results`, the keys row and the credit link), on the `sh-palette__*` classes with the new Theme variable Scrim (both modes) and the phone layout on the small breakpoint; `shell.js` moves it to `<body>`, hides it, drops the credit without Algolia and drives it; `shell.css` keeps only the open states. Prototype: same modal (`js/shell.js`, `css/shell.css`, back-up in `qa/2026-12-03/before-palette/`); the home's hero field stays inline. Live on webflow.io 2026-12-03 with all 5 pages pinned to 26f8bfb; the Designer-built version live 2026-12-03 with all 5 pages pinned to ca23eb2 (verified on Midnight ICE: opens, Algolia results, Esc back to the field, no console errors).
 - After publishing tablet changes, rerun `tools/build-laptop-css.py` (the generated tablet rules now carry Theme variables).
 
-## Library home (`/library`, 2026-12-04)
+## Library home (`/home`, was `/library`; 2026-12-04)
+
+Moved to `/home` on 2026-12-04 (Ramir: "/home is better than /library for dashboard"): `shell.js` NAV.home.href is `/home` (logo, drawer and rail Home, the search entry "Home"); in Designer the Shell top bar logo and the Shell rail Home link point at `/home`. The sections stay under `/library/...` for now. Needs a 301 redirect `/library` → `/home` in Site settings (the API can't add redirects).
 
 The hero, the search card and the Sales calendar are Designer-built; the page's head code holds the CSS Designer can't (gradients with variables, pseudo-elements, keyframes, the ads' `[data-pos]` states) and its footer code the behaviour (greeting, hero search, sale dates and timeline, the ads' hover carousel, the GSAP "View toolkit" motion).
 
