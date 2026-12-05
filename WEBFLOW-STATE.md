@@ -38,7 +38,7 @@ The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Size
   - Side index from 1101 px; the product bar at ≤1100.
   - Extras by kind:
     - Bedding: Colors, Inside the package, Duvet inserts, Compare protectors.
-    - Pillows: Collection, What's inside.
+    - Pillows: Collection, What's inside. The banner's collection line (e.g. Harmony Collection) sits under the product name (2026-12-05, no eyebrows; `product-hero__kicker is-below`). Mattresses, bases and bedding still show their line above the name.
     - Bases: Features, Compare bases.
 
 ### Build rules that held up
