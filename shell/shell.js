@@ -17,6 +17,10 @@
    8  Tooltips on the icon buttons */
 (function () {
   "use strict";
+  // The Designer-built layers start closed. Webflow drops the hidden attribute on publish and its classes hide them (so the Designer canvas
+  // stays clean); from here the hidden attribute is the switch, and shell.css shows a layer only once html has .sh-layers-ready (2026-12-05).
+  [].forEach.call(document.querySelectorAll("#sh-account-menu, #sh-drawer, #sh-sheet, .side-index__empty"), function (el) { if (!el.classList.contains("is-open")) el.hidden = true; });
+  document.documentElement.classList.add("sh-layers-ready");
   var top = document.querySelector(".sh-top");
   if (!top) return;
   var root = document.documentElement;
