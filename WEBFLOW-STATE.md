@@ -26,7 +26,7 @@ The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Size
 - **Find Specs:** Designer page with 5 tabs, filters, columns, sort and an empty state. Clear filters (2026-12-05) is an outlined button next to each tab's SKU count (`specs-bar__lead`), styled like Copy rows. The banner's "SKU, UPC, MSRP and box details" line sits under the title (2026-12-05, no eyebrows; `product-hero__kicker is-below`). Product pages also have the Find Specs and Compare modals.
 - **Product pages (all four kinds):**
   - Breadcrumb with a product switcher (the sheet at ≤1100).
-  - Banner: 4:1 at 1440, 5:4 under 1100. PowerCool keeps its old 4:1.
+  - Banner: 4:1 at 1440, 5:4 under 1100. PowerCool keeps its old 4:1. The product name comes first; the short line (e.g. 12” Memory Foam, Harmony Collection, Adjustable Base) sits under it on all four templates (2026-12-05, no eyebrows; `product-hero__kicker is-below`).
   - Action bar: Find Specs, Compare, Photos, Layers, Copy page plus its menu, and More.
   - Overview and Highlights (icon set).
   - Firmness cards, which open the feel drawer. A mattress with only one feel (The Dream) shows no Firmness group (312db6c).
@@ -38,7 +38,7 @@ The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Size
   - Side index from 1101 px; the product bar at ≤1100.
   - Extras by kind:
     - Bedding: Colors, Inside the package, Duvet inserts, Compare protectors.
-    - Pillows: Collection, What's inside. The banner's collection line (e.g. Harmony Collection) sits under the product name (2026-12-05, no eyebrows; `product-hero__kicker is-below`). Mattresses, bases and bedding still show their line above the name.
+    - Pillows: Collection, What's inside.
     - Bases: Features, Compare bases.
 
 ### Build rules that held up
