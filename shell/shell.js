@@ -259,9 +259,13 @@
      at 992-1299 px it is compact (64 px, icons with tooltips) and the menu button lays it open over the content (overlay); under 992 px it is
      hidden and the menu button opens the drawer. The page head sets html[data-rail] before first paint; shell.css holds the states. */
   var rail = $(".sh-rail"), RAIL_KEY = "mlilyu-rail", mqWide = window.matchMedia("(min-width: 1300px)"), railOver = false;
+  /* Icon rail (2026-12-05): product pages and Find Specs carry html.sh-iconrail (set in the page head). There the rail stays compact from 992 px
+     and the menu button always opens the drawer, never widens the rail. shell.css "icon rail". */
+  var ICON_RAIL = !!rail && root.classList.contains("sh-iconrail");
   function railPref() { try { return localStorage.getItem(RAIL_KEY); } catch (err) { return null; } }
   function railMode() {
     if (!rail || !mqDesk.matches) return "none";
+    if (ICON_RAIL) return "compact";
     if (mqWide.matches) return railPref() === "compact" ? "compact" : "expanded";
     return railOver ? "overlay" : "compact";
   }
@@ -269,7 +273,7 @@
     var m = railMode();
     if (rail) root.setAttribute("data-rail", m);
     if (!menuBtn) return;
-    if (m === "none") {
+    if (m === "none" || ICON_RAIL) {
       menuBtn.setAttribute("aria-haspopup", "dialog"); menuBtn.setAttribute("aria-controls", "sh-drawer"); menuBtn.setAttribute("aria-expanded", openLayerEl === drawer ? "true" : "false");
       menuBtn.setAttribute("aria-label", "Open menu"); menuBtn.setAttribute("data-sh-tip", "Menu");
     } else {
@@ -294,7 +298,7 @@
   if (menuBtn) {
     menuBtn.addEventListener("click", function () {
       var m = railMode();
-      if (m === "none") { openLayer(drawer, menuBtn, $(".sh-item[aria-current]", drawer)); return; }
+      if (m === "none" || ICON_RAIL) { openLayer(drawer, menuBtn, $(".sh-item[aria-current]", drawer)); return; }
       if (mqWide.matches) { try { localStorage.setItem(RAIL_KEY, m === "expanded" ? "compact" : "expanded"); } catch (err) { /* private mode: this visit only */ } }
       else railOver = !railOver;
       hideTip(); applyRail();

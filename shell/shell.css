@@ -206,3 +206,42 @@ html[data-rail="compact"] .sh-rail__heading { height: 0; margin: 0 0 8px; paddin
 html[data-rail="compact"] .library__panel, html[data-rail="overlay"] .library__panel { margin-left: 64px; }
 html[data-rail="overlay"] .sh-rail { z-index: 68; }
 @media (prefers-reduced-motion: reduce) { .sh-rail, .library__panel { transition: none; } }
+
+/* ---- icon rail on product pages and Find Specs (2026-12-05, approved in the :5250 prototype; Ramir: "send these to webflow staging") -------
+   The page head adds html.sh-iconrail (and data-rail="compact" from 992 px) before first paint; shell.js keeps the rail compact (64 px icons,
+   names in tooltips) and the menu button always opens the drawer over the page. Under 992 px: no rail. The strip has its own tone, a notch off
+   the frame (dark: 28% toward black; light: 4% toward ink #101820) with a 1 px line on its right edge, no shadow; the current item takes the
+   hover fill. The page moves right by the strip (body padding); the fixed Mattress index and tablet product bar follow. */
+html.sh-iconrail { --sh-rail-c: 64px; --sh-iconrail-ring: rgba(255, 255, 255, .06); --sh-iconrail-bg: color-mix(in srgb, var(--sh-frame), #000 28%); }
+html.sh-iconrail.theme-light { --sh-iconrail-ring: rgba(0, 0, 0, .05); --sh-iconrail-bg: color-mix(in srgb, var(--sh-frame), #101820 4%); }
+@media (min-width: 992px) {
+  html.sh-iconrail[data-rail="compact"] body { padding-left: var(--sh-rail-c); }
+  html.sh-iconrail .sh-rail { background-color: var(--sh-iconrail-bg); box-shadow: inset -1px 0 0 var(--sh-iconrail-ring); }
+  html.sh-iconrail .sh-rail__item[aria-current] { background-color: var(--sh-hover); }
+  html.sh-iconrail[data-rail="compact"] .side-index { left: calc(var(--sh-rail-c) + 12px); }
+  html.sh-iconrail[data-rail="compact"] .sh-pdpbar { left: var(--sh-rail-c); }
+  /* Top bar lined up: the rail's tone and edge run up through the bar, so the menu button heads the rail's column (both centre on x 32);
+     the logo mark starts at x 76 (12 + 40 button + 8 gap + 12, the mark sits 4 px in), the line the Mattress index and the Find Specs
+     panel start on. The content panel loses its 1 px ring (it read as a stray stroke beside the rail's edge) and keeps its lifts. */
+  html.sh-iconrail .sh-top {
+    background:
+      linear-gradient(var(--sh-iconrail-ring), var(--sh-iconrail-ring)) calc(var(--sh-rail-c) - 1px) 0 / 1px 100% no-repeat,
+      linear-gradient(var(--sh-iconrail-bg), var(--sh-iconrail-bg)) 0 0 / var(--sh-rail-c) 100% no-repeat,
+      var(--sh-frame);
+  }
+  html.sh-iconrail .sh-top .sh-home { margin-left: 12px; }
+  html.sh-iconrail { --pnl-ring: transparent; }
+}
+/* The top search starts where the product page's content panel starts (the panel's own formula from 1101 px, 312 px from 1300), on product
+   pages and Find Specs alike, so it doesn't move between them; it still runs to the utilities. 992-1100 px: after the logo, as before. */
+@media (min-width: 1101px) {
+  html.sh-iconrail { --sh-search-x: max(256px, calc(var(--sh-rail-c) + 56px + (100vw - var(--sh-rail-c) - 332px) / 6)); }
+  html.sh-iconrail .sh-top__start { flex: none; width: calc(var(--sh-search-x) - 24px); }   /* the bar's 12 px padding + its 12 px gap */
+  html.sh-iconrail .sh-top .sh-search { margin-left: 0; }
+}
+@media (min-width: 1101px) and (max-width: 1299px) {
+  html.sh-iconrail[data-rail="compact"] .side-index { width: calc((100vw - var(--sh-rail-c) - 328px) / 6 + 32px); }   /* pdp-laptop.css, less the rail */
+}
+@media (min-width: 1300px) {
+  html.sh-iconrail { --sh-search-x: calc(var(--sh-rail-c) + 248px); }
+}
