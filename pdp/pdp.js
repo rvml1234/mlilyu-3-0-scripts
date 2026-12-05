@@ -31,11 +31,14 @@
   // Webflow keeps a list item in the page with an empty bound field; treat those as missing
   var filled = function (el) { return !!el && text(el) !== "" && !el.classList.contains("w-dyn-bind-empty"); };
 
-  var status = document.createElement("p");
-  status.className = "pdp-status";
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-live", "polite");
-  main.appendChild(status);
+  var status = main.querySelector(".pdp-status");   // Designer-built in the four product templates (2026-12-04); built here only if missing
+  if (!status) {
+    status = document.createElement("p");
+    status.className = "pdp-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    main.appendChild(status);
+  }
   function say(msg) { status.textContent = msg; }
 
   /* Compare the feels: one line per layer (the CMS field keeps one layer per line) ------------------------------------------------------ */

@@ -129,8 +129,10 @@
   });
   $$('.sh-util[href^="http"]').forEach(function (a) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); });
 
-  // the bar's "#" links are buttons: no jump, a button role, Enter and Space
-  var BTN = "[data-sh-menu], [data-sh-search], [data-sh-theme], [data-sh-account]";
+  // the bar's "#" links are buttons: no jump, a button role, Enter and Space. The drawer, account menu, PDP bar, sheet and breadcrumb switch
+  // are drawn in Designer since 2026-12-04 (Ramir: "make sure everything that can be designed in Webflow designer is there"), so their
+  // buttons are "#" links too.
+  var BTN = "[data-sh-menu], [data-sh-search], [data-sh-theme], [data-sh-account], [data-sh-sheet-open], a[data-sh-close]";
   $$(BTN).forEach(function (b) { b.setAttribute("role", "button"); });
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(BTN); if (b) e.preventDefault(); });
   document.addEventListener("keydown", function (e) {
@@ -214,7 +216,9 @@
     return '<li><a class="sh-item" href="' + esc(it.href) + '">' + icon(it.icon) + '<span class="sh-item__label">' + esc(it.label) + "</span></a></li>";
   }
   var homeEl = $(".sh-top .sh-home");
-  var drawer = document.createElement("div");
+  var drawer = $("#sh-drawer");   // Designer-built in the Shell top bar component; built here only on a page without it
+  if (!drawer) {
+  drawer = document.createElement("div");
   drawer.className = "sh-drawer"; drawer.id = "sh-drawer"; drawer.hidden = true;
   drawer.setAttribute("role", "dialog"); drawer.setAttribute("aria-modal", "true"); drawer.setAttribute("aria-label", "Library menu");
   drawer.innerHTML = '<div class="sh-drawer__scrim" data-sh-close></div><div class="sh-drawer__panel">' +
@@ -233,6 +237,7 @@
       '<li><a class="sh-item" href="' + esc(NAV.account.signOut.href) + '">' + icon("signout") + '<span class="sh-item__label">' + esc(NAV.account.signOut.label) + "</span></a></li></ul>" +
       '<p class="sh-drawer__note">' + esc(NAV.account.name) + " · " + esc(NAV.account.note) + "</p></div></div></div>";
   document.body.appendChild(drawer);
+  }
   $$(".sh-home", drawer).forEach(function (a) { a.removeAttribute("id"); });
   // the drawer's row for where this page sits
   // where this page sits: the nav item whose address is the longest start of the path; product pages sit under Products
@@ -339,6 +344,8 @@
     (where === "last" ? items[items.length - 1] : items[0]).focus();
   }
   if (acctBtn) {
+    acctMenu = $("#sh-account-menu");   // Designer-built in the Shell top bar component
+    if (!acctMenu) {
     acctMenu = document.createElement("div");
     acctMenu.className = "sh-menu"; acctMenu.id = "sh-account-menu"; acctMenu.hidden = true;
     acctMenu.setAttribute("role", "menu"); acctMenu.setAttribute("aria-label", "Account");
@@ -346,6 +353,7 @@
       '<a class="sh-menu__item" role="menuitem" href="' + esc(NAV.account.language.href) + '" lang="fr">' + icon("language") + esc(NAV.account.language.label) + "</a>" +
       '<a class="sh-menu__item" role="menuitem" href="' + esc(NAV.account.signOut.href) + '">' + icon("signout") + esc(NAV.account.signOut.label) + "</a>";
     document.body.appendChild(acctMenu);
+    }
     acctBtn.setAttribute("aria-haspopup", "menu"); acctBtn.setAttribute("aria-expanded", "false"); acctBtn.setAttribute("aria-controls", "sh-account-menu");
     acctBtn.setAttribute("data-sh-tip", "Account");
     acctBtn.addEventListener("click", function () { if (acctMenu.hidden) openAccount("first"); else closeAccount(true); });
@@ -623,9 +631,12 @@
       if (s.li) s.li.setAttribute("data-name", s.label.toLowerCase());
       if (s.li && !shown(nodeOf(s))) { s.li.hidden = true; s.li.setAttribute("data-absent", ""); }   // only the sections this mattress has
     });
-    var empty = document.createElement("p");
-    empty.className = "side-index__empty"; empty.hidden = true; empty.textContent = "No matches";
-    $(".side-index__nav", aside).appendChild(empty);
+    var empty = $(".side-index__empty", aside);   // Designer-built on the product templates
+    if (!empty) {
+      empty = document.createElement("p");
+      empty.className = "side-index__empty"; empty.hidden = true; empty.textContent = "No matches";
+      $(".side-index__nav", aside).appendChild(empty);
+    }
 
     // search field
     var sBox = $("[data-sh-index-search]", aside), sPh = $(".side-index__placeholder", aside), sKbd = $(".side-index__kbd", aside);
@@ -729,21 +740,30 @@
   /* ---- 7 tablet and phone: the PDP bar and its two dropdowns (mattress pages only) ---------------------------------------------------- */
   var reveal = function () {};   // the layers call this; only mattress pages have the bar it shows
   if ($(".pdp-page")) (function () {
-  var bar = document.createElement("div");
+  // the bar, the sheet and the breadcrumb switch are Designer-built on the four product templates (names bound to the CMS); built here only if missing
+  var bar = $(".sh-pdpbar"), sheet = $("#sh-sheet");
+  if (!bar) {
+  bar = document.createElement("div");
   bar.className = "sh-pdpbar"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", WORDS.One + " index");
   bar.innerHTML = '<button type="button" class="sh-js-btn sh-pdpbar__switch" aria-haspopup="dialog" aria-expanded="false" aria-controls="sh-sheet" data-sh-sheet-open="mattresses">' +
       '<span class="sh-pdpbar__name">' + esc(current ? current.name : WORDS.Many) + "</span>" + icon("selector", "sh-switch-icon") + "</button>" +
     '<button type="button" class="sh-js-btn sh-pdpbar__sections" aria-haspopup="dialog" aria-expanded="false" aria-controls="sh-sheet" data-sh-sheet-open="sections" aria-label="On this page">' +
       '<span class="sh-pdpbar__section" data-sh-section-name>On this page</span>' + icon("caret", "sh-caret") + "</button>";
-  var sheet = document.createElement("div");
+  document.body.appendChild(bar);
+  }
+  if (!sheet) {
+  sheet = document.createElement("div");
   sheet.className = "sh-sheet"; sheet.id = "sh-sheet"; sheet.hidden = true;
   sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-labelledby", "sh-sheet-title");
   sheet.innerHTML = '<div class="sh-sheet__scrim" data-sh-close></div><div class="sh-sheet__panel"><h2 class="sh-vh" id="sh-sheet-title">' + WORDS.Many + '</h2><div class="sh-sheet__body"></div></div>';
-  document.body.appendChild(bar);
   document.body.appendChild(sheet);
+  }
   // Before the bar appears, the breadcrumb's current mattress opens the same list (shell.css shows this button at 1100 px and under)
-  var crumbNow = $(".page-crumbs__current");
-  if (crumbNow && current) {
+  var crumbNow = $(".page-crumbs__current"), crumbBuilt = $(".sh-crumb-switch");
+  if (crumbBuilt) {
+    if (current) crumbBuilt.setAttribute("aria-label", "Switch " + WORDS.one + ". Current: " + current.name);
+    else crumbBuilt.hidden = true;   // no index entry for this page: the plain breadcrumb stays
+  } else if (crumbNow && current) {
     var crumbSwitch = document.createElement("button");
     crumbSwitch.type = "button"; crumbSwitch.className = "sh-crumb-switch";
     crumbSwitch.setAttribute("aria-haspopup", "dialog"); crumbSwitch.setAttribute("aria-expanded", "false"); crumbSwitch.setAttribute("aria-controls", "sh-sheet");
