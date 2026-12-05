@@ -1,0 +1,74 @@
+# MLILY U 3.0 on Webflow: what exists, what doesn't (2026-12-05)
+
+Staging: https://mlily-u-3-0.webflow.io (site 6afc855366de062688bf940d). Everything below was checked live on 2026-12-05.
+Use this file to bring the :5250 prototype in line with Webflow and to pick the next page to design.
+
+## Built and live on staging
+
+| Page | Path | Webflow page | Scripts pinned |
+|---|---|---|---|
+| Home (dashboard) | /home | Home - Gated University Main | shell.js @770dc01, library/sale-bg.js @7eaf522, inline page code |
+| Find Specs | /find-specs | Find Specs | @770dc01 |
+| Mattresses ×7 | /mattresses/&lt;slug&gt; | Mattresses Template | footer pdp.js + shell.js @312db6c, head CSS @770dc01 |
+| Pillows ×12 | /pillows/&lt;slug&gt; | Pillows Template | @770dc01 |
+| Bases | /bases/&lt;slug&gt; | Bases Template | @770dc01 |
+| Bedding & protectors ×9 | /bedding/&lt;slug&gt; | Bedding & Protectors Template | @770dc01 |
+
+Also on the site but outside the library: / (Home - Public Marketing), /section-samples, /section-sample-1, /section-sample-2.
+The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Sizes, Downloads, Layer Rows, SKUs, Mattress Feels, FAQs, Trainings, Layers, Features) are CMS helper collections, not pages a retailer opens.
+
+### What each built page has
+
+- **Shell (every page):** top bar with the search field, which opens the ⌘K search palette (Algolia index "records"), What's new, Help, Partner Portal, the theme switch and the account menu ("Your store", French, Sign out). Left rail: Home, Find Specs, Downloads; Learn: Products, Training; Sell: Floor tools, Display, Selling online; Market: Campaigns, Brand. At tablet and phone the rail becomes the menu drawer. Light theme is the Theme collection plus the `theme-light` class (frame Mist #F1F4F8).
+- **Home:** hero search with one sale chip, sale cards (Pryzm WebGL background, ad fan carousel, "View toolkit"), a five-month timeline, and the Sales calendar strip that opens the calendar modal (month grid, rows with "Add to" Google/Outlook/Apple, .ics, copy link, email, toast). All of it reads the CMS collection "Sales".
+- **Find Specs:** Designer page with 5 tabs, filters, columns, sort and an empty state. Product pages also have the Find Specs and Compare modals.
+- **Product pages (all four kinds):**
+  - Breadcrumb with a product switcher (the sheet at ≤1100).
+  - Banner: 4:1 at 1440, 5:4 under 1100. PowerCool keeps its old 4:1.
+  - Action bar: Find Specs, Compare, Photos, Layers, Copy page plus its menu, and More.
+  - Overview and Highlights (icon set).
+  - Firmness cards, which open the feel drawer. A mattress with only one feel (The Dream) shows no Firmness group (312db6c).
+  - Size chips, which open the size drawer (to scale).
+  - At a glance, then the photo strip and lightbox.
+  - Layers with the feel switch, opening the layer drawer.
+  - Compare the feels, Pairs with, Common questions.
+  - Right rail: training video, checklist, download cards.
+  - Side index from 1101 px; the product bar at ≤1100.
+  - Extras by kind:
+    - Bedding: Colors, Inside the package, Duvet inserts, Compare protectors.
+    - Pillows: Collection, What's inside.
+    - Bases: Features, Compare bases.
+
+### Build rules that held up
+
+- Pages are built in the Designer; scripts only add behaviour. Layers start closed: Webflow drops `hidden` on publish, so shell.js closes them and adds `html.sh-layers-ready`.
+- Centre icons with flex (justify-content + align-items), never grid `justify-items`: the Designer canvas ignores it. 18 classes were converted on 2026-12-05.
+- Live mlilyu.com is read-only; 3.0 uses its own CMS structure.
+
+## Linked from staging but not built (404 today)
+
+These are the destinations the built pages already point to, so they are the candidates for what to build next:
+
+| Path | Linked from |
+|---|---|
+| /library/products | Rail "Products", every product breadcrumb ("Products", "Mattresses") |
+| /library/downloads | Rail tool "Downloads" |
+| /library/training | Rail "Training" |
+| /library/floor-tools | Rail "Floor tools" |
+| /library/display | Rail "Display" |
+| /library/selling-online | Rail "Selling online" |
+| /library/campaigns | Rail "Campaigns", Home "All campaigns" / "View toolkit" (href "#" today) |
+| /library/brand | Rail "Brand" |
+| /whats-new | Top bar |
+| /help | Top bar |
+| /fr | Account menu (French) |
+| /sign-out | Account menu |
+
+The prototype has earlier designs for some of these. Brand (#/brand: the PDF's 4 parts, Product photos, All files) and Downloads (#/downloads) were built on 2026-12-03/04 and come back with `?wfsyncbefore`.
+
+## Suggested order (Ramir decides)
+
+1. **Products index (/library/products).** Every product page's breadcrumb and the rail lead there, so it is the most-visited dead end.
+2. **Downloads.** A rail tool with a prototype design already in place.
+3. **Brand,** then **Campaigns.** Brand has a prototype design; Campaigns was the next step after it.
+4. Training, Floor tools, Display, Selling online, What's new, Help.
