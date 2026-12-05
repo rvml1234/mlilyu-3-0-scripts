@@ -124,6 +124,8 @@
   var countItems = function (el) { return el ? $$(".w-dyn-item", el).length : 0; };
   var firmness = $(".variant-group");
   if (firmness && !$(".variant-card", firmness)) firmness.style.display = "none";
+  // One feel (The Dream): no choice to make, so no Firmness group (as the prototype; Ramir, 2026-12-05: "Leave it out"). The index drops its row with it.
+  if (KIND === "mattress" && firmness && $$(".variant-card", firmness).length === 1) firmness.style.display = "none";
   var feelsSec = $(".feels:not([data-base-compare])");
   if (feelsSec && $$(".feels__cells", feelsSec).length < 2) feelsSec.style.display = "none";
   var faqSec = $(".faq");
