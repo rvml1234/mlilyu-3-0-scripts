@@ -9,6 +9,7 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 |---|---|---|---|
 | Home (dashboard) | /home | Home - Gated University Main | shell.js @770dc01, library/sale-bg.js @7eaf522, inline page code |
 | Find Specs | /find-specs | Find Specs | @770dc01 |
+| Products index | /library/products | Products (folder Library) | shell.js + shell.css @770dc01, inline page code (filter, counts, card links) |
 | Mattresses ×7 | /mattresses/&lt;slug&gt; | Mattresses Template | footer pdp.js + shell.js @312db6c, head CSS @770dc01 |
 | Pillows ×12 | /pillows/&lt;slug&gt; | Pillows Template | @770dc01 |
 | Bases | /bases/&lt;slug&gt; | Bases Template | @770dc01 |
@@ -21,6 +22,7 @@ The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Size
 
 - **Shell (every page):** top bar with the search field, which opens the ⌘K search palette (Algolia index "records"), What's new, Help, Partner Portal, the theme switch and the account menu ("Your store", French, Sign out). Left rail: Home, Find Specs, Downloads; Learn: Products, Training; Sell: Floor tools, Display, Selling online; Market: Campaigns, Brand. At tablet and phone the rail becomes the menu drawer. Light theme is the Theme collection plus the `theme-light` class (frame Mist #F1F4F8).
 - **Home:** hero search with one sale chip, sale cards (Pryzm WebGL background, ad fan carousel, "View toolkit"), a five-month timeline, and the Sales calendar strip that opens the calendar modal (month grid, rows with "Add to" Google/Outlook/Apple, .ics, copy link, email, toast). All of it reads the CMS collection "Sales".
+- **Products index (built 2026-12-05, not reviewed):** banner slot (empty, the title goes in later), a filter row (All, Mattresses, Pillows, Bases, Bedding & protectors, with counts; `?type=` filters without a reload), then one section per kind with a "Specs and SKUs" link to Find Specs and a CMS list of cards (picture, name in Graphie, one line from the Subtitle field; mattresses show the height first). Card links: the API can't link to item pages, so each card carries `data-base` + a bound `data-slug` and the page script sets the href (the pdp.js pattern). PowerCool has no 5:4 banner, so its card falls back to the 4:1 one. The filter is Find Specs-style sticky tabs today; the prototype is now trying a radio row vs the older chips, and Webflow follows whichever wins.
 - **Find Specs:** Designer page with 5 tabs, filters, columns, sort and an empty state. Product pages also have the Find Specs and Compare modals.
 - **Product pages (all four kinds):**
   - Breadcrumb with a product switcher (the sheet at ≤1100).
@@ -51,7 +53,6 @@ These are the destinations the built pages already point to, so they are the can
 
 | Path | Linked from |
 |---|---|
-| /library/products | Rail "Products", every product breadcrumb ("Products", "Mattresses") |
 | /library/downloads | Rail tool "Downloads" |
 | /library/training | Rail "Training" |
 | /library/floor-tools | Rail "Floor tools" |
@@ -68,7 +69,6 @@ The prototype has earlier designs for some of these. Brand (#/brand: the PDF's 4
 
 ## Suggested order (Ramir decides)
 
-1. **Products index (/library/products).** Every product page's breadcrumb and the rail lead there, so it is the most-visited dead end.
-2. **Downloads.** A rail tool with a prototype design already in place.
-3. **Brand,** then **Campaigns.** Brand has a prototype design; Campaigns was the next step after it.
-4. Training, Floor tools, Display, Selling online, What's new, Help.
+1. **Downloads.** A rail tool with a prototype design already in place.
+2. **Brand,** then **Campaigns.** Brand has a prototype design; Campaigns was the next step after it.
+3. Training, Floor tools, Display, Selling online, What's new, Help.
