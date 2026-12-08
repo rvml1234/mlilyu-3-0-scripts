@@ -16,10 +16,8 @@
    US bed of their size (Queen 60 x 80, King 76 x 80; the bed is context and drawn dashed, class is-pillow), the sleeper's head on the first; the width and depth
    lines measure the pillow. The measurements cell keeps the printed text ("24 x 16 x 3.5/4.5 in."). Pillow mode: the dialog's data-sdr-kind="pillow" (set in Designer),
    else the page's main[data-product-kind="pillow"].
-   Standard sizes (2026-12-08, same request; Bases and Bedding templates, rows from their skus field): MLILY prints no product measurements for bases, sheets,
-   protectors or the topper, so every size is drawn at the standard US mattress size of its name and marked "standard"; the measurements cell says so. The dialog's
-   data-sdr-kind="standard" turns it on; data-sdr-noun (the product's card line, e.g. "Sheet Set") names it, and data-sdr-fact (e.g. "Fits mattresses up to 16 in
-   deep") joins the measurements line. Both are bound to CMS fields in Designer. */
+   Left out (2026-12-08, Ramir: "No, leave them out"): bases, sheets, protectors and the Sierra Topper (MLILY prints only size names for them, so a drawing would
+   be the standard US mattress size, not the product's), and the comforter and duvet inserts (no printed size; made larger than the bed). */
 (function () {
   "use strict";
   var dlg = document.querySelector("dialog[data-sdr]");
@@ -32,10 +30,8 @@
   var SPLIT = { "Split Head King": 34, "Split King": "all", "Split Cal King": "all" };
   function split(d) { var v = SPLIT[d.name]; return v === "all" ? d.l : v || 0; }
   var main = document.querySelector("main[data-product-kind]");
-  var kind = dlg.getAttribute("data-sdr-kind") || (main && main.getAttribute("data-product-kind")) || "mattress";
-  var pillow = kind === "pillow", std = kind === "standard";
+  var pillow = (dlg.getAttribute("data-sdr-kind") || (main && main.getAttribute("data-product-kind"))) === "pillow";
   if (pillow) dlg.classList.add("is-pillow");
-  var noun = (dlg.getAttribute("data-sdr-noun") || "").trim().toLowerCase(), fact = (dlg.getAttribute("data-sdr-fact") || "").trim();
   function $(sel) { return dlg.querySelector(sel); }
   function txt(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function num(n) { return String(Math.round(n * 10) / 10); }
@@ -48,7 +44,7 @@
     function cell(k) { return row.querySelector('[data-sdr-field="' + k + '"]'); }
     var name = txt(cell("size"));
     if (!name || list.some(function (d) { return d.name === name; })) { if (name) row.hidden = true; return; }
-    var dims = std ? [] : (txt(cell("dims")).match(/\d+(?:\.\d+)?/g) || []).map(Number), nom = NOMINAL[name];
+    var dims = (txt(cell("dims")).match(/\d+(?:\.\d+)?/g) || []).map(Number), nom = NOMINAL[name];
     var w = dims.length >= 2 ? dims[0] : nom && nom[0], l = dims.length >= 2 ? dims[1] : nom && nom[1];
     if (!w || !l) return;
     if (dims.length < 2 && cell("dims")) cell("dims").textContent = w + " x " + l + " (standard)";
@@ -137,14 +133,10 @@
       var note = $("[data-sdr-note]");
       if (note) note.textContent = "Drawn to scale on a standard " + d.bedName + " bed (" + d.bedW + " × " + d.bedL + " in). The sleeper is 5 ft 6 in.";
       $("[data-sdr-stage]").setAttribute("aria-label", d.name + " pillow, " + num(d.w) + " by " + num(d.l) + " inches, drawn to scale: two on a standard " + d.bedName + " bed with a 5 ft 6 in sleeper");
-    } else if (std) {
-      $("[data-sdr-meta]").textContent = [num(d.w) + " × " + num(d.l) + " in, standard", ftIn(d.w) + " wide", ftIn(d.l) + " long"]
-        .concat(sp && sp < d.l ? [num(sp) + " in split at the head"] : []).concat(fact ? [fact] : []).join(" · ");
-      $("[data-sdr-stage]").setAttribute("aria-label", d.name + (noun ? " " + noun : "") + ", the standard " + num(d.w) + " by " + num(d.l) + " inch size, drawn to scale with a 5 ft 6 in sleeper");
     } else
     $("[data-sdr-meta]").textContent = [num(d.w) + " × " + num(d.l) + (d.h ? " × " + num(d.h) : "") + " in", ftIn(d.w) + " wide", ftIn(d.l) + " long"]
       .concat(sp && sp < d.l ? [num(sp) + " in split at the head"] : []).join(" · ");
-    if (!pillow && !std) $("[data-sdr-stage]").setAttribute("aria-label", d.name + " mattress, " + num(d.w) + " by " + num(d.l) + " inches, drawn to scale with a 5 ft 6 in sleeper");
+    if (!pillow) $("[data-sdr-stage]").setAttribute("aria-label", d.name + " mattress, " + num(d.w) + " by " + num(d.l) + " inches, drawn to scale with a 5 ft 6 in sleeper");
     list.forEach(function (x, i) { x.row.classList.toggle("is-current", i === at); if (i === at) x.row.setAttribute("aria-current", "true"); else x.row.removeAttribute("aria-current"); });
   }
   // a first paint (on open) doesn't animate; a step does
