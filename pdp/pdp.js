@@ -670,7 +670,7 @@
 
   // 7c Sizes chips open the size drawer (2026-12-01). The drawer and the chips are built in Designer (the Mattresses template's "Size drawer" Modal; each chip is its
   // show link, so the browser opens it); pdp/size-drawer.js + .css add the behaviour and load the first time a chip is hovered, focused or clicked. Then the chip's
-  // size is the one shown. Pillow pages have no drawer (their chips carry their dimensions as text).
+  // size is the one shown. The same Modal is on the Pillows, Bases and Bedding templates (2026-12-08; size-drawer.js pillow and standard modes).
   var sizeDialog = $("dialog[data-sdr]"), sizeDrawer = null;
   function loadSizeDrawer() {
     if (!sizeDrawer) sizeDrawer = loadAssets("size-drawer");
@@ -682,7 +682,7 @@
     sizeBox.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-sdr-open]");
       if (!b) return;
-      var nm = text(b);
+      var nm = text($(".facts__size-name", b) || b);   // pillow chips also carry their dimensions
       loadSizeDrawer().then(function () { if (window.MLILY_SIZE_DRAWER) window.MLILY_SIZE_DRAWER.show(nm); },
         function () { sizeDrawer = null; });
     });

@@ -13,9 +13,9 @@
   .size-drawer__stage * { transition: none !important; }
 }
 
-/* pillows (2026-12-08; size-drawer.js pillow mode, class is-pillow): the bed under the pillows is a standard-size bed, context only, so it is quiet and dashed; the
+/* pillows (2026-12-08; size-drawer.js pillow mode, class is-pillow on the dialog, whose Designer class is drawer): the bed under the pillows is a standard-size bed, context only, so it is quiet and dashed; the
    pillows are the product and carry the firmer edge. Fixed tones: the canvas is light in both themes. */
-.size-drawer.is-pillow .size-drawer__bed { background: #f6f4ef; border: 1px dashed rgba(16, 24, 32, .22); }
-.size-drawer.is-pillow .size-drawer__bed::after { display: none; }
-.size-drawer.is-pillow .size-drawer__pillow { background: #ffffff; border: 1.5px solid rgba(16, 24, 32, .42); }
+[data-sdr].is-pillow .size-drawer__bed { background: #f6f4ef; border: 1px dashed rgba(16, 24, 32, .22); }
+[data-sdr].is-pillow .size-drawer__bed::after, [data-sdr].is-pillow .size-drawer__piping { display: none; }
+[data-sdr].is-pillow .size-drawer__pillow { background: #ffffff; border: 1.5px solid rgba(16, 24, 32, .42); }
 
