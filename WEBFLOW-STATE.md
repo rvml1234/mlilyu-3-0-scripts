@@ -14,8 +14,9 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 | Pillows ×12 | /products/pillows/&lt;slug&gt; | Pillows Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @e4807aa |
 | Bases | /products/bases/&lt;slug&gt; | Bases Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
 | Bedding & protectors ×9 | /products/bedding/&lt;slug&gt; | Bedding & Protectors Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
+| Rail placeholders ×7 | /downloads, /training, /floor-tools, /display, /selling-online, /campaigns, /brand | Downloads, Training, Floor tools, Display, Selling online, Campaigns, Brand (site root) | shell.js @48625ae, shell.css @770dc01, panel-edge CSS in the head |
 
-**URL scheme (2026-12-08, Ramir: "Yes, dashboard at /"; LIVE on webflow.io):** the dashboard is `/`, the rail pages drop `/library` (`/downloads`, `/training`, `/floor-tools`, `/display`, `/selling-online`, `/campaigns`, `/brand`), the Products index is `/products`, and product pages are `/products/<kind>/<slug>`. The page `Products` and the folder `Products (folder)` share the slug `products`; Webflow routes both. The 13 CMS helper templates sit in the folder `CMS helpers` (`/cms/…`). 301s (Site settings › Publishing): /home → /, /library → /, /library/(.*) → /%1, /mattresses|pillows|bases|bedding/(.*) → /products/<kind>/%1, /section-samples → /welcome. Algolia "records" needs the re-upload of algolia/records.json (urls under /products/) to match.
+**URL scheme (2026-12-08, Ramir: "Yes, dashboard at /"; LIVE on webflow.io):** the dashboard is `/`, the rail pages drop `/library` (`/downloads`, `/training`, `/floor-tools`, `/display`, `/selling-online`, `/campaigns`, `/brand`), the Products index is `/products`, and product pages are `/products/<kind>/<slug>`. The page `Products` and the folder `Products (folder)` share the slug `products`; Webflow routes both. The 13 CMS helper templates sit in the folder `CMS helpers` (`/cms/…`). 301s (Site settings › Publishing): /home → /, /library → /, /library/(.*) → /%1, /mattresses|pillows|bases|bedding/(.*) → /products/<kind>/%1, /section-samples → /welcome. Algolia "records" was re-uploaded with the /products/ urls (219 records, 12-08).
 
 Also on the site but outside the library: /welcome (Welcome - Public Marketing, was /section-samples), /old-home (Old Home, the former empty public /), /section-sample-1, /section-sample-2.
 The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Sizes, Downloads, Layer Rows, SKUs, Mattress Feels, FAQs, Trainings, Layers, Features) are CMS helper collections, not pages a retailer opens.
@@ -50,27 +51,34 @@ The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Size
 - Centre icons with flex (justify-content + align-items), never grid `justify-items`: the Designer canvas ignores it. 18 classes were converted on 2026-12-05.
 - Live mlilyu.com is read-only; 3.0 uses its own CMS structure.
 
-## Linked from staging but not built (404 today)
+## Placeholder rail pages (2026-12-08, Ramir: "yes, that's fine")
 
-These are the destinations the built pages already point to, so they are the candidates for what to build next:
+The seven rail destinations are placeholder pages, so the rail never 404s. Each is a copy of the Products page shell (top bar + rail components, `main.library` › `library__panel`) holding one Designer block, `page-soon`: the title (`product-hero__title`), one line (`product-hero__kicker`, "Coming soon: …" taken from the rail item's job line in shell.js, then "Until then, every product's facts and specs are in Products and Find Specs."), and two `page-action` links to /products and /find-specs (`page-soon__links`). Classes `page-soon` and `page-soon__links` are new; the rest are existing. When a real page is built, build it on that page (or replace the page at the same slug) so the URL and the /library/* 301 keep working.
+
+| Path | Webflow page id |
+|---|---|
+| /downloads | 6b187f9a346d262677654938 |
+| /training | 6b1880162ad774c54c6f3282 |
+| /floor-tools | 6b188017fc89dd1e3fe9aa59 |
+| /display | 6b1880172ad774c54c6f32d2 |
+| /selling-online | 6b18801a08fadbef09db2326 |
+| /campaigns | 6b18801affa370b76727dd10 |
+| /brand | 6b18801a683f555919f61d1c |
+
+## Linked from staging but not built (404 today)
 
 | Path | Linked from |
 |---|---|
-| /downloads | Rail tool "Downloads" |
-| /training | Rail "Training" |
-| /floor-tools | Rail "Floor tools" |
-| /display | Rail "Display" |
-| /selling-online | Rail "Selling online" |
-| /campaigns | Rail "Campaigns", Home "All campaigns" / "View toolkit" (href "#" today) |
-| /brand | Rail "Brand" |
 | /whats-new | Top bar |
 | /help | Top bar |
 | /fr | Account menu (French) |
 | /sign-out | Account menu |
 
+Home "All campaigns" / "View toolkit" still have href "#".
+
 The prototype has earlier designs for some of these. Brand (#/brand: the PDF's 4 parts, Product photos, All files) and Downloads (#/downloads) were built on 2026-12-03/04 and come back with `?wfsyncbefore`.
 
-## Suggested order (Ramir decides)
+## Suggested order (Ramir decides; each replaces its placeholder)
 
 1. **Downloads.** A rail tool with a prototype design already in place.
 2. **Brand,** then **Campaigns.** Brand has a prototype design; Campaigns was the next step after it.
