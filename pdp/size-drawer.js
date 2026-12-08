@@ -10,7 +10,12 @@
    - closing: the close button, Esc and the dimmed page slide it out (pdp.css "Drawers"); focus goes back to the chip of the size last shown.
    - the page doesn't scroll behind it (wheel, touch and keys scroll only the drawer).
    - the rows' text: MSRP "1999" reads "$1,999"; a size without measurements (PowerCool Pro) shows the standard US size, marked "standard".
-   pdp.js loads this file (with pdp/size-drawer.css) the first time a chip is hovered, focused or clicked, and calls window.MLILY_SIZE_DRAWER.show(sizeName). */
+   pdp.js loads this file (with pdp/size-drawer.css) the first time a chip is hovered, focused or clicked, and calls window.MLILY_SIZE_DRAWER.show(sizeName).
+   Pillows (2026-12-08, "apply the size drawer to other products where the sizing makes sense"; same Modal on the Pillows template, rows from the Pillows field
+   size-table, measurements from each SKU's Printed dimensions, the Pocket Catalog's): the pillow is the product. Two pillows at the printed size lie on the standard
+   US bed of their size (Queen 60 x 80, King 76 x 80; the bed is context and drawn dashed, class is-pillow), the sleeper's head on the first; the width and depth
+   lines measure the pillow. The measurements cell keeps the printed text ("24 x 16 x 3.5/4.5 in."). Pillow mode: the dialog's data-sdr-kind="pillow" (set in Designer),
+   else the page's main[data-product-kind="pillow"]. */
 (function () {
   "use strict";
   var dlg = document.querySelector("dialog[data-sdr]");
@@ -22,6 +27,9 @@
   // WellFlex ICE Split Head King page ("divides only the top 34 inches"). Split King / Split Cal King: the whole length.
   var SPLIT = { "Split Head King": 34, "Split King": "all", "Split Cal King": "all" };
   function split(d) { var v = SPLIT[d.name]; return v === "all" ? d.l : v || 0; }
+  var main = document.querySelector("main[data-product-kind]");
+  var pillow = (dlg.getAttribute("data-sdr-kind") || (main && main.getAttribute("data-product-kind"))) === "pillow";
+  if (pillow) dlg.classList.add("is-pillow");
   function $(sel) { return dlg.querySelector(sel); }
   function txt(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function num(n) { return String(Math.round(n * 10) / 10); }
@@ -42,7 +50,13 @@
     if (m && /^\d+(\.\d+)?$/.test(mv)) m.textContent = "$" + Number(mv).toLocaleString("en-US");
     row.setAttribute("data-sdr-i", list.length);
     row.tabIndex = 0;
-    list.push({ name: name, w: w, l: l, h: dims.length >= 3 ? dims[2] : null, row: row });
+    var d = { name: name, w: w, l: l, h: dims.length >= 3 ? dims[2] : null, row: row };
+    if (pillow) {   // the pillow at its printed size; the bed under it is the standard US bed of that size
+      var bed = NOMINAL[name] || NOMINAL.Queen;
+      d.bedW = bed[0]; d.bedL = bed[1]; d.bedName = NOMINAL[name] ? name : "Queen"; d.h = null;
+      d.printed = txt(cell("dims")).replace(/\s*in\.?$/i, "").replace(/\s*x\s*/gi, " × ") + " in";
+    }
+    list.push(d);
   });
   if (!list.length) return;
 
@@ -54,12 +68,28 @@
   // px per inch from the canvas's real width; the largest size fills it, centred, nudged right by half the length line's room
   function scale() {
     var st = $("[data-sdr-stage]"), W = st.clientWidth, H = st.clientHeight, maxW = 0, maxL = 0;
-    list.forEach(function (d) { maxW = Math.max(maxW, d.w); maxL = Math.max(maxL, d.l); });
+    list.forEach(function (d) { maxW = Math.max(maxW, d.bedW || d.w); maxL = Math.max(maxL, d.bedL || d.l); });
     var padT = 44, padX = 44, padB = 24, s = Math.min((W - 2 * padX) / maxW, (H - padT - padB) / maxL);
     return { s: s, cx: W / 2 + 15, top: padT + Math.max(0, (H - padT - padB - maxL * s) / 2) };
   }
   function place(el, x, y, w, h) { if (!el) return; el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; }
+  // pillows: two side by side 2.5 in below the head end, as on a made bed; returns the left edges in px
+  function pillowXs(d, k) { var bx = k.cx - d.bedW * k.s / 2, gap = Math.max(0, (d.bedW - 2 * d.w) / 3); return [bx + gap * k.s, bx + (2 * gap + d.w) * k.s]; }
+  function drawPillow() {
+    var d = list[at], k = scale(), s = k.s, bx = k.cx - d.bedW * s / 2, by = k.top, py = by + 2.5 * s, xs = pillowXs(d, k);
+    if (!(s > 0)) return;
+    place($("[data-sdr-bed]"), bx, by, d.bedW * s, d.bedL * s);
+    var ps = dlg.querySelectorAll("[data-sdr-pillow]");
+    for (var i = 0; i < ps.length; i++) { ps[i].hidden = i > 1; if (i < 2) place(ps[i], xs[i], py, d.w * s, d.l * s); }
+    place(sleeper, xs[0] + d.w * s / 2 - SLEEPER.wide * s / 2, by + SLEEPER.crown * s, SLEEPER.wide * s, SLEEPER.tall * s);
+    var sl = $("[data-sdr-split]"); if (sl) sl.hidden = true;
+    place($("[data-sdr-dimw]"), xs[0], by - 26, d.w * s, 18);
+    place($("[data-sdr-diml]"), bx - 30, py, 18, d.l * s);
+    $("[data-sdr-wtext]").textContent = num(d.w) + " in";
+    $("[data-sdr-ltext]").textContent = num(d.l) + " in";
+  }
   function draw() {
+    if (pillow) return drawPillow();
     var d = list[at], k = scale(), s = k.s, bx = k.cx - d.w * s / 2, by = k.top;
     if (!(s > 0)) return;
     place($("[data-sdr-bed]"), bx, by, d.w * s, d.l * s);
@@ -85,7 +115,8 @@
     if (!g) return;
     if (i == null || i === at) { g.classList.remove("is-on"); return; }
     var d = list[i], k = scale();
-    place(g, k.cx - d.w * k.s / 2, k.top, d.w * k.s, d.l * k.s);
+    if (pillow) place(g, pillowXs(d, k)[0], k.top + 2.5 * k.s, d.w * k.s, d.l * k.s);
+    else place(g, k.cx - d.w * k.s / 2, k.top, d.w * k.s, d.l * k.s);
     g.classList.add("is-on");
   }
   // the words: position, title, measurements line, the current row and the canvas's label
@@ -95,9 +126,15 @@
     $('[data-sdr-step="-1"]').setAttribute("aria-disabled", String(at === 0));
     $('[data-sdr-step="1"]').setAttribute("aria-disabled", String(at === n - 1));
     $("[data-sdr-title]").textContent = d.name;
+    if (pillow) {
+      $("[data-sdr-meta]").textContent = [d.printed, ftIn(d.w) + " wide", ftIn(d.l) + " deep"].join(" · ");
+      var note = $("[data-sdr-note]");
+      if (note) note.textContent = "Drawn to scale on a standard " + d.bedName + " bed (" + d.bedW + " × " + d.bedL + " in). The sleeper is 5 ft 6 in.";
+      $("[data-sdr-stage]").setAttribute("aria-label", d.name + " pillow, " + num(d.w) + " by " + num(d.l) + " inches, drawn to scale: two on a standard " + d.bedName + " bed with a 5 ft 6 in sleeper");
+    } else
     $("[data-sdr-meta]").textContent = [num(d.w) + " × " + num(d.l) + (d.h ? " × " + num(d.h) : "") + " in", ftIn(d.w) + " wide", ftIn(d.l) + " long"]
       .concat(sp && sp < d.l ? [num(sp) + " in split at the head"] : []).join(" · ");
-    $("[data-sdr-stage]").setAttribute("aria-label", d.name + " mattress, " + num(d.w) + " by " + num(d.l) + " inches, drawn to scale with a 5 ft 6 in sleeper");
+    if (!pillow) $("[data-sdr-stage]").setAttribute("aria-label", d.name + " mattress, " + num(d.w) + " by " + num(d.l) + " inches, drawn to scale with a 5 ft 6 in sleeper");
     list.forEach(function (x, i) { x.row.classList.toggle("is-current", i === at); if (i === at) x.row.setAttribute("aria-current", "true"); else x.row.removeAttribute("aria-current"); });
   }
   // a first paint (on open) doesn't animate; a step does
