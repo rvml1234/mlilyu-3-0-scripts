@@ -215,7 +215,7 @@
     drawer.querySelector("[data-d-media]").hidden = !r.img;
     if (r.img) { img.src = r.img; img.alt = title; } else img.removeAttribute("src");
     link.hidden = !(m && r.product);
-    if (!link.hidden) link.setAttribute("href", "/mattresses/" + r.product);
+    if (!link.hidden) link.setAttribute("href", "/products/mattresses/" + r.product);
     setD("notes", r.notes.join("\n"));
     drawer.querySelector('[data-d-section="notes"]').hidden = !r.notes.length;
     setRow("sku", r.sku); setRow("upc", r.upc); setRow("part", r.part); setRow("msrp", money(r.msrp));

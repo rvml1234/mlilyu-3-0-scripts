@@ -37,25 +37,25 @@
 
   /* ---- nav (the prototype's data/nav.js; routes are the 3.0 sitemap's, Draft E) ------------------------------------------------------- */
   var NAV = {
-    home: { id: "home", label: "Home", href: "/home", icon: "home" },   // the dashboard (2026-12-04, moved from /library; Ramir: "/home is better than /library")
+    home: { id: "home", label: "Home", href: "/", icon: "home" },   // the dashboard (2026-12-04 /library → /home; 2026-12-08 Ramir: "Yes, dashboard at /")
     /* Tools (2026-12-04, Ramir: "i feel like find specs and downloads dont occupy any of those of learn sell and market", then "that looks solid"): two
        lookups every job uses, right under Home with no group (the Shell rail in Designer matches). Find Specs left Sell; Downloads holds the brand files
        and product photos (Brand keeps the guidelines). */
     tools: [
       { id: "find-specs", label: "Find Specs", href: "/find-specs", icon: "specs", meta: "164 SKUs", job: "Every SKU, UPC, MSRP and box size, with filters, copy and CSV." },
-      { id: "downloads", label: "Downloads", href: "/library/downloads", icon: "download", meta: "551 photos · every brand file", job: "Logos, fonts, ad toolkits, social posts, templates, 3D renders and 551 product photos, ready to download." } ],
+      { id: "downloads", label: "Downloads", href: "/downloads", icon: "download", meta: "551 photos · every brand file", job: "Logos, fonts, ad toolkits, social posts, templates, 3D renders and 551 product photos, ready to download." } ],
     groups: [
       { id: "learn", label: "Learn", items: [
-        { id: "products", label: "Products", href: "/library/products", icon: "products", meta: "37 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
-        { id: "training", label: "Training", href: "/library/training", icon: "training", meta: "27 videos", job: "Six training videos, one per mattress line, and 21 product videos in one list." } ] },
+        { id: "products", label: "Products", href: "/products", icon: "products", meta: "37 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
+        { id: "training", label: "Training", href: "/training", icon: "training", meta: "27 videos", job: "Six training videos, one per mattress line, and 21 product videos in one list." } ] },
       { id: "sell", label: "Sell", items: [
-        { id: "floor-tools", label: "Floor tools", href: "/library/floor-tools", icon: "floor", meta: "68 cards · Price Book", job: "Fillable price cards, spec cards, quick guides and manuals, some in French, plus the current Price Book." },
-        { id: "display", label: "Display", href: "/library/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." },
-        { id: "selling-online", label: "Selling online", href: "/library/selling-online", icon: "online", meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ] },
+        { id: "floor-tools", label: "Floor tools", href: "/floor-tools", icon: "floor", meta: "68 cards · Price Book", job: "Fillable price cards, spec cards, quick guides and manuals, some in French, plus the current Price Book." },
+        { id: "display", label: "Display", href: "/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." },
+        { id: "selling-online", label: "Selling online", href: "/selling-online", icon: "online", meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ] },
       { id: "market", label: "Market", items: [
         // 2026-12-03, Ramir: "Split": Campaigns (seasonal kits) and Brand (guidelines + files), as in the prototype's data/nav.js
-        { id: "campaigns", label: "Campaigns", href: "/library/campaigns", icon: "campaigns", meta: "One page per sale", job: "Sale kits for every promotion, with one page per campaign: the offer and terms, ads and videos." },
-        { id: "brand", label: "Brand", href: "/library/brand", icon: "brand", meta: "12 guideline pages", job: "The 2026 brand guidelines: logo, colors, type, icons, voice and photography, and how to use them." } ] }
+        { id: "campaigns", label: "Campaigns", href: "/campaigns", icon: "campaigns", meta: "One page per sale", job: "Sale kits for every promotion, with one page per campaign: the offer and terms, ads and videos." },
+        { id: "brand", label: "Brand", href: "/brand", icon: "brand", meta: "12 guideline pages", job: "The 2026 brand guidelines: logo, colors, type, icons, voice and photography, and how to use them." } ] }
     ],
     utilities: [
       { id: "whats-new", label: "What’s new", href: "/whats-new", icon: "new" },
@@ -65,8 +65,8 @@
     account: { name: "Your store", note: "Shared login from your MLILY rep", language: { label: "Français", href: "/fr" }, signOut: { label: "Sign out", href: "/sign-out" } },
     search: { label: "Search products and files" },
     extras: [
-      { label: "Price Book", parent: "floor-tools", href: "/library/floor-tools/price-book", words: "price book msrp prices" },
-      { label: "Display order request", parent: "display", href: "/library/display", words: "display order pop standee headboard" },
+      { label: "Price Book", parent: "floor-tools", href: "/floor-tools/price-book", words: "price book msrp prices" },
+      { label: "Display order request", parent: "display", href: "/display", words: "display order pop standee headboard" },
       { label: "Help request form", parent: "help", href: "/help", words: "help request login form contact" }
     ]
   };
@@ -112,10 +112,10 @@
   // product templates mark main.pdp-page with data-product-kind (pillow, base); none means mattress. Bases added 2026-12-02 (index links under /bases/).
   var PRODUCT_PAGE = ({ pillow: "pillow", base: "base", bedding: "bedding" })[(document.querySelector("[data-product-kind]") || { getAttribute: function () { return ""; } }).getAttribute("data-product-kind")] || "mattress";
   var WORDS = {
-    pillow: { one: "pillow", many: "pillows", One: "Pillow", Many: "Pillows", base: "/pillows/" },
-    base: { one: "base", many: "bases", One: "Base", Many: "Bases", base: "/bases/" },
-    bedding: { one: "product", many: "products", One: "Product", Many: "Bedding & Protectors", base: "/bedding/" },   // sheets, comforter, duvets, topper, protectors (2026-12-02)
-    mattress: { one: "mattress", many: "mattresses", One: "Mattress", Many: "Mattresses", base: "/mattresses/" }
+    pillow: { one: "pillow", many: "pillows", One: "Pillow", Many: "Pillows", base: "/products/pillows/" },
+    base: { one: "base", many: "bases", One: "Base", Many: "Bases", base: "/products/bases/" },
+    bedding: { one: "product", many: "products", One: "Product", Many: "Bedding & Protectors", base: "/products/bedding/" },   // sheets, comforter, duvets, topper, protectors (2026-12-02)
+    mattress: { one: "mattress", many: "mattresses", One: "Mattress", Many: "Mattresses", base: "/products/mattresses/" }
   }[PRODUCT_PAGE];
   function productHref(slug) { return WORDS.base + slug; }
   PRODUCTS.forEach(function (p) {
@@ -249,7 +249,7 @@
     var path = location.pathname.replace(/\/+$/, "") || "/", best = null;
     ALL.forEach(function (it) { if ((path === it.href || path.indexOf(it.href + "/") === 0) && (!best || it.href.length > best.length)) best = it.href; });
     if (best) return best;
-    return /^\/(mattresses|pillows|bases|bedding)(\/|$)/.test(path) ? byId("products").href : null;
+    return null;   // product pages sit under /products/<kind>/ (2026-12-08), so Products matches them above
   }
   var HERE = hereHref();
   if (HERE) $$(".sh-item", drawer).forEach(function (a) { if (a.getAttribute("href") === HERE) a.setAttribute("aria-current", "true"); });

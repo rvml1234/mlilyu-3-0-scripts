@@ -130,7 +130,7 @@
     if (others) return others;
     var slugs = $$(".side-index__product[data-slug]", document).map(function (a) { return a.getAttribute("data-slug"); }).filter(function (s) { return s && s !== slug; });
     others = Promise.all(slugs.map(function (s) {
-      return fetch("/mattresses/" + s).then(function (r) { if (!r.ok) throw new Error("page"); return r.text(); })
+      return fetch("/products/mattresses/" + s).then(function (r) { if (!r.ok) throw new Error("page"); return r.text(); })
         .then(function (html) { return readPage(new DOMParser().parseFromString(html, "text/html"), s); }).catch(function () { return null; });
     })).then(function (pages) {
       var found = pages.filter(Boolean);
@@ -164,7 +164,7 @@
       $("[data-ldr-count-label]", l).textContent = groups.length ? "MLILY mattresses" : "MLILY mattress";
       box.innerHTML = groups.length ? '<ul class="layer-drawer__cards">' + groups.map(function (g) {
         var f = g.us[0].f;
-        return '<li><a class="layer-drawer__card" href="/mattresses/' + esc(g.page.slug) + '"><span class="layer-drawer__pic' + (f.photo ? " is-photo" : "") + '">' + (f.pic ? '<img src="' + esc(f.pic) + '" alt="" decoding="async">' : "") + "</span>" +
+        return '<li><a class="layer-drawer__card" href="/products/mattresses/' + esc(g.page.slug) + '"><span class="layer-drawer__pic' + (f.photo ? " is-photo" : "") + '">' + (f.pic ? '<img src="' + esc(f.pic) + '" alt="" decoding="async">' : "") + "</span>" +
           '<span class="layer-drawer__card-name">' + esc(g.page.name) + '</span><span class="layer-drawer__card-line">' + esc(usedIn(g.page, g.us)) + "</span></a></li>";
       }).join("") + "</ul>" : '<p class="layer-drawer__text">No other MLILY mattress has this layer.</p>';
       box.setAttribute("data-done", "1");

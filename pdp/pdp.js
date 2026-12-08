@@ -20,7 +20,7 @@
   var main = document.querySelector(".pdp-page");
   if (!main) return;
   var KIND = { pillow: "pillow", base: "base", bedding: "bedding" }[main.getAttribute("data-product-kind")] || "mattress";   // set on main.pdp-page in the Pillows, Bases and Bedding templates
-  var PRODUCT_BASE = { pillow: "/pillows/", base: "/bases/", bedding: "/bedding/" }[KIND] || "/mattresses/";
+  var PRODUCT_BASE = { pillow: "/products/pillows/", base: "/products/bases/", bedding: "/products/bedding/" }[KIND] || "/products/mattresses/";
   window.MLILY_PRODUCT = { kind: KIND, base: PRODUCT_BASE };
   var HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, "") : "";   // where this file (and its dialogs) is served from
   var $ = function (s, r) { return (r || document).querySelector(s); };

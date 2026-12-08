@@ -10,7 +10,7 @@
    pdp.js loads this file (with pdp/dialogs.css) the first time a button is hovered, focused or clicked; the dialogs set themselves up when they open. */
 (function () {
   "use strict";
-  var PRODUCT = window.MLILY_PRODUCT || { kind: "mattress", base: "/mattresses/" }, PILLOW = PRODUCT.kind === "pillow", BASE = PRODUCT.kind === "base" || PRODUCT.kind === "bedding",   // bedding (2026-12-02) lines up its At a glance labels like a base
+  var PRODUCT = window.MLILY_PRODUCT || { kind: "mattress", base: "/products/mattresses/" }, PILLOW = PRODUCT.kind === "pillow", BASE = PRODUCT.kind === "base" || PRODUCT.kind === "bedding",   // bedding (2026-12-02) lines up its At a glance labels like a base
     BEDDING = PRODUCT.kind === "bedding", NOUN = { pillow: "pillow", base: "base", bedding: "product" }[PRODUCT.kind] || "mattress";
   function txt(el) { return el && !el.classList.contains("w-dyn-bind-empty") ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function all(root, sel) { return [].slice.call(root.querySelectorAll(sel)); }
