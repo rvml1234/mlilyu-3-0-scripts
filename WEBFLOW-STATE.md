@@ -1,4 +1,4 @@
-# MLILY U 3.0 on Webflow: what exists, what doesn't (2026-12-05)
+# MLILY U 3.0 on Webflow: what exists, what doesn't (2026-12-05, URLs 2026-12-08)
 
 Staging: https://mlily-u-3-0.webflow.io (site 6afc855366de062688bf940d). Everything below was checked live on 2026-12-05.
 Use this file to bring the :5250 prototype in line with Webflow and to pick the next page to design.
@@ -7,15 +7,17 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 
 | Page | Path | Webflow page | Scripts pinned |
 |---|---|---|---|
-| Home (dashboard) | /home | Home - Gated University Main | shell.js @770dc01, library/sale-bg.js @7eaf522, inline page code |
-| Find Specs | /find-specs | Find Specs | shell @a56eda8, find-specs @770dc01 |
-| Products index | /library/products | Products (folder Library) | shell.js + shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
-| Mattresses ×7 | /mattresses/&lt;slug&gt; | Mattresses Template | pdp.js @312db6c, shell @a56eda8, pdp CSS @770dc01 |
-| Pillows ×12 | /pillows/&lt;slug&gt; | Pillows Template | shell @a56eda8, pdp @770dc01 |
-| Bases | /bases/&lt;slug&gt; | Bases Template | shell @a56eda8, pdp @770dc01 |
-| Bedding & protectors ×9 | /bedding/&lt;slug&gt; | Bedding & Protectors Template | shell @a56eda8, pdp @770dc01 |
+| Home (dashboard) | / | Home - Gated University | shell.js @db9c79f, library/sale-bg.js @7eaf522, shell.css @770dc01, inline page code |
+| Find Specs | /find-specs | Find Specs | shell.js + find-specs.js @db9c79f, shell.css @a56eda8, find-specs.css @770dc01 |
+| Products index | /products | Products (site root) | shell.js @db9c79f, shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
+| Mattresses ×7 | /products/mattresses/&lt;slug&gt; | Mattresses Template (folder Products) | pdp.js + shell.js @db9c79f, pdp CSS @770dc01 |
+| Pillows ×12 | /products/pillows/&lt;slug&gt; | Pillows Template (folder Products) | pdp.js + shell.js @db9c79f, pdp CSS @e4807aa |
+| Bases | /products/bases/&lt;slug&gt; | Bases Template (folder Products) | pdp.js + shell.js @db9c79f, pdp CSS @770dc01 |
+| Bedding & protectors ×9 | /products/bedding/&lt;slug&gt; | Bedding & Protectors Template (folder Products) | pdp.js + shell.js @db9c79f, pdp CSS @770dc01 |
 
-Also on the site but outside the library: / (Home - Public Marketing), /section-samples, /section-sample-1, /section-sample-2.
+**URL scheme (2026-12-08, Ramir: "Yes, dashboard at /"; LIVE on webflow.io):** the dashboard is `/`, the rail pages drop `/library` (`/downloads`, `/training`, `/floor-tools`, `/display`, `/selling-online`, `/campaigns`, `/brand`), the Products index is `/products`, and product pages are `/products/<kind>/<slug>`. The page `Products` and the folder `Products (folder)` share the slug `products`; Webflow routes both. The 13 CMS helper templates sit in the folder `CMS helpers` (`/cms/…`). 301s (Site settings › Publishing): /home → /, /library → /, /library/(.*) → /%1, /mattresses|pillows|bases|bedding/(.*) → /products/<kind>/%1, /section-samples → /welcome. Algolia "records" needs the re-upload of algolia/records.json (urls under /products/) to match.
+
+Also on the site but outside the library: /welcome (Welcome - Public Marketing, was /section-samples), /old-home (Old Home, the former empty public /), /section-sample-1, /section-sample-2.
 The other templates in the page list (Sales, Spec Sheets, Pairings, Photos, Sizes, Downloads, Layer Rows, SKUs, Mattress Feels, FAQs, Trainings, Layers, Features) are CMS helper collections, not pages a retailer opens.
 
 ### What each built page has
@@ -54,13 +56,13 @@ These are the destinations the built pages already point to, so they are the can
 
 | Path | Linked from |
 |---|---|
-| /library/downloads | Rail tool "Downloads" |
-| /library/training | Rail "Training" |
-| /library/floor-tools | Rail "Floor tools" |
-| /library/display | Rail "Display" |
-| /library/selling-online | Rail "Selling online" |
-| /library/campaigns | Rail "Campaigns", Home "All campaigns" / "View toolkit" (href "#" today) |
-| /library/brand | Rail "Brand" |
+| /downloads | Rail tool "Downloads" |
+| /training | Rail "Training" |
+| /floor-tools | Rail "Floor tools" |
+| /display | Rail "Display" |
+| /selling-online | Rail "Selling online" |
+| /campaigns | Rail "Campaigns", Home "All campaigns" / "View toolkit" (href "#" today) |
+| /brand | Rail "Brand" |
 | /whats-new | Top bar |
 | /help | Top bar |
 | /fr | Account menu (French) |
