@@ -124,8 +124,11 @@
   });
   var current = PRODUCTS.filter(function (p) { return p.slug === CUR; })[0] || null;
   $$(".sh-home").forEach(function (a) { a.setAttribute("href", NAV.home.href); });
-  $$(".page-crumbs__link").forEach(function (a) {
-    a.setAttribute("href", byId("products").href);   // Products, and Mattresses (the Products page, mattresses first) until a type filter exists
+  // Breadcrumb: "Products" goes to the Products page; on a product page the kind crumb (Mattresses, Pillows ...) opens it filtered to that kind
+  // (/products?type=mattresses, the index's Type radio; 2026-12-08)
+  var KIND_TYPE = $(".pdp-page") ? WORDS.base.split("/")[2] : "";   // "/products/pillows/" -> "pillows"
+  $$(".page-crumbs__link").forEach(function (a, i) {
+    a.setAttribute("href", byId("products").href + (i > 0 && KIND_TYPE ? "?type=" + KIND_TYPE : ""));
   });
   $$(".sh-util[data-sh-link]").forEach(function (a) {
     var u = NAV.utilities.filter(function (x) { return x.id === a.getAttribute("data-sh-link"); })[0];
