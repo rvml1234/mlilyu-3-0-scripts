@@ -225,6 +225,9 @@ def main():
         json.dump(settings, f, ensure_ascii=False, indent=2)
     with open(os.path.join(OUT, "synonyms.json"), "w") as f:
         json.dump(SYNONYMS, f, ensure_ascii=False, indent=1)
+    # one file for the dashboard's Manage index > Import Configuration (keys "settings" and "synonyms"; importing settings replaces them all)
+    with open(os.path.join(OUT, "import-config.json"), "w") as f:
+        json.dump({"settings": settings, "synonyms": SYNONYMS}, f, ensure_ascii=False, indent=1)
     # the top-bar search's thumbnails before typing and in Recent (2026-12-02): each product page's picture, by its path
     thumbs = {r["url"]: r["image"] for r in records if r["type"] == "product" and r.get("image") and not r["url"].startswith("/find-specs")}
     for section, keys in (("/products/bases/", ("ms100", "ms200", "ms300", "ms600", "powercool-base", "value-base", "folding-base")),):   # fallback for a base page the records missed

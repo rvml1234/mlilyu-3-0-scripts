@@ -1,0 +1,240 @@
+{
+ "settings": {
+  "searchableAttributes": [
+   "unordered(name)",
+   "unordered(alias)",
+   "sku",
+   "upc",
+   "unordered(meta)",
+   "unordered(tagline)",
+   "unordered(highlights)",
+   "unordered(feels)",
+   "unordered(feel)",
+   "unordered(sizes)",
+   "unordered(size)",
+   "unordered(color)",
+   "unordered(category)",
+   "unordered(kind)",
+   "unordered(title)",
+   "unordered(description)"
+  ],
+  "attributesForFaceting": [
+   "filterOnly(type)",
+   "filterOnly(category)"
+  ],
+  "customRanking": [
+   "asc(typeRank)"
+  ],
+  "disableTypoToleranceOnAttributes": [
+   "sku",
+   "upc"
+  ],
+  "attributesToRetrieve": [
+   "type",
+   "category",
+   "kind",
+   "name",
+   "alias",
+   "meta",
+   "tagline",
+   "feel",
+   "size",
+   "color",
+   "sku",
+   "upc",
+   "msrp",
+   "skuCount",
+   "url",
+   "image"
+  ],
+  "attributesToHighlight": [
+   "name",
+   "sku",
+   "upc",
+   "tagline"
+  ],
+  "ignorePlurals": true,
+  "queryLanguages": [
+   "en"
+  ],
+  "removeStopWords": true,
+  "removeWordsIfNoResults": "allOptional",
+  "hitsPerPage": 8
+ },
+ "synonyms": [
+  {
+   "objectID": "cool",
+   "type": "synonym",
+   "synonyms": [
+    "cool",
+    "cooler",
+    "cooling",
+    "coolest",
+    "cold",
+    "colder"
+   ]
+  },
+  {
+   "objectID": "hot-sleeper",
+   "type": "oneWaySynonym",
+   "input": "hot sleeper",
+   "synonyms": [
+    "cooling"
+   ]
+  },
+  {
+   "objectID": "hot-sleepers",
+   "type": "oneWaySynonym",
+   "input": "hot sleepers",
+   "synonyms": [
+    "cooling"
+   ]
+  },
+  {
+   "objectID": "sleeps-hot",
+   "type": "oneWaySynonym",
+   "input": "sleeps hot",
+   "synonyms": [
+    "cooling"
+   ]
+  },
+  {
+   "objectID": "sleep-hot",
+   "type": "oneWaySynonym",
+   "input": "sleep hot",
+   "synonyms": [
+    "cooling"
+   ]
+  },
+  {
+   "objectID": "hot",
+   "type": "oneWaySynonym",
+   "input": "hot",
+   "synonyms": [
+    "cooling"
+   ]
+  },
+  {
+   "objectID": "all-foam",
+   "type": "oneWaySynonym",
+   "input": "all foam",
+   "synonyms": [
+    "memory foam"
+   ]
+  },
+  {
+   "objectID": "all-foam-dash",
+   "type": "oneWaySynonym",
+   "input": "all-foam",
+   "synonyms": [
+    "memory foam"
+   ]
+  },
+  {
+   "objectID": "coil",
+   "type": "synonym",
+   "synonyms": [
+    "hybrid",
+    "coil",
+    "coils",
+    "spring",
+    "springs",
+    "innerspring"
+   ]
+  },
+  {
+   "objectID": "firm",
+   "type": "synonym",
+   "synonyms": [
+    "firm",
+    "firmer",
+    "firmest"
+   ]
+  },
+  {
+   "objectID": "plush",
+   "type": "synonym",
+   "synonyms": [
+    "plush",
+    "plusher"
+   ]
+  },
+  {
+   "objectID": "softer",
+   "type": "oneWaySynonym",
+   "input": "softer",
+   "synonyms": [
+    "plush",
+    "plusher"
+   ]
+  },
+  {
+   "objectID": "breathable",
+   "type": "synonym",
+   "synonyms": [
+    "breathable",
+    "breathability",
+    "airflow",
+    "ventilated"
+   ]
+  },
+  {
+   "objectID": "shk",
+   "type": "synonym",
+   "synonyms": [
+    "split head king",
+    "shk"
+   ]
+  },
+  {
+   "objectID": "sck",
+   "type": "synonym",
+   "synonyms": [
+    "split cal king",
+    "sck"
+   ]
+  },
+  {
+   "objectID": "cal-king",
+   "type": "synonym",
+   "synonyms": [
+    "cal king",
+    "california king",
+    "ck"
+   ]
+  },
+  {
+   "objectID": "twin-xl",
+   "type": "synonym",
+   "synonyms": [
+    "twin xl",
+    "txl"
+   ]
+  },
+  {
+   "objectID": "adjustable",
+   "type": "synonym",
+   "synonyms": [
+    "adjustable base",
+    "adjustable bed"
+   ]
+  },
+  {
+   "objectID": "protector",
+   "type": "oneWaySynonym",
+   "input": "mattress cover",
+   "synonyms": [
+    "mattress protector"
+   ]
+  },
+  {
+   "objectID": "contour",
+   "type": "synonym",
+   "synonyms": [
+    "contour",
+    "contoured",
+    "ergonomic"
+   ]
+  }
+ ]
+}

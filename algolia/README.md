@@ -50,12 +50,13 @@ Ramir typed "cooler memory foam mattress" and got nothing: the index only held n
 
 ### Upload (Ramir, in the Algolia dashboard, index `records`)
 
-1. **Records**: Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records).
-2. **Synonyms**: Configuration > Synonyms > Import synonyms > `algolia/synonyms.json`.
-3. **Configuration**, to match `settings.json`:
-   - Searchable attributes, in this order: `name`, `alias`, `sku`, `upc`, `meta`, `tagline`, `highlights`, `feels`, `feel`, `sizes`, `size`, `color`,
-     `category`, `kind`, `title`, `description` (all *unordered* except `sku` and `upc`).
-   - Language: query languages English; Remove stop words on (English); Ignore plurals on.
-   - Query strategies > Remove words if no results: All optional.
-   - Highlighting: attributes to highlight `name`, `sku`, `upc`, `tagline`.
-4. Review and save; Claude then checks the live settings and a set of searches with the read-only Algolia connector.
+1. **Back up first**: Manage index > Export Configuration, tick Settings, Synonyms and Rules, download. Importing settings replaces all of them, so this
+   file is the way back.
+2. **Settings + synonyms**: Manage index > Import Configuration > `algolia/import-config.json`, tick **Settings** and **Synonyms**, type `IMPORT`, confirm.
+3. **Records**: Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records). Records aren't part of the configuration.
+4. Claude then checks the live settings, synonyms and a set of searches with the read-only Algolia connector.
+
+If the import refuses the file, set it by hand: import `algolia/synonyms.json` under Configuration > Synonyms, and set the Configuration to match
+`settings.json` (searchable attributes in this order: `name`, `alias`, `sku`, `upc`, `meta`, `tagline`, `highlights`, `feels`, `feel`, `sizes`, `size`,
+`color`, `category`, `kind`, `title`, `description`, all unordered except `sku` and `upc`; query language English; remove stop words; ignore plurals;
+remove words if no results: All optional; highlight `name`, `sku`, `upc`, `tagline`).
