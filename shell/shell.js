@@ -94,7 +94,6 @@
     portal: '<rect x="3.5" y="6.5" width="17" height="13"/><path d="M8.5 6.5V4.5h7v2M3.5 11.5h17"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
-    text: '<path d="M5 6.5h14M5 10.5h14M5 14.5h14M5 18.5h8.5"/>',
     moon: '<path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     caret: '<path d="m7 10 5 5 5-5"/>',
@@ -415,7 +414,7 @@
       if (results && !results.hidden && input) { if (input.value.trim()) renderResults(); else renderEmpty(); }
     }, function () { /* no thumbnails: the icons stay */ });
   }
-  function thumbOf(it) { return it.kind === "passage" ? "" : it.thumb || (it.kind !== "page" && THUMBS[(it.href || "").split("?")[0]]) || ""; }
+  function thumbOf(it) { return it.thumb || (it.kind !== "page" && THUMBS[(it.href || "").split("?")[0]]) || ""; }
 
   // Algolia (2026-12-01 test, Ramir: "Let's start the Algolia test on the top search"). When the page sets window.MLILY_ALGOLIA = { appId, searchKey, index } (the
   // site's head code; the search-only key, which is public by design), products and SKUs of every category come from the Algolia index built by
@@ -436,7 +435,7 @@
     // of emptying the results, English stop words and plurals don't count, and highlighting covers title so taglineHit can tell what matched
     var opts = { query: q, hitsPerPage: 20, removeWordsIfNoResults: "allOptional", queryLanguages: ["en"], removeStopWords: ["en"], ignorePlurals: ["en"],
       attributesToHighlight: ["name", "sku", "upc", "title", "feel", "size"], highlightPreTag: "<em>", highlightPostTag: "</em>",
-      attributesToSnippet: ["title:20"], snippetEllipsisText: "\u2026" };
+      attributesToSnippet: ["title:12"], snippetEllipsisText: "\u2026" };
     return fetch(url, { method: "POST", body: JSON.stringify(opts), signal: algCtl ? algCtl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("Algolia " + r.status); return r.json(); })
       .then(function (d) { algCache[q] = kindFirst(d.hits || [], q); return algCache[q]; });
@@ -460,10 +459,8 @@
   }
   // Matched words (2026-12-10, Ramir: "is algolia able to do words as well?" / "I think we have time to do that today"): the words that matched are tinted in
   // the result's name and line, as Algolia marks them (typos, synonyms and the unfinished last word included). Algolia's <em> marks become <mark class="sh-hit">;
-  // the text between them is escaped. Pages and the local fallback mark the typed words.
-  // Matching text (2026-12-10, Ramir: "Would be nice if it was sort of separated, like the lower half of the search shows this" / "Yes, lower section"): the
-  // product rows stay short (name, type, build), and the text that matched gets its own group under them: per product, its tagline when the words hit the
-  // tagline, else a 20-word snippet of its text around the match (title = "tagline | build | badges | description", shown with " · "), on up to two lines.
+  // the text between them is escaped. A product's line is its tagline when the words hit the tagline, else a 12-word snippet of its text around the match
+  // (title = "tagline | build | badges | description", shown with " · "), else what it showed before. Pages and the local fallback mark the typed words.
   function marked(v) {
     var on = false, html = "";
     String(v == null ? "" : v).split(/(<em>|<\/em>)/).forEach(function (part) {
@@ -485,13 +482,8 @@
       labelHTML: hl(h, "sku") || esc(h.sku),
       subHTML: [hl(h, "name") || esc(h.name), hl(h, "feel") || esc(h.feel), hl(h, "size") || esc(h.size), esc(h.color), esc(price)].filter(Boolean).join(" · ") };
     var count = h.skuCount ? h.skuCount + (h.skuCount === 1 ? " SKU" : " SKUs") : "", line = lineHTML(h);
-    return { kind: "product", label: h.name, sub: [h.kind, h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products", thumb: h.image || "",
-      labelHTML: hl(h, "name") || esc(h.name), passage: line };
-  }
-  // a product's matching text as its own row in the lower group: the name, then the passage; Recent keeps it as the product
-  function passageItem(it) {
-    return { kind: "passage", label: it.label, sub: it.sub, href: it.href, icon: "text", labelHTML: it.labelHTML, subHTML: it.passage, cls: "is-passage",
-      recent: { label: it.label, sub: it.sub, href: it.href, icon: "products", kind: "product" } };
+    return { kind: "product", label: h.name, sub: [h.kind, taglineHit(h) || h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products", thumb: h.image || "",
+      labelHTML: hl(h, "name") || esc(h.name), subHTML: [esc(h.kind), line || esc(h.meta || h.alias || count)].filter(Boolean).join(" · ") };
   }
   // the typed words, marked where a word starts with one (pages and the local fallback, which Algolia doesn't mark)
   function localMark(text, q) {
@@ -507,9 +499,7 @@
     if (document.getElementById("sh-hit-css")) return;
     var st = document.createElement("style"); st.id = "sh-hit-css";
     st.textContent = ".sh-results mark.sh-hit{background:rgba(162,194,250,.24);background:color-mix(in srgb,var(--_theme---link,#a2c2fa) 24%,transparent);" +
-      "color:var(--_theme---text,#fff);border-radius:3px;padding:0 1px;margin:0 -1px;font:inherit}" +
-      ".sh-results .sh-option.is-passage{align-items:flex-start;padding-block:8px}" +
-      ".sh-results .sh-option.is-passage .sh-option__sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:19px}";
+      "color:var(--_theme---text,#fff);border-radius:3px;padding:0 1px;margin:0 -1px;font:inherit}";
     (document.head || document.documentElement).appendChild(st);
   })();
   function score(it, q) {
@@ -527,12 +517,11 @@
     if (!q) { renderEmpty(); return; }
     var hits = INDEX.map(function (it) { return { it: it, s: score(it, q) }; }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; })
       .map(function (h) { return h.it; });
-    var prods = hits.filter(function (it) { return it.kind === "product"; }).slice(0, 6), skus = [], passages = [];
+    var prods = hits.filter(function (it) { return it.kind === "product"; }).slice(0, 6), skus = [];
     var pages = hits.filter(function (it) { return it.kind === "page"; }).slice(0, 6);
     var fromAlg = !!(ALG && q.length >= 2 && algCache[q]);
     if (fromAlg) {
       var ah = algCache[q].map(algItem);
-      passages = ah.filter(function (it) { return it.kind === "product" && it.passage; }).slice(0, 4).map(passageItem);
       prods = ah.filter(function (it) { return it.kind === "product"; }).slice(0, 5);
       skus = ah.filter(function (it) { return it.kind === "sku"; }).slice(0, 5);
       pages = pages.slice(0, 4);
@@ -557,7 +546,7 @@
     }
     notes.push(fromAlg ? "Files and PDFs join this search later."   // the "Search by Algolia" credit sits in the modal's footer
       : "Files and PDFs join this search later. For now it finds pages and " + WORDS.many + ".");
-    paint([[fromAlg ? "Products" : WORDS.Many, prods], ["SKUs", skus], ["Pages", pages], ["Matching text", passages], ["Browse instead", browse]], notes, browse.length ? -1 : 0);
+    paint([[fromAlg ? "Products" : WORDS.Many, prods], ["SKUs", skus], ["Pages", pages], ["Browse instead", browse]], notes, browse.length ? -1 : 0);
   }
   // a row's picture: the product photo where there is one (cover-cropped square), else the icon in the same square, so names line up
   function art(it) {
@@ -576,7 +565,7 @@
       html += '<div role="group" aria-label="' + label + '"><p class="sh-results__label" aria-hidden="true">' + label + "</p>";
       list.forEach(function (it) {
         var i = n++;
-        html += '<a class="sh-option' + (it.cls ? " " + it.cls : "") + (i === active ? " is-active" : "") + '" role="option" id="sh-opt-' + i + '" aria-selected="' + (i === active) + '" href="' + esc(it.href) + '"' +
+        html += '<a class="sh-option' + (i === active ? " is-active" : "") + '" role="option" id="sh-opt-' + i + '" aria-selected="' + (i === active) + '" href="' + esc(it.href) + '"' +
           (it.external ? ' target="_blank" rel="noopener"' : "") + ' data-sh-opt="' + i + '" tabindex="-1">' + art(it) +
           '<span class="sh-option__text"><span class="sh-option__name">' + (it.labelHTML || esc(it.label)) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + (it.subHTML || esc(it.sub)) + "</span></span>" +
           '<span class="sh-option__enter" aria-hidden="true">↵</span></a>';
@@ -597,7 +586,6 @@
   var RECENT_KEY = "mlilyu-search-recent";
   function recent() { try { var r = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
   function remember(it) {
-    if (it && it.recent) it = it.recent;
     if (!it || it.external || !it.href) return;
     var r = recent().filter(function (x) { return !(x.href === it.href && x.label === it.label); });
     r.unshift({ label: it.label, sub: it.sub || "", href: it.href, icon: it.icon || "search", kind: it.kind || "", thumb: thumbOf(it) });
