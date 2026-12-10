@@ -172,5 +172,21 @@
    "contoured",
    "ergonomic"
   ]
+ },
+ {
+  "objectID": "bed",
+  "type": "oneWaySynonym",
+  "input": "bed",
+  "synonyms": [
+   "base"
+  ]
+ },
+ {
+  "objectID": "beds",
+  "type": "oneWaySynonym",
+  "input": "beds",
+  "synonyms": [
+   "bases"
+  ]
  }
 ]

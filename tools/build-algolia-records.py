@@ -66,6 +66,9 @@ SYNONYMS = [
     {"objectID": "adjustable", "type": "synonym", "synonyms": ["adjustable base", "adjustable bed"]},
     {"objectID": "protector", "type": "oneWaySynonym", "input": "mattress cover", "synonyms": ["mattress protector"]},
     {"objectID": "contour", "type": "synonym", "synonyms": ["contour", "contoured", "ergonomic"]},
+    # "massage bed": the products say "base", never "bed", and "bed" alone prefix-matches Bedding (Ramir 2026-12-10: "Yes, add it")
+    {"objectID": "bed", "type": "oneWaySynonym", "input": "bed", "synonyms": ["base"]},
+    {"objectID": "beds", "type": "oneWaySynonym", "input": "beds", "synonyms": ["bases"]},
 ]
 
 # the index's live settings as the dashboard exported them on 2026-12-10 (Manage index > Export Configuration)
