@@ -14,7 +14,7 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 | Pillows ×12 | /products/pillows/&lt;slug&gt; | Pillows Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @e4807aa |
 | Bases | /products/bases/&lt;slug&gt; | Bases Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
 | Bedding & protectors ×9 | /products/bedding/&lt;slug&gt; | Bedding & Protectors Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
-| Rail placeholders ×7 | /downloads, /training, /floor-tools, /display, /selling-online, /campaigns, /brand | Downloads, Training, Floor tools, Display, Selling online, Campaigns, Brand (site root) | shell.js @48625ae, shell.css @770dc01, panel-edge CSS in the head |
+| Rail placeholders ×7 | /downloads, /training, /floor-tools, /display, /ecommerce-guide, /campaigns, /brand | Downloads, Training, Floor tools, Display, Selling online, Campaigns, Brand (site root) | shell.js @48625ae, shell.css @770dc01, panel-edge CSS in the head |
 
 **URL scheme (2026-12-08, Ramir: "Yes, dashboard at /"; LIVE on webflow.io):** the dashboard is `/`, the rail pages drop `/library` (`/downloads`, `/training`, `/floor-tools`, `/display`, `/selling-online`, `/campaigns`, `/brand`), the Products index is `/products`, and product pages are `/products/<kind>/<slug>`. The page `Products` and the folder `Products (folder)` share the slug `products`; Webflow routes both. The 13 CMS helper templates sit in the folder `CMS helpers` (`/cms/…`). 301s (Site settings › Publishing): /home → /, /library → /, /library/(.*) → /%1, /mattresses|pillows|bases|bedding/(.*) → /products/<kind>/%1, /section-samples → /welcome. Algolia "records" was re-uploaded with the /products/ urls (219 records, 12-08).
 
@@ -61,7 +61,7 @@ The seven rail destinations are placeholder pages, so the rail never 404s. Each 
 | /training | 6b1880162ad774c54c6f3282 |
 | /floor-tools | 6b188017fc89dd1e3fe9aa59 |
 | /display | 6b1880172ad774c54c6f32d2 |
-| /selling-online | 6b18801a08fadbef09db2326 |
+| /ecommerce-guide (was /selling-online until 2026-12-09) | 6b18801a08fadbef09db2326 |
 | /campaigns | 6b18801affa370b76727dd10 |
 | /brand | 6b18801a683f555919f61d1c |
 
