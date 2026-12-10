@@ -433,9 +433,10 @@
     // 20 hits (one search either way), so a product that ranks under a run of SKU rows still reaches the Products group
     // the "need" search options go with each query (2026-12-10: the dashboard refused every settings change): words that match nothing are dropped instead
     // of emptying the results, English stop words and plurals don't count, and highlighting covers title so taglineHit can tell what matched
-    var opts = { query: q, hitsPerPage: 20, removeWordsIfNoResults: "allOptional", queryLanguages: ["en"], removeStopWords: ["en"], ignorePlurals: ["en"],
+    // 40 since page sections joined the index (2026-12-10): a product's sections and SKUs shouldn't push other products out of the first page
+    var opts = { query: q, hitsPerPage: 40, removeWordsIfNoResults: "allOptional", queryLanguages: ["en"], removeStopWords: ["en"], ignorePlurals: ["en"],
       attributesToHighlight: ["name", "sku", "upc", "title", "feel", "size"], highlightPreTag: "<em>", highlightPostTag: "</em>",
-      attributesToSnippet: ["title:12"], snippetEllipsisText: "\u2026" };
+      attributesToSnippet: ["title:14"], snippetEllipsisText: "\u2026" };
     return fetch(url, { method: "POST", body: JSON.stringify(opts), signal: algCtl ? algCtl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("Algolia " + r.status); return r.json(); })
       .then(function (d) { algCache[q] = kindFirst(d.hits || [], q); return algCache[q]; });
@@ -475,6 +476,42 @@
     if (taglineHit(h)) return marked(t.value.split(" | ")[0]);
     if (sn && typeof sn.value === "string" && sn.value.indexOf("<em>") >= 0) return marked(sn.value.replace(/ \| /g, " · ").replace(/^\u2026\s*[a-z]\s+/i, "\u2026 "));   // "… s ergonomic": Algolia cut "pillow’s" at the apostrophe
     return "";
+  }
+  // Page sections (2026-12-10, Ramir: "back and stomach sleepers? maybe which mattress has the layers being typed in" / "Yes, build it"): the index holds each
+  // product page's parts (a feel's row in Compare the feels, a layer, a question, At a glance, Features, What's inside; tools/build-algolia-records.py). A part
+  // that matched shows in its product's row, never as a row of its own (Ramir kept matches in the rows): the row reads "Layers · …1.5” Latex-like AdaptiFoam®…"
+  // and opens the page at that section. It takes over the row's line only when it matched a word the product's own record didn't (so "wellflex" still shows
+  // WellFlex's tagline, not one of its questions). A part whose product didn't match brings the product in, in the part's place in the ranking.
+  function words(h, attrs) {
+    var w = {};
+    attrs.forEach(function (a) { var r = h._highlightResult && h._highlightResult[a]; (r && r.matchedWords || []).forEach(function (x) { w[String(x).toLowerCase()] = 1; }); });
+    return w;
+  }
+  function partLine(h) {
+    var sn = h._snippetResult && h._snippetResult.title, v = sn && typeof sn.value === "string" && sn.value.indexOf("<em>") >= 0 ? sn.value : "";
+    return v ? esc(h.section) + " · " + marked(v.replace(/^\u2026\s*[a-z]\s+/i, "\u2026 ")) : "";
+  }
+  function withParts(hits) {
+    var rows = [], at = {};
+    hits.forEach(function (h) {
+      if (h.type === "sku") { rows.push({ h: h }); return; }
+      var key = h.type === "section" ? h.product : h.objectID, row = at[key];
+      if (!row) { row = at[key] = { key: key }; rows.push(row); }
+      if (h.type === "section") { if (!row.part) row.part = h; } else row.h = h;
+    });
+    return rows.map(function (row) {
+      if (!row.part) return algItem(row.h);
+      var part = row.part, line = partLine(part);
+      if (row.h) {
+        var own = words(row.h, ["name", "alias", "title", "feel", "size"]), mine = words(part, ["title", "feel"]), extra = Object.keys(mine).some(function (w) { return !own[w]; });
+        var it = algItem(row.h);
+        if (!extra || !line) return it;
+        it.subHTML = line; it.sub = [row.h.kind, part.section].join(" · "); it.href = part.url;
+        return it;
+      }
+      return { kind: "product", label: part.name, sub: [part.kind, part.section].join(" · "), href: part.url, icon: "products", thumb: part.image || "",
+        labelHTML: hl(part, "name") || esc(part.name), subHTML: line || esc(part.kind + " · " + part.section) };
+    });
   }
   function algItem(h) {
     var price = h.msrp != null ? "$" + Number(h.msrp).toLocaleString("en-US") : "";
@@ -521,7 +558,7 @@
     var pages = hits.filter(function (it) { return it.kind === "page"; }).slice(0, 6);
     var fromAlg = !!(ALG && q.length >= 2 && algCache[q]);
     if (fromAlg) {
-      var ah = algCache[q].map(algItem);
+      var ah = withParts(algCache[q]);
       prods = ah.filter(function (it) { return it.kind === "product"; }).slice(0, 5);
       skus = ah.filter(function (it) { return it.kind === "sku"; }).slice(0, 5);
       pages = pages.slice(0, 4);
@@ -955,5 +992,27 @@
       INDEX.unshift({ kind: "product", label: p.name, sub: p.sub || "Mattress", href: productHref(p.slug), icon: "products", words: ((p.sub || "") + " mattress").toLowerCase() });
     });
   }
+  // Opened at a section (2026-12-10, search's page-section matches: /products/mattresses/wellflex#compare-feels, ?feel=3-0-plusher#layers): the browser's own
+  // jump leaves the section's heading under the top bar, so once the page has loaded it lines up the way the section list's jumps do (jumpOffset). ?feel=
+  // presses that feel's Layers button first (pdp.js loads before this file on the product templates), for a layer only that feel has.
+  (function () {
+    var f = (location.search.match(/[?&]feel=([a-z0-9-]+)/) || [])[1], id = decodeURIComponent(location.hash.slice(1));
+    var known = id && SECTIONS.some(function (x) { return x.id === id; });
+    if (!f && !known) return;
+    var slug = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+    // the photos above load lazily and push the section down after the jump, so it lines up again as the page settles, until the person scrolls themselves
+    var held = true, stop = function () { held = false; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true }); });
+    var align = function () {
+      var n = held && known && document.getElementById(id);
+      if (n) window.scrollTo({ top: Math.max(0, n.getBoundingClientRect().top + window.scrollY - jumpOffset()), behavior: "auto" });
+    };
+    var go = function () {
+      var b = f && [].slice.call(document.querySelectorAll(".layers__feel")).filter(function (x) { return slug(x.textContent) === f; })[0];
+      if (b) b.click();
+      align(); [250, 700, 1400, 2500].forEach(function (ms) { setTimeout(align, ms); });
+    };
+    if (document.readyState === "complete") setTimeout(go, 0); else window.addEventListener("load", function () { setTimeout(go, 0); });
+  })();
   window.MLILY_SHELL = { addProducts: addProducts, jumpOffset: jumpOffset, jumpTo: jumpTo, closeMenus: function () { closeLayer(false); closeAccount(false); closeResults(); } };
 })();

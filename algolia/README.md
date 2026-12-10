@@ -62,6 +62,24 @@ words. The tint is the theme's link colour at 24% behind the text colour (Good B
 A lower "Matching text" group (passages under the product rows, 95f5ae4) was tried the same day and taken back (Ramir: "Yes, in-row"): it listed each
 product twice and sat below the fold; the reason a product matched reads best on its own row.
 
+### Page sections (2026-12-10)
+
+Ramir: "Are we not able to add actual text in pages? like back and stomach sleepers? maybe which mattress has the layers being typed in" / "Yes, build it".
+`tools/build-algolia-records.py` now also reads each published product page and adds one `type: "section"` record per part (`typeRank` 2, `product` = the
+product record's objectID, `section` = its label, `url` = the page at that section): each feel's row in Compare the feels (feel, firmness, sleepers, comfort
+layers, support, cover), each layer (with the feels that have it), each common question with its answer, At a glance, Features, What's inside (pillows) and
+Inside the package (bedding). The text sits in `title`, which the index already searches, so nothing changes in the dashboard. Left out: Pairs with, the
+Compare bases / protectors tables (they name other products), Photos, Sizes, Colors and the training and footer cards. 2026-12-10 build: 463 records
+(36 products, 183 SKUs, 244 sections).
+
+`shell.js` shows a matched part in its product's row ("Compare the feels · … Sleepers: **Back and stomach** …") and opens the page at that section; it takes
+over the row only when it matched a word the product's own record didn't, and a part whose product didn't match brings the product in. A layer only one feel
+has opens with `?feel=3-0-plusher#layers`: the shell presses that feel's Layers button. Any page opened at a section lines it up under the top bar
+(`jumpOffset`), again as lazy photos load, until the person scrolls. 40 hits per query (was 20), 14-word snippets.
+
+Order for a release: push, repin `shell.js` (it behaves as before on the old records), then upload `records.json`. The other way round, the old `shell.js`
+would show each matching section as an extra product row until the repin.
+
 ### Upload (Ramir, in the Algolia dashboard, index `records`)
 
 1. Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records).

@@ -108,6 +108,84 @@ def cell(seg, col):
     return "" if not v or "w-dyn-bind-empty" in v.group(1) else text(v.group(2))
 
 
+# Page sections (2026-12-10, Ramir: "Are we not able to add actual text in pages? like back and stomach sleepers? maybe which mattress has the layers
+# being typed in ... this site is the source of truth" / "Yes, build it"): one record per section part of each product page, read from the published page
+# (so search says what the page says; nothing is written here): each feel's row in Compare the feels (feel, firmness, sleepers, layers, support, cover),
+# each layer, each common question with its answer, At a glance, Features, What's inside and Inside the package. Each opens the page at that section.
+# Left out: Pairs with and the Compare bases / protectors tables (they name other products), Photos, Sizes and Colors (SKU records cover sizes and colors),
+# and the training and footer cards. A section Webflow hides (w-condition-invisible) or that has no items is skipped.
+def sections_of(ph):
+    out = []
+    def part(anchor):   # the section's own markup, or "" when it's missing or hidden
+        m = re.search(r'<section\b[^>]*(?:id|aria-labelledby)="' + anchor + r'"[^>]*>', ph)
+        if not m or "w-condition-invisible" in m.group(0):
+            return ""
+        return ph[m.end(): ph.find("</section>", m.end())]
+    def add(anchor, label, body, feel=""):
+        body = re.sub(r"\s+", " ", body).strip(" ·")
+        if body:
+            out.append({"anchor": anchor, "label": label, "feel": feel, "text": body})
+    # Compare the feels: the row labels, then one column per feel (its name, then a cell per label)
+    sec = part("compare-feels")
+    if sec:
+        labels = [text(x) for x in re.findall(r'class="feels__label">(.*?)</p>', sec, re.S)]
+        for col in re.split(r'(?=<div role="listitem" class="feels__col)', sec)[1:]:
+            head = re.search(r'class="feels__head[^"]*">(.*?)</p>', col, re.S)
+            cells = [text(x.replace("\n", ", ")) for x in re.findall(r'<p class="feels__cell(?: [^"]*)?">(.*?)</p>', col, re.S)]
+            if not head:
+                continue
+            feel = text(head.group(1))
+            bits = [feel] + cells[:1] + [lab + ": " + val for lab, val in zip(labels[1:], cells[1:]) if val]
+            add("compare-feels", "Compare the feels", " · ".join(bits), feel)
+    # Layers: one list per feel, in the order of the feel labels; a layer two feels share is one record
+    sec = part("layers")
+    if sec:
+        feels = [text(x) for x in re.findall(r'class="layers__feel-label">(.*?)</p>', sec, re.S)]
+        seen = {}
+        for i, lst in enumerate(re.split(r'(?=<div role="list" class="layers__list)', sec)[1:]):
+            for item in re.split(r'(?=<div role="listitem" class="layers__item)', lst)[1:]:
+                nm = re.search(r'class="layers__open[^"]*">(.*?)</button>', item, re.S) or re.search(r'class="layers__name[^"]*">(.*?)</h3>', item, re.S)
+                ds = re.search(r'class="layers__desc[^"]*">(.*?)</p>', item, re.S)
+                if not nm:
+                    continue
+                key = text(nm.group(1))
+                rec = seen.setdefault(key, {"desc": text(ds.group(1)) if ds else "", "feels": []})
+                if i < len(feels) and feels[i] not in rec["feels"]:
+                    rec["feels"].append(feels[i])
+        for name, rec in seen.items():
+            add("layers", "Layers", name + " · " + rec["desc"], " · ".join(rec["feels"]) if len(feels) > 1 else "")
+    # Common questions (the list renders twice, for wide and narrow screens: each question once)
+    sec = part("common-questions")
+    asked = set()
+    for q, a in re.findall(r'class="faq__q[^"]*">(.*?)</p>\s*<div class="faq__a[^"]*">(.*?)</div>', sec, re.S):
+        q = text(q)
+        if q and q not in asked:
+            asked.add(q)
+            add("common-questions", "Common questions", q + " " + text(a))
+    # At a glance: label: value
+    sec = part("at-a-glance")
+    facts = []
+    for cellm in re.findall(r'class="facts__cell[^"]*">(.*?)</div>(?=<div role="listitem"|</div>)', sec, re.S):
+        lab = re.search(r'class="facts__label">(.*?)</p>', cellm, re.S)
+        val = re.sub(r'<p class="facts__label">.*?</p>', "", cellm, flags=re.S)
+        val = re.sub(r'<p class="[^"]*w-dyn-bind-empty[^"]*"></p>', "", val)
+        if lab and text(val):
+            facts.append(text(lab.group(1)) + ": " + text(val))
+    add("at-a-glance", "At a glance", " · ".join(facts))
+    # Features (bases, bedding)
+    sec = part("features")
+    add("features", "Features", " · ".join(text(x) for x in re.findall(r"<li>(.*?)</li>", sec, re.S)))
+    # What's inside (pillows): each part with its description
+    sec = part("inside-title")
+    for nm, ds in re.findall(r'class="inside__name">(.*?)</h3>\s*<p class="inside__desc">(.*?)</p>', sec, re.S):
+        add("inside-title", "What\u2019s inside", text(nm) + " · " + text(ds))
+    # Inside the package (bedding): each size's contents
+    sec = part("inside-the-package")
+    pkg = [re.sub(r"^<strong>(.*?)</strong>", r"\1:", x.strip()) for x in re.findall(r"<p>(.*?)</p>", sec, re.S)]   # "<strong>Twin XL</strong> 1 Twin XL flat sheet, ..."
+    add("inside-the-package", "Inside the package", " · ".join(text(x) for x in pkg))
+    return out
+
+
 def main():
     status, page = get(SITE + "/find-specs")
     starts = [(m.start(), m.group(1)) for m in re.finditer(r'data-specs-panel="([a-z]+)"', page)]
@@ -146,7 +224,7 @@ def main():
             skus.append(dict(row, tab=tab, key=key, feel=feel))
 
     # the product pages: every slug in each template's product index, then each page's own SKU list
-    page_of, title_of, text_of = {}, {}, {}   # SKU -> page path; page path -> the page's own product name; page path -> tagline, description, highlights
+    page_of, title_of, text_of, parts_of = {}, {}, {}, {}   # SKU -> page path; page path -> the page's own product name; page path -> tagline, description, highlights
     for tab, seed in (("mattress", "/products/mattresses/wellflex"), ("pillow", "/products/pillows/harmony-classic"), ("base", "/products/bases/ms300"), ("bedding", "/products/bedding/soft-washed-sheets")):   # protectors live under /bedding/ too
         base = TABS[tab][2]
         _, seed_html = get(SITE + seed)
@@ -165,6 +243,7 @@ def main():
             desc = re.search(r'class="rail__description[^"]*">(.*?)</p>', ph, re.S)
             text_of[base + slug] = {"tagline": text(tag.group(1)) if tag else "", "description": text(desc.group(1)) if desc else "",
                                     "highlights": list(dict.fromkeys(text(c) for c in re.findall(r'class="icon-set__caption[^"]*">(.*?)</p>', ph, re.S) if text(c)))}
+            parts_of[base + slug] = sections_of(ph)
             img =re.search(r'<meta content="([^"]+)" property="og:image"', ph) or re.search(r'<meta property="og:image" content="([^"]+)"', ph)
             found = []
             for row in rows:
@@ -204,6 +283,22 @@ def main():
                         "name": p["name"], "alias": p.get("alias", ""), "meta": p["meta"], "feels": p["feels"], "sizes": sizes, "skuCount": len(p["skus"]),
                         "feel": " · ".join(p["feels"]), "size": " · ".join(sizes), "title": title,
                         "url": p["url"], "image": thumb_of(p), "tagline": t["tagline"]})
+    # a layer only one feel has opens Layers on that feel (?feel=3-0-plusher; shell.js presses that feel's button), else the page at the section
+    def url_of(page, sct):
+        one_feel = sct["anchor"] == "layers" and sct["feel"] and " · " not in sct["feel"]
+        return page + ("?feel=" + slugify(sct["feel"]) if one_feel else "") + "#" + sct["anchor"]
+    # section records: the page's parts, under the product the page belongs to (once per page); shell.js shows a match in that product's row
+    done = set()
+    for p in products.values():
+        if p["url"] in done or p["url"] not in parts_of:
+            continue
+        done.add(p["url"])
+        label, one, _ = TABS[p["tab"]]
+        for i, sct in enumerate(parts_of[p["url"]]):
+            records.append({"objectID": "section-" + p["tab"] + "-" + p["slug"] + "-" + sct["anchor"] + "-" + str(i), "type": "section", "typeRank": 2,
+                            "category": label, "kind": one, "name": p["name"], "alias": p.get("alias", ""), "feel": sct["feel"], "size": "",
+                            "title": sct["text"], "section": sct["label"], "url": url_of(p["url"], sct), "image": thumb_of(p),
+                            "product": "product-" + p["tab"] + "-" + p["slug"]})
     for r in skus:
         p = products[r["key"]]
         label, one, _ = TABS[r["tab"]]
