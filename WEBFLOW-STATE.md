@@ -7,14 +7,14 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 
 | Page | Path | Webflow page | Scripts pinned |
 |---|---|---|---|
-| Home (dashboard) | / | Home - Gated University | shell.js @db9c79f, library/sale-bg.js @7eaf522, shell.css @770dc01, inline page code |
-| Find Specs | /find-specs | Find Specs | shell.js + find-specs.js @db9c79f, shell.css @a56eda8, find-specs.css @770dc01 |
-| Products index | /products | Products (site root) | shell.js @db9c79f, shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
-| Mattresses ×7 | /products/mattresses/&lt;slug&gt; | Mattresses Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
-| Pillows ×12 | /products/pillows/&lt;slug&gt; | Pillows Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @e4807aa |
-| Bases | /products/bases/&lt;slug&gt; | Bases Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
-| Bedding & protectors ×9 | /products/bedding/&lt;slug&gt; | Bedding & Protectors Template (folder Products) | pdp.js @db9c79f, shell.js @48625ae (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
-| Rail placeholders ×7 | /downloads, /training, /floor-tools, /display, /ecommerce-guide, /campaigns, /brand | Downloads, Training, Floor tools, Display, Selling online, Campaigns, Brand (site root) | shell.js @48625ae, shell.css @770dc01, panel-edge CSS in the head |
+| Home (dashboard) | / | Home - Gated University | shell.js @db9c79f (still lists /selling-online; the 301 covers it), library/sale-bg.js @7eaf522, shell.css @770dc01, inline page code |
+| Find Specs | /find-specs | Find Specs | shell.js @3a1b583, find-specs.js @db9c79f, shell.css @a56eda8, find-specs.css @770dc01 |
+| Products index | /products | Products (site root) | shell.js @db9c79f (still lists /selling-online; the 301 covers it), shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
+| Mattresses ×7 | /products/mattresses/&lt;slug&gt; | Mattresses Template (folder Products) | pdp.js @db9c79f, shell.js @3a1b583 (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
+| Pillows ×12 | /products/pillows/&lt;slug&gt; | Pillows Template (folder Products) | pdp.js @db9c79f, shell.js @3a1b583 (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @e4807aa |
+| Bases | /products/bases/&lt;slug&gt; | Bases Template (folder Products) | pdp.js @db9c79f, shell.js @3a1b583 (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
+| Bedding & protectors ×9 | /products/bedding/&lt;slug&gt; | Bedding & Protectors Template (folder Products) | pdp.js @db9c79f, shell.js @3a1b583 (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
+| Rail placeholders ×7 | /downloads, /training, /floor-tools, /display, /ecommerce-guide, /campaigns, /brand | Downloads, Training, Floor tools, Display, Selling online, Campaigns, Brand (site root) | shell.js @3a1b583, shell.css @770dc01, panel-edge CSS in the head |
 
 **URL scheme (2026-12-08, Ramir: "Yes, dashboard at /"; LIVE on webflow.io):** the dashboard is `/`, the rail pages drop `/library` (`/downloads`, `/training`, `/floor-tools`, `/display`, `/selling-online`, `/campaigns`, `/brand`), the Products index is `/products`, and product pages are `/products/<kind>/<slug>`. The page `Products` and the folder `Products (folder)` share the slug `products`; Webflow routes both. The 13 CMS helper templates sit in the folder `CMS helpers` (`/cms/…`). 301s (Site settings › Publishing): /home → /, /library → /, /library/(.*) → /%1, /mattresses|pillows|bases|bedding/(.*) → /products/<kind>/%1, /section-samples → /welcome. Algolia "records" was re-uploaded with the /products/ urls (219 records, 12-08).
 
