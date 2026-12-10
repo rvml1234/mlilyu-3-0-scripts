@@ -56,7 +56,11 @@ Ramir typed "cooler memory foam mattress" and got nothing: the index only held n
 3. **Records**: Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records). Records aren't part of the configuration.
 4. Claude then checks the live settings, synonyms and a set of searches with the read-only Algolia connector.
 
-If the import refuses the file, set it by hand: import `algolia/synonyms.json` under Configuration > Synonyms, and set the Configuration to match
+The first `import-config.json` (settings + synonyms only) gave "Importing Settings failed." with nothing in the API log; it now copies the shape of the
+dashboard's own export (every exported settings key, `"rules": []`). If it still fails, import `import-config-min.json` (only keys the export has), then set
+query language English, remove stop words (English) and ignore plurals (English) by hand.
+
+If neither import works, set it all by hand: import `algolia/synonyms.json` under Configuration > Synonyms, and set the Configuration to match
 `settings.json` (searchable attributes in this order: `name`, `alias`, `sku`, `upc`, `meta`, `tagline`, `highlights`, `feels`, `feel`, `sizes`, `size`,
 `color`, `category`, `kind`, `title`, `description`, all unordered except `sku` and `upc`; query language English; remove stop words; ignore plurals;
 remove words if no results: All optional; highlight `name`, `sku`, `upc`, `tagline`).

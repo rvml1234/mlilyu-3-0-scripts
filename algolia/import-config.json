@@ -1,5 +1,48 @@
 {
  "settings": {
+  "alternativesAsExact": [
+   "ignorePlurals",
+   "singleWordSynonym"
+  ],
+  "attributeForDistinct": null,
+  "attributesForFaceting": null,
+  "attributesToHighlight": [
+   "name",
+   "sku",
+   "upc",
+   "tagline"
+  ],
+  "attributesToRetrieve": null,
+  "attributesToSnippet": null,
+  "customRanking": [
+   "asc(typeRank)"
+  ],
+  "disableTypoToleranceOnAttributes": [
+   "sku",
+   "upc"
+  ],
+  "exactOnSingleWordQuery": "attribute",
+  "highlightPostTag": "</em>",
+  "highlightPreTag": "<em>",
+  "hitsPerPage": 20,
+  "maxValuesPerFacet": 100,
+  "minWordSizefor1Typo": 4,
+  "minWordSizefor2Typos": 8,
+  "numericAttributesToIndex": null,
+  "optionalWords": null,
+  "paginationLimitedTo": 1000,
+  "queryType": "prefixLast",
+  "ranking": [
+   "typo",
+   "geo",
+   "words",
+   "filters",
+   "proximity",
+   "attribute",
+   "exact",
+   "custom"
+  ],
+  "removeWordsIfNoResults": "allOptional",
   "searchableAttributes": [
    "unordered(name)",
    "unordered(alias)",
@@ -18,49 +61,19 @@
    "unordered(title)",
    "unordered(description)"
   ],
-  "attributesForFaceting": [
-   "filterOnly(type)",
-   "filterOnly(category)"
-  ],
-  "customRanking": [
-   "asc(typeRank)"
-  ],
-  "disableTypoToleranceOnAttributes": [
-   "sku",
-   "upc"
-  ],
-  "attributesToRetrieve": [
-   "type",
-   "category",
-   "kind",
-   "name",
-   "alias",
-   "meta",
-   "tagline",
-   "feel",
-   "size",
-   "color",
-   "sku",
-   "upc",
-   "msrp",
-   "skuCount",
-   "url",
-   "image"
-  ],
-  "attributesToHighlight": [
-   "name",
-   "sku",
-   "upc",
-   "tagline"
-  ],
-  "ignorePlurals": true,
-  "queryLanguages": [
+  "separatorsToIndex": "",
+  "unretrievableAttributes": null,
+  "ignorePlurals": [
    "en"
   ],
-  "removeStopWords": true,
-  "removeWordsIfNoResults": "allOptional",
-  "hitsPerPage": 8
+  "removeStopWords": [
+   "en"
+  ],
+  "queryLanguages": [
+   "en"
+  ]
  },
+ "rules": [],
  "synonyms": [
   {
    "objectID": "cool",
