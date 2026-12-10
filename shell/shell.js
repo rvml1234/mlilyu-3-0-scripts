@@ -51,7 +51,7 @@
       { id: "sell", label: "Sell", items: [
         { id: "floor-tools", label: "Floor tools", href: "/floor-tools", icon: "floor", meta: "68 cards · Price Book", job: "Fillable price cards, spec cards, quick guides and manuals, some in French, plus the current Price Book." },
         { id: "display", label: "Display", href: "/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." },
-        { id: "selling-online", label: "Selling online", href: "/ecommerce-guide", icon: "online",   // 2026-12-09 Ramir: "Rename the address" (was /selling-online; 301 in Site settings)
+        { id: "selling-online", label: "Ecommerce Guide", href: "/ecommerce-guide", icon: "online",   // 2026-12-09 Ramir: "Rename the address" (was /selling-online; 301 in Site settings)
           meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ] },
       { id: "market", label: "Market", items: [
         // 2026-12-03, Ramir: "Split": Campaigns (seasonal kits) and Brand (guidelines + files), as in the prototype's data/nav.js
