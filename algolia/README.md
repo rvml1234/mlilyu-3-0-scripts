@@ -51,6 +51,14 @@ settings change (Import Configuration said "Importing Settings failed." with not
   "Browse instead" (the four product types and Find Specs).
 - `settings.json` is now the index's live settings as exported, for reference; the script doesn't change them.
 
+### Matched words (2026-12-10)
+
+The words that matched are tinted in each result, the way Algolia marks them (typos, synonyms and an unfinished last word included): the product or SKU
+name, a SKU's name, feel and size, and a product's line. The line is the product's tagline when the words hit it, else a 12-word snippet of its text
+around the match (`attributesToSnippet: ["title:12"]`, sent with each query), else what it showed before. Pages and the local fallback mark the typed
+words. The tint is the theme's link colour at 24% behind the text colour (Good Blue on dark, Best Blue on light), injected once by `shell.js`
+(`<style id="sh-hit-css">`) so only the shell.js pin moves; nothing in the dashboard.
+
 ### Upload (Ramir, in the Algolia dashboard, index `records`)
 
 1. Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records).

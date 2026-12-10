@@ -434,7 +434,8 @@
     // the "need" search options go with each query (2026-12-10: the dashboard refused every settings change): words that match nothing are dropped instead
     // of emptying the results, English stop words and plurals don't count, and highlighting covers title so taglineHit can tell what matched
     var opts = { query: q, hitsPerPage: 20, removeWordsIfNoResults: "allOptional", queryLanguages: ["en"], removeStopWords: ["en"], ignorePlurals: ["en"],
-      attributesToHighlight: ["name", "sku", "upc", "title"], highlightPreTag: "<em>", highlightPostTag: "</em>" };
+      attributesToHighlight: ["name", "sku", "upc", "title", "feel", "size"], highlightPreTag: "<em>", highlightPostTag: "</em>",
+      attributesToSnippet: ["title:12"], snippetEllipsisText: "\u2026" };
     return fetch(url, { method: "POST", body: JSON.stringify(opts), signal: algCtl ? algCtl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("Algolia " + r.status); return r.json(); })
       .then(function (d) { algCache[q] = kindFirst(d.hits || [], q); return algCache[q]; });
@@ -456,12 +457,51 @@
     var t = h.type === "product" && h.tagline && h._highlightResult && h._highlightResult.title;
     return t && typeof t.value === "string" && t.value.split(" | ")[0].indexOf("<em>") >= 0 ? h.tagline : "";
   }
+  // Matched words (2026-12-10, Ramir: "is algolia able to do words as well?" / "I think we have time to do that today"): the words that matched are tinted in
+  // the result's name and line, as Algolia marks them (typos, synonyms and the unfinished last word included). Algolia's <em> marks become <mark class="sh-hit">;
+  // the text between them is escaped. A product's line is its tagline when the words hit the tagline, else a 12-word snippet of its text around the match
+  // (title = "tagline | build | badges | description", shown with " · "), else what it showed before. Pages and the local fallback mark the typed words.
+  function marked(v) {
+    var on = false, html = "";
+    String(v == null ? "" : v).split(/(<em>|<\/em>)/).forEach(function (part) {
+      if (part === "<em>") on = true; else if (part === "</em>") on = false;
+      else if (part) html += on ? '<mark class="sh-hit">' + esc(part) + "</mark>" : esc(part);
+    });
+    return html;
+  }
+  function hl(h, attr) { var r = h._highlightResult && h._highlightResult[attr]; return r && typeof r.value === "string" && r.value.indexOf("<em>") >= 0 ? marked(r.value) : ""; }
+  function lineHTML(h) {
+    var t = h._highlightResult && h._highlightResult.title, sn = h._snippetResult && h._snippetResult.title;
+    if (taglineHit(h)) return marked(t.value.split(" | ")[0]);
+    if (sn && typeof sn.value === "string" && sn.value.indexOf("<em>") >= 0) return marked(sn.value.replace(/ \| /g, " · "));
+    return "";
+  }
   function algItem(h) {
     var price = h.msrp != null ? "$" + Number(h.msrp).toLocaleString("en-US") : "";
-    if (h.type === "sku") return { kind: "sku", label: h.sku, sub: [h.name, h.feel, h.size, h.color, price].filter(Boolean).join(" · "), href: h.url, icon: "specs", thumb: h.image || "" };
-    var count = h.skuCount ? h.skuCount + (h.skuCount === 1 ? " SKU" : " SKUs") : "";
-    return { kind: "product", label: h.name, sub: [h.kind, taglineHit(h) || h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products", thumb: h.image || "" };
+    if (h.type === "sku") return { kind: "sku", label: h.sku, sub: [h.name, h.feel, h.size, h.color, price].filter(Boolean).join(" · "), href: h.url, icon: "specs", thumb: h.image || "",
+      labelHTML: hl(h, "sku") || esc(h.sku),
+      subHTML: [hl(h, "name") || esc(h.name), hl(h, "feel") || esc(h.feel), hl(h, "size") || esc(h.size), esc(h.color), esc(price)].filter(Boolean).join(" · ") };
+    var count = h.skuCount ? h.skuCount + (h.skuCount === 1 ? " SKU" : " SKUs") : "", line = lineHTML(h);
+    return { kind: "product", label: h.name, sub: [h.kind, taglineHit(h) || h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products", thumb: h.image || "",
+      labelHTML: hl(h, "name") || esc(h.name), subHTML: [esc(h.kind), line || esc(h.meta || h.alias || count)].filter(Boolean).join(" · ") };
   }
+  // the typed words, marked where a word starts with one (pages and the local fallback, which Algolia doesn't mark)
+  function localMark(text, q) {
+    var words = q.toLowerCase().split(/\s+/).filter(function (w) { return w.length >= 2; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    text = String(text == null ? "" : text);
+    if (!words.length) return esc(text);
+    var re = new RegExp("(^|[^a-z0-9])(" + words.join("|") + ")", "gi"), html = "", at = 0, m;
+    while ((m = re.exec(text))) { var s0 = m.index + m[1].length; html += esc(text.slice(at, s0)) + '<mark class="sh-hit">' + esc(m[2]) + "</mark>"; at = s0 + m[2].length; if (!m[0].length) re.lastIndex++; }
+    return html + esc(text.slice(at));
+  }
+  function withMarks(it, q) { var c = {}; for (var k in it) c[k] = it[k]; c.labelHTML = localMark(it.label, q); c.subHTML = localMark(it.sub, q); return c; }
+  (function () {   // the tint: the theme's link colour (Good Blue on dark, Best Blue on light) at 24% behind the text colour; no shadow
+    if (document.getElementById("sh-hit-css")) return;
+    var st = document.createElement("style"); st.id = "sh-hit-css";
+    st.textContent = ".sh-results mark.sh-hit{background:rgba(162,194,250,.24);background:color-mix(in srgb,var(--_theme---link,#a2c2fa) 24%,transparent);" +
+      "color:var(--_theme---text,#fff);border-radius:3px;padding:0 1px;margin:0 -1px;font:inherit}";
+    (document.head || document.documentElement).appendChild(st);
+  })();
   function score(it, q) {
     var l = it.label.toLowerCase(), w = (it.sub + " " + it.words).toLowerCase();
     if (l.indexOf(q) === 0) return 3;
@@ -485,7 +525,10 @@
       prods = ah.filter(function (it) { return it.kind === "product"; }).slice(0, 5);
       skus = ah.filter(function (it) { return it.kind === "sku"; }).slice(0, 5);
       pages = pages.slice(0, 4);
-    } else if (ALG && q.length >= 2) {
+    }
+    if (!fromAlg) prods = prods.map(function (it) { return withMarks(it, q); });
+    pages = pages.map(function (it) { return withMarks(it, q); });
+    if (!fromAlg && ALG && q.length >= 2) {
       // local results now; Algolia's replace them when they arrive, if the field still says the same
       clearTimeout(algTimer);
       algTimer = setTimeout(function () {
@@ -524,7 +567,7 @@
         var i = n++;
         html += '<a class="sh-option' + (i === active ? " is-active" : "") + '" role="option" id="sh-opt-' + i + '" aria-selected="' + (i === active) + '" href="' + esc(it.href) + '"' +
           (it.external ? ' target="_blank" rel="noopener"' : "") + ' data-sh-opt="' + i + '" tabindex="-1">' + art(it) +
-          '<span class="sh-option__text"><span class="sh-option__name">' + esc(it.label) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + esc(it.sub) + "</span></span>" +
+          '<span class="sh-option__text"><span class="sh-option__name">' + (it.labelHTML || esc(it.label)) + (it.external ? EXT : "") + '</span><span class="sh-option__sub">' + (it.subHTML || esc(it.sub)) + "</span></span>" +
           '<span class="sh-option__enter" aria-hidden="true">↵</span></a>';
       });
       html += "</div>";
