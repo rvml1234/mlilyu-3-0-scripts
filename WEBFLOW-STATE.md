@@ -7,14 +7,14 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 
 | Page | Path | Webflow page | Scripts pinned |
 |---|---|---|---|
-| Home (dashboard) | / | Home - Gated University | shell.js @add38fb, library/sale-bg.js @7eaf522, shell.css @770dc01, inline page code |
-| Find Specs | /find-specs | Find Specs | shell.js @add38fb, find-specs.js @db9c79f, shell.css @a56eda8, find-specs.css @770dc01 |
-| Products index | /products | Products (site root) | shell.js @add38fb, shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
-| Mattresses ×7 | /products/mattresses/&lt;slug&gt; | Mattresses Template (folder Products) | pdp.js @db9c79f, shell.js @add38fb (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
-| Pillows ×12 | /products/pillows/&lt;slug&gt; | Pillows Template (folder Products) | pdp.js @db9c79f, shell.js @add38fb (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @e4807aa |
-| Bases | /products/bases/&lt;slug&gt; | Bases Template (folder Products) | pdp.js @db9c79f, shell.js @add38fb (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
-| Bedding & protectors ×9 | /products/bedding/&lt;slug&gt; | Bedding & Protectors Template (folder Products) | pdp.js @db9c79f, shell.js @add38fb (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
-| Rail placeholders ×7 | /downloads, /training, /floor-tools, /display, /ecommerce-guide, /campaigns, /brand | Downloads, Training, Floor tools, Display, Selling online, Campaigns, Brand (site root) | shell.js @add38fb, shell.css @770dc01, panel-edge CSS in the head |
+| Home (dashboard) | / | Home - Gated University | shell.js @90a4b7b, library/sale-bg.js @7eaf522, shell.css @770dc01, inline page code |
+| Find Specs | /find-specs | Find Specs | shell.js @90a4b7b, find-specs.js @db9c79f, shell.css @a56eda8, find-specs.css @770dc01 |
+| Products index | /products | Products (site root) | shell.js @90a4b7b, shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
+| Mattresses ×7 | /products/mattresses/&lt;slug&gt; | Mattresses Template (folder Products) | pdp.js @db9c79f, shell.js @90a4b7b (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
+| Pillows ×12 | /products/pillows/&lt;slug&gt; | Pillows Template (folder Products) | pdp.js @db9c79f, shell.js @90a4b7b (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @e4807aa |
+| Bases | /products/bases/&lt;slug&gt; | Bases Template (folder Products) | pdp.js @db9c79f, shell.js @90a4b7b (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
+| Bedding & protectors ×9 | /products/bedding/&lt;slug&gt; | Bedding & Protectors Template (folder Products) | pdp.js @db9c79f, shell.js @90a4b7b (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @770dc01 |
+| Rail placeholders ×7 | /downloads, /training, /floor-tools, /display, /ecommerce-guide, /campaigns, /brand | Downloads, Training, Floor tools, Display, Selling online, Campaigns, Brand (site root) | shell.js @90a4b7b, shell.css @770dc01, panel-edge CSS in the head |
 
 **URL scheme (2026-12-08, Ramir: "Yes, dashboard at /"; LIVE on webflow.io):** the dashboard is `/`, the rail pages drop `/library` (`/downloads`, `/training`, `/floor-tools`, `/display`, `/selling-online`, `/campaigns`, `/brand`), the Products index is `/products`, and product pages are `/products/<kind>/<slug>`. The page `Products` and the folder `Products (folder)` share the slug `products`; Webflow routes both. The 13 CMS helper templates sit in the folder `CMS helpers` (`/cms/…`). 301s (Site settings › Publishing): /home → /, /library → /, /library/(.*) → /%1, /mattresses|pillows|bases|bedding/(.*) → /products/<kind>/%1, /section-samples → /welcome. Algolia "records" was re-uploaded with the /products/ urls (219 records, 12-08).
 
@@ -25,6 +25,8 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 **Search repin (2026-12-10, Ramir: "Pushed, repoint it"; LIVE on webflow.io):** all 14 shell pages (Home, Products, Find Specs, the 4 product templates, the 7 rail pages) pin shell.js @add38fb (was 8db8e5f): need searches (product text in `title`, feels/sizes in `feel`/`size`, per-query options, type-first, matched tagline, Browse instead on no results; see algolia/README.md). Only the hash changed: Home and Products footers diffed against the published pages before and after, identical apart from the hash. Checked on staging: "cooler memory foam mattress" (5 mattresses with taglines), "pillow for side sleepers" (the 2 Shoulder pillows), "adjustable bed with massage" (MS600, MS300), MWX140SHK0PT (one SKU), a nonsense query (Browse instead), console clean.
 
 **Search repin (2026-12-10, Ramir: "Pushed, repoint it"; LIVE on webflow.io):** all 14 shell pages pin shell.js @add38fb (was 707b754). Highlights stay in each product row (a lower "Matching text" group, 95f5ae4, was tried and taken back: "Yes, in-row"); add38fb also drops a stray letter Algolia leaves at the start of a snippet ("… s ergonomic"). Home and Products footers diffed before and after: identical apart from the hash. Checked on staging: pillow for side sleepers, cooler memory foam mattress; console clean.
+
+**Page-section search repin (2026-12-10, Ramir: "Pushed, repoint it"; LIVE on webflow.io):** all 14 shell pages pin shell.js @90a4b7b (was add38fb). It groups the new page-section records (layers, compare-the-feels rows, common questions, At a glance, Features, What's inside, Inside the package) under their product row and links to that section (?feel=<slug>#layers for one-feel layers). On the old records it behaves as before (checked on staging, console clean). Home and Products published footers diffed: only the hash changed. Next: Ramir uploads algolia/records.json (463 records), then verify on staging.
 
 **Search highlights repin (2026-12-10, Ramir: "Pushed, repoint it"; LIVE on webflow.io):** all 14 shell pages pin shell.js @add38fb (was 2bace10): matched words tinted in names, SKUs, feel, size and the product line, plus a 12-word snippet of the product text around the match (algolia/README.md "Matched words"). Home and Products footers diffed against the published pages before and after: identical apart from the hash. Checked on staging: cooler memory foam mattress, MWX140SHK, console clean.
 
