@@ -42,6 +42,32 @@ def thumb_of(p):
     return p["image"]
 
 
+# Synonyms (2026-12-10): how retailers and shoppers say it vs how the Price Book says it. These are OUR words, not sourced facts, so keep them to plain
+# equivalents (never a claim like "ice = cooling" that would pull in products by name). Uploaded in the dashboard: Synonyms > Import (JSON). One-way entries
+# ("oneWaySynonym") let the input find the synonyms but not the reverse, so "foam" alone doesn't turn into "memory foam".
+SYNONYMS = [
+    {"objectID": "cool", "type": "synonym", "synonyms": ["cool", "cooler", "cooling", "coolest", "cold", "colder"]},
+    {"objectID": "hot-sleeper", "type": "oneWaySynonym", "input": "hot sleeper", "synonyms": ["cooling"]},
+    {"objectID": "hot-sleepers", "type": "oneWaySynonym", "input": "hot sleepers", "synonyms": ["cooling"]},
+    {"objectID": "sleeps-hot", "type": "oneWaySynonym", "input": "sleeps hot", "synonyms": ["cooling"]},
+    {"objectID": "sleep-hot", "type": "oneWaySynonym", "input": "sleep hot", "synonyms": ["cooling"]},
+    {"objectID": "hot", "type": "oneWaySynonym", "input": "hot", "synonyms": ["cooling"]},
+    {"objectID": "all-foam", "type": "oneWaySynonym", "input": "all foam", "synonyms": ["memory foam"]},
+    {"objectID": "all-foam-dash", "type": "oneWaySynonym", "input": "all-foam", "synonyms": ["memory foam"]},
+    {"objectID": "coil", "type": "synonym", "synonyms": ["hybrid", "coil", "coils", "spring", "springs", "innerspring"]},
+    {"objectID": "firm", "type": "synonym", "synonyms": ["firm", "firmer", "firmest"]},
+    {"objectID": "plush", "type": "synonym", "synonyms": ["plush", "plusher"]},
+    {"objectID": "softer", "type": "oneWaySynonym", "input": "softer", "synonyms": ["plush", "plusher"]},
+    {"objectID": "breathable", "type": "synonym", "synonyms": ["breathable", "breathability", "airflow", "ventilated"]},
+    {"objectID": "shk", "type": "synonym", "synonyms": ["split head king", "shk"]},
+    {"objectID": "sck", "type": "synonym", "synonyms": ["split cal king", "sck"]},
+    {"objectID": "cal-king", "type": "synonym", "synonyms": ["cal king", "california king", "ck"]},
+    {"objectID": "twin-xl", "type": "synonym", "synonyms": ["twin xl", "txl"]},
+    {"objectID": "adjustable", "type": "synonym", "synonyms": ["adjustable base", "adjustable bed"]},
+    {"objectID": "protector", "type": "oneWaySynonym", "input": "mattress cover", "synonyms": ["mattress protector"]},
+    {"objectID": "contour", "type": "synonym", "synonyms": ["contour", "contoured", "ergonomic"]},
+]
+
 SIZE_ORDER = ["Twin", "Twin XL", "Full", "Queen", "King", "Cal King", "Split Head King", "Split King", "Split Cal King", "Standard", "Queen pillow", "King pillow"]
 
 
@@ -114,7 +140,7 @@ def main():
             skus.append(dict(row, tab=tab, key=key, feel=feel))
 
     # the product pages: every slug in each template's product index, then each page's own SKU list
-    page_of, title_of = {}, {}   # SKU -> page path; page path -> the page's own product name
+    page_of, title_of, text_of = {}, {}, {}   # SKU -> page path; page path -> the page's own product name; page path -> tagline, description, highlights
     for tab, seed in (("mattress", "/products/mattresses/wellflex"), ("pillow", "/products/pillows/harmony-classic"), ("base", "/products/bases/ms300"), ("bedding", "/products/bedding/soft-washed-sheets")):   # protectors live under /bedding/ too
         base = TABS[tab][2]
         _, seed_html = get(SITE + seed)
@@ -127,7 +153,13 @@ def main():
             title = re.search(r'class="product-hero__title[^"]*">(.*?)</', ph, re.S)
             name = text(title.group(1)) if title else slug
             title_of[base + slug] = name
-            img = re.search(r'<meta content="([^"]+)" property="og:image"', ph) or re.search(r'<meta property="og:image" content="([^"]+)"', ph)
+            # the page's words for "need" searches (2026-12-10, Ramir: "Find a cooler memory foam mattress" found nothing): the rail's tagline, description and
+            # highlight badges, which the CMS fills from the Price Book (subtitle, paragraph, badges). Product records only, so SKUs don't flood the results.
+            tag = re.search(r'class="rail__tagline[^"]*">(.*?)</h2>', ph, re.S)
+            desc = re.search(r'class="rail__description[^"]*">(.*?)</p>', ph, re.S)
+            text_of[base + slug] = {"tagline": text(tag.group(1)) if tag else "", "description": text(desc.group(1)) if desc else "",
+                                    "highlights": list(dict.fromkeys(text(c) for c in re.findall(r'class="icon-set__caption[^"]*">(.*?)</p>', ph, re.S) if text(c)))}
+            img =re.search(r'<meta content="([^"]+)" property="og:image"', ph) or re.search(r'<meta property="og:image" content="([^"]+)"', ph)
             found = []
             for row in rows:
                 f = lambda k: text((re.search(r'data-sku-field="' + k + r'"(?![^>]*w-dyn-bind-empty)[^>]*>(.*?)</p>', row, re.S) or [None, ""])[1])
@@ -159,7 +191,7 @@ def main():
         sizes = sorted(p["sizes"], key=lambda s: SIZE_ORDER.index(s) if s in SIZE_ORDER else 99)
         records.append({"objectID": "product-" + p["tab"] + "-" + p["slug"], "type": "product", "typeRank": 0, "category": label, "kind": one,
                         "name": p["name"], "alias": p.get("alias", ""), "meta": p["meta"], "feels": p["feels"], "sizes": sizes, "skuCount": len(p["skus"]),
-                        "url": p["url"], "image": thumb_of(p)})
+                        "url": p["url"], "image": thumb_of(p), **text_of.get(p["url"], {"tagline": "", "description": "", "highlights": []})})
     for r in skus:
         p = products[r["key"]]
         label, one, _ = TABS[r["tab"]]
@@ -170,15 +202,20 @@ def main():
     ids = [r["objectID"] for r in records]
     assert len(ids) == len(set(ids)), "duplicate objectIDs"
 
+    # 2026-12-10 "need" searches: names and codes still rank first (attribute order), then the build line, tagline and badges, then the description; words
+    # that match nothing are dropped instead of emptying the results (removeWordsIfNoResults), and English stop words ("for", "a") don't count.
     settings = {
-        "searchableAttributes": ["unordered(name)", "unordered(alias)", "sku", "upc", "unordered(feel)", "unordered(size)", "unordered(color)", "unordered(category)", "unordered(kind)",
-                                 "unordered(meta)", "unordered(title)"],
+        "searchableAttributes": ["unordered(name)", "unordered(alias)", "sku", "upc", "unordered(meta)", "unordered(tagline)", "unordered(highlights)",
+                                 "unordered(feels)", "unordered(feel)", "unordered(sizes)", "unordered(size)", "unordered(color)", "unordered(category)", "unordered(kind)", "unordered(title)", "unordered(description)"],
         "attributesForFaceting": ["filterOnly(type)", "filterOnly(category)"],
         "customRanking": ["asc(typeRank)"],
         "disableTypoToleranceOnAttributes": ["sku", "upc"],
-        "attributesToRetrieve": ["type", "category", "kind", "name", "alias", "meta", "feel", "size", "color", "sku", "upc", "msrp", "skuCount", "url", "image"],
-        "attributesToHighlight": ["name", "sku", "upc"],
+        "attributesToRetrieve": ["type", "category", "kind", "name", "alias", "meta", "tagline", "feel", "size", "color", "sku", "upc", "msrp", "skuCount", "url", "image"],
+        "attributesToHighlight": ["name", "sku", "upc", "tagline"],   # shell.js shows the tagline when a search word matched it
         "ignorePlurals": True,
+        "queryLanguages": ["en"],
+        "removeStopWords": True,
+        "removeWordsIfNoResults": "allOptional",
         "hitsPerPage": 8,
     }
     os.makedirs(OUT, exist_ok=True)
@@ -186,6 +223,8 @@ def main():
         json.dump(records, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "settings.json"), "w") as f:
         json.dump(settings, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(OUT, "synonyms.json"), "w") as f:
+        json.dump(SYNONYMS, f, ensure_ascii=False, indent=1)
     # the top-bar search's thumbnails before typing and in Recent (2026-12-02): each product page's picture, by its path
     thumbs = {r["url"]: r["image"] for r in records if r["type"] == "product" and r.get("image") and not r["url"].startswith("/find-specs")}
     for section, keys in (("/products/bases/", ("ms100", "ms200", "ms300", "ms600", "powercool-base", "value-base", "folding-base")),):   # fallback for a base page the records missed

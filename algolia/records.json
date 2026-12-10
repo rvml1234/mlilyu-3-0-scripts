@@ -22,7 +22,15 @@
   ],
   "skuCount": 12,
   "url": "/products/mattresses/wellflex",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457f8b7dddbb8eee32a6_mlily-search-thumb-wellflex.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457f8b7dddbb8eee32a6_mlily-search-thumb-wellflex.jpg",
+  "tagline": "Sustainable BioBreeze™ Memory Foam core",
+  "description": "A strong blend of cooling comfort, support, and sustainability. Breathable BioBreeze™ Memory Foam and a cooling knit cover made with organic and recycled materials deliver a cooler, performance-driven sleep experience.",
+  "highlights": [
+   "10-Year Warranty",
+   "Sustainable Materials",
+   "Increased Breathability",
+   "Adapts to Body"
+  ]
  },
  {
   "objectID": "product-mattress-wellflex-ice",
@@ -46,7 +54,16 @@
   ],
   "skuCount": 10,
   "url": "/products/mattresses/wellflex-ice",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457f9e4ffac68f6c6b0b_mlily-search-thumb-wellflex-ice.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457f9e4ffac68f6c6b0b_mlily-search-thumb-wellflex-ice.jpg",
+  "tagline": "Adds 2” cooling foams + ActiveTemp™ PCM",
+  "description": "A cooling-focused upgrade featuring Gel AeroFusion® Memory Foam with ActiveTemp™ PCM and a cooling cover made with organic and recycled materials. Designed to promote cooler, more comfortable sleep, this construction adds a strong performance story with shopper appeal.",
+  "highlights": [
+   "10-Year Warranty",
+   "Sustainable Materials",
+   "Increased Breathability",
+   "Adapts to Body",
+   "PCM Coating"
+  ]
  },
  {
   "objectID": "product-mattress-chiropro",
@@ -71,7 +88,15 @@
   ],
   "skuCount": 12,
   "url": "/products/mattresses/chiropro",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457ff1aef146978a5319_mlily-search-thumb-chiropro.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457ff1aef146978a5319_mlily-search-thumb-chiropro.jpg",
+  "tagline": "Designed with the ICA · Tri-Zone Pocketed Springs",
+  "description": "Built for shoppers who prioritize proper support, ChiroPro offers retailers a clear wellness-focused option. Developed with the International Chiropractors Association, it features tri-zone support and cooling foam technology designed to encourage healthier sleep posture.",
+  "highlights": [
+   "10-Year Warranty",
+   "Chiropractor’s Choice",
+   "Adapts to Body",
+   "3-Zone Pocket Springs"
+  ]
  },
  {
   "objectID": "product-mattress-midnight",
@@ -96,7 +121,15 @@
   ],
   "skuCount": 12,
   "url": "/products/mattresses/midnight",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457ffc2c9041a97899d2_mlily-search-thumb-midnight.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10457ffc2c9041a97899d2_mlily-search-thumb-midnight.jpg",
+  "tagline": "Copper Gel AeroFusion® Memory Foam",
+  "description": "A premium story centered on luxury comfort, pressure relief, and cooling. Copper-infused AeroFusion® Memory Foam and AdaptiFoam® help promote airflow, temperature regulation, and a restorative sleep experience for lasting comfort.",
+  "highlights": [
+   "10-Year Warranty",
+   "Regulates Temperature",
+   "Adapts to Body",
+   "Copper Infused"
+  ]
  },
  {
   "objectID": "product-mattress-midnight-ice",
@@ -119,7 +152,16 @@
   ],
   "skuCount": 8,
   "url": "/products/mattresses/midnight-ice",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104580fc2c9041a97899e2_mlily-search-thumb-midnight-ice.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104580fc2c9041a97899e2_mlily-search-thumb-midnight-ice.jpg",
+  "tagline": "Adds 2” cooling foams + ActiveTemp™ PCM",
+  "description": "An elevated cooling story with plush comfort and premium materials. Copper-infused AeroFusion® Memory Foam with ActiveTemp™ PCM helps enhance breathability, temperature regulation, and restorative sleep for a cooler sleep experience.",
+  "highlights": [
+   "10-Year Warranty",
+   "Regulates Temperature",
+   "Adapts to Body",
+   "Copper Infused",
+   "PCM Coating"
+  ]
  },
  {
   "objectID": "product-mattress-powercool-pro",
@@ -142,7 +184,15 @@
   ],
   "skuCount": 8,
   "url": "/products/mattresses/powercool-pro",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045808b7dddbb8eee32e3_mlily-search-thumb-powercool-pro.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045808b7dddbb8eee32e3_mlily-search-thumb-powercool-pro.jpg",
+  "tagline": "Best paired with the PowerCool Pro Adjustable Base",
+  "description": "PowerCool gives retailers a standout cooling option that performs as a mattress or part of a full sleep system. Its fully ventilated design supports passive airflow to help move heat away, with added cooling benefits when paired with the PowerCool Base.",
+  "highlights": [
+   "10-Year Warranty",
+   "Cooling Fabric",
+   "Regulates Temperature",
+   "Ventilated Memory Foam"
+  ]
  },
  {
   "objectID": "product-mattress-the-dream",
@@ -164,7 +214,13 @@
   ],
   "skuCount": 6,
   "url": "/products/mattresses/the-dream",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045808c3f4115f18553a1_mlily-search-thumb-the-dream.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045808c3f4115f18553a1_mlily-search-thumb-the-dream.jpg",
+  "tagline": "Tencel® cover · Bamboo Charcoal AeroFusion® · AdaptiFoam®",
+  "description": "Inspired by MLILY’s global partnership with Manchester United, this all-foam mattress offers a medium feel that contours to the body’s natural curves, providing balanced support while promoting airflow for a refreshing, uninterrupted sleep experience.",
+  "highlights": [
+   "10-Year Warranty",
+   "Adapts to Body"
+  ]
  },
  {
   "objectID": "product-mattress-powercool-11-5",
@@ -187,7 +243,10 @@
   ],
   "skuCount": 8,
   "url": "/find-specs?type=mattress&q=PowerCool%20%2811.5%E2%80%B3%29",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045808b7dddbb8eee32e3_mlily-search-thumb-powercool-pro.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045808b7dddbb8eee32e3_mlily-search-thumb-powercool-pro.jpg",
+  "tagline": "",
+  "description": "",
+  "highlights": []
  },
  {
   "objectID": "product-base-ms100-adjustable-base",
@@ -209,7 +268,13 @@
   ],
   "skuCount": 6,
   "url": "/products/bases/ms100",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458037d50844dd5b6121_mlily-search-thumb-ms100.jpg",
+  "tagline": "Entry-level · Wireless Remote · Stackable 3” Leg Segments up to 12”",
+  "description": "MS100 gives retailers an approachable adjustable base option with easy comfort customization. A wireless remote, head and foot incline, and lightweight support grid make it a practical add-on for shoppers seeking upgraded rest.",
+  "highlights": [
+   "Quick Setup No Tools Required",
+   "10-Year Warranty"
+  ]
  },
  {
   "objectID": "product-base-ms200-adjustable-base",
@@ -232,7 +297,13 @@
   ],
   "skuCount": 7,
   "url": "/products/bases/ms200",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44a91_mlily-search-thumb-ms200.jpg",
+  "tagline": "Anti-Snore · Zero Gravity · Lounge Presets · Stackable 3” Leg Segments up to 12”",
+  "description": "Position MS200 as an easy upsell for shoppers ready to move beyond basic mattress support. With preset comfort modes, independent head and foot adjustment, tool-free assembly, and a remote with flashlight, it adds convenience without complicating the sale.",
+  "highlights": [
+   "Quick Setup No Tools Required",
+   "10-Year Warranty"
+  ]
  },
  {
   "objectID": "product-base-ms300-adjustable-base",
@@ -255,7 +326,13 @@
   ],
   "skuCount": 7,
   "url": "/products/bases/ms300",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e59c639d082a0471_mlily-search-thumb-ms300.jpg",
+  "tagline": "3 Massage Modes · Split Head King available · Stackable 3” Leg Segments up to 12”",
+  "description": "MS300 adds strong feature value without jumping to the top of the line. Independent head and foot adjustment, 3 massage modes, USB charging, LED lighting, split-base sync, and a flashlight remote make it an easy mid-tier upgrade.",
+  "highlights": [
+   "Quick Setup No Tools Required",
+   "10-Year Warranty"
+  ]
  },
  {
   "objectID": "product-base-ms600-adjustable-base",
@@ -274,7 +351,14 @@
   ],
   "skuCount": 3,
   "url": "/products/bases/ms600",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581739641f06df11b1e_mlily-search-thumb-ms600.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581739641f06df11b1e_mlily-search-thumb-ms600.jpg",
+  "tagline": "Tri-Zone Massage · Lumbar + Neck Tilt · Wall-hugger · 3” + 6” Legs",
+  "description": "MS600 is built for shoppers who want the full comfort upgrade. Tri-Zone Massage, neck tilt, USB charging, LED lighting, and a wireless remote create a premium base story centered on relaxation, convenience, and higher-ticket sleep system sales.",
+  "highlights": [
+   "Quick Setup No Tools Required",
+   "10-Year Warranty",
+   "Targeted Lumbar Support"
+  ]
  },
  {
   "objectID": "product-base-powercool-adjustable-base",
@@ -293,7 +377,14 @@
   ],
   "skuCount": 3,
   "url": "/products/bases/powercool-base",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817a873ae24d30c22d_mlily-search-thumb-powercool-base.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817a873ae24d30c22d_mlily-search-thumb-powercool-base.jpg",
+  "tagline": "Built-in 3-speed cooling fans · Push/Pull Airflow · Pairs with PowerCool mattress",
+  "description": "Experience the ultimate in comfort and relaxation with the PowerCool Pro Adjustable Base. Originally designed to complement the MLILY PowerCool Pro mattress, this innovative base features a built-in cooling system that circulates fresh air throughout the night, ensuring a restful sleep. It’s the perfect addition to any bedroom.",
+  "highlights": [
+   "Quick Setup No Tools Required",
+   "10-Year Warranty",
+   "Built-in Cooling Fans"
+  ]
  },
  {
   "objectID": "product-pillow-harmony-classic-pillow",
@@ -310,7 +401,14 @@
   ],
   "skuCount": 1,
   "url": "/products/pillows/harmony-classic",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458114d69c48bb0798fe_mlily-search-thumb-harmony-classic.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458114d69c48bb0798fe_mlily-search-thumb-harmony-classic.jpg",
+  "tagline": "Double Jacquard Knit Cover · 5-Year Warranty",
+  "description": "A customer favorite, the Harmony Classic Pillow delivers everyday comfort and great value. Its shredded memory foam core and double jacquard knit cover offer cozy, reliable support at an accessible price.",
+  "highlights": [
+   "Shredded Memory Foam",
+   "5-Year Warranty",
+   "Breathable Design"
+  ]
  },
  {
   "objectID": "product-pillow-harmony-cool-pillow",
@@ -327,7 +425,15 @@
   ],
   "skuCount": 1,
   "url": "/products/pillows/harmony-cool",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817ee5772aeb3eca85_mlily-search-thumb-harmony-cool.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045817ee5772aeb3eca85_mlily-search-thumb-harmony-cool.jpg",
+  "tagline": "Cooling Knit Cover · 5-Year Warranty",
+  "description": "Upgrade your sleep with the Harmony Cool Pillow, featuring a cooling knit cover for softness and breathability. Shapeable shredded memory foam offers custom head and neck support for refreshing comfort.",
+  "highlights": [
+   "Cooling Fabric",
+   "Shredded Memory Foam",
+   "5-Year Warranty",
+   "Breathable Design"
+  ]
  },
  {
   "objectID": "product-pillow-mufc-classic-pillow",
@@ -344,7 +450,16 @@
   ],
   "skuCount": 1,
   "url": "/products/pillows/manchester-united-classic",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045827ee5772aeb3ecaae_mlily-search-thumb-manchester-united-classic.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045827ee5772aeb3ecaae_mlily-search-thumb-manchester-united-classic.jpg",
+  "tagline": "Tencel® Fabric · Bamboo Charcoal Memory Foam",
+  "description": "The Manchester United Classic Pillow supports recovery, comfort, and wellbeing with bamboo charcoal memory foam, breathable Tencel® fabric, and temperature-regulating foams for a cooler, fresher sleep experience.",
+  "highlights": [
+   "Tencel® Fabric",
+   "Bamboo Charcoal Memory Foam",
+   "Adapts to Head & Neck",
+   "Regulates Temperature",
+   "5-Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-mufc-contour-pillow",
@@ -361,7 +476,16 @@
   ],
   "skuCount": 1,
   "url": "/products/pillows/manchester-united-contour",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045827477a29350fe6388_mlily-search-thumb-manchester-united-contour.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045827477a29350fe6388_mlily-search-thumb-manchester-united-contour.jpg",
+  "tagline": "Tencel® Fabric · Bamboo Charcoal Memory Foam",
+  "description": "The Manchester United Contour Pillow supports neck and spinal alignment with ergonomic bamboo charcoal memory foam, breathable Tencel® fabric, and cooling comfort for restorative, performance-driven sleep.",
+  "highlights": [
+   "Tencel® Fabric",
+   "Bamboo Charcoal Memory Foam",
+   "Adapts to Head & Neck",
+   "Regulates Temperature",
+   "5-Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-powercool-classic-pillow",
@@ -379,7 +503,15 @@
   ],
   "skuCount": 2,
   "url": "/products/pillows/powercool-classic",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045829e4ffac68f6c6bd2_mlily-search-thumb-powercool-classic.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045829e4ffac68f6c6bd2_mlily-search-thumb-powercool-classic.jpg",
+  "tagline": "Cooling Knit Fabric Cover · 5-Year Warranty",
+  "description": "The PowerCool Classic Pillow pairs ice-touch fabric with ventilated Gel AeroFusion® Memory Foam and 360° breathability, adapting to every sleep position while dissipating heat and moisture for cool, consistent support.",
+  "highlights": [
+   "Ventilated Memory Foam",
+   "Cooling Fabric",
+   "Adapts to Head & Neck",
+   "5-Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-powercool-shoulder-pillow",
@@ -397,7 +529,15 @@
   ],
   "skuCount": 2,
   "url": "/products/pillows/powercool-shoulder",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045829e4ffac68f6c6be2_mlily-search-thumb-powercool-shoulder.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045829e4ffac68f6c6be2_mlily-search-thumb-powercool-shoulder.jpg",
+  "tagline": "Cooling Knit Fabric Cover · 5-Year Warranty",
+  "description": "The PowerCool Shoulder Pillow’s ergonomic silhouette cradles the head and neck adapting to side sleepers while providing ice-touch fabric and a ventilated Gel AeroFusion® Memory Foam core to actively dissipate heat and moisture.",
+  "highlights": [
+   "Ventilated Memory Foam",
+   "Cooling Fabric",
+   "Adapts to Head & Neck",
+   "5-Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-serenity-classic-pillow",
@@ -415,7 +555,14 @@
   ],
   "skuCount": 2,
   "url": "/products/pillows/serenity-classic",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045829e4ffac68f6c6bf2_mlily-search-thumb-serenity-classic.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045829e4ffac68f6c6bf2_mlily-search-thumb-serenity-classic.jpg",
+  "tagline": "Ventilated Bamboo Charcoal · 5-Year Warranty",
+  "description": "The Serenity Classic Pillow offers a gentle soft-touch cover, a Bamboo Charcoal Memory Foam core, and perforated ventilation channels for a perfect balance of support, odor control, and a comfortable sleep night after night.",
+  "highlights": [
+   "Ventilated Memory Foam",
+   "Adapts to Head & Neck",
+   "5-Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-serenity-shoulder-pillow",
@@ -433,7 +580,14 @@
   ],
   "skuCount": 2,
   "url": "/products/pillows/serenity-shoulder",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045825a4f728c258fc002_mlily-search-thumb-serenity-shoulder.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045825a4f728c258fc002_mlily-search-thumb-serenity-shoulder.jpg",
+  "tagline": "Ergonomic Contour · 5-Year Warranty",
+  "description": "The Serenity Shoulder Pillow pairs a soft-touch cover with Bamboo Charcoal Memory Foam and ventilation channels for breathable, odor-control support. Its contoured shape cradles side sleepers’ head and neck in balanced comfort.",
+  "highlights": [
+   "Ventilated Memory Foam",
+   "Adapts to Head & Neck",
+   "5-Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-soft-washed-down-alternative-pillow",
@@ -451,7 +605,14 @@
   ],
   "skuCount": 2,
   "url": "/products/pillows/soft-washed",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045825156ed252034e846_mlily-search-thumb-soft-washed.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045825156ed252034e846_mlily-search-thumb-soft-washed.jpg",
+  "tagline": "100% Polyester Down Alternative · 3-Year Warranty",
+  "description": "Discover the perfect balance of comfort and support with our new Soft Washed Down Alternative Pillow. This pillow offers an ultra-soft touch, while being plush, supportive, breathable, and easily shaped to provide comfort and support in any sleep position.",
+  "highlights": [
+   "Breathable Design",
+   "Luxury Softness",
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-soft-washed-down-pillow",
@@ -469,7 +630,15 @@
   ],
   "skuCount": 2,
   "url": "/products/pillows/ethically-sourced-down",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104582afeac0d8079b74f0_mlily-search-thumb-ethically-sourced-down.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104582afeac0d8079b74f0_mlily-search-thumb-ethically-sourced-down.jpg",
+  "tagline": "100% DOWNPASS Certified Down · 3-Year Warranty",
+  "description": "Upgrade to our Ethically Sourced Down Pillow for plush comfort and balanced support. Triple chamber construction helps keep fill evenly distributed, while 100% DOWNPASS certified down lets you rest easy.",
+  "highlights": [
+   "Breathable Design",
+   "Luxury Softness",
+   "3 Year Warranty",
+   "DOWNPASS Ethical Down"
+  ]
  },
  {
   "objectID": "product-bedding-eco-soft-duvet",
@@ -487,7 +656,14 @@
   ],
   "skuCount": 2,
   "url": "/products/bedding/eco-soft-duvet",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045831431a803e83a2b3f_mlily-search-thumb-eco-soft-duvet.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045831431a803e83a2b3f_mlily-search-thumb-eco-soft-duvet.jpg",
+  "tagline": "Soy-based eco fiber fill · 100% Cotton cover · Lightweight all-season",
+  "description": "Drift off to sleep with our duvet made with luxurious natural materials. It’s filled with soy-based fiber for softness and breathability, providing a cozy and inviting feel that’s lightweight yet warm enough for all seasons.",
+  "highlights": [
+   "Sustainable Materials",
+   "Breathable Design",
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "product-bedding-soft-washed-down-alternative-comforter-set",
@@ -505,7 +681,14 @@
   ],
   "skuCount": 4,
   "url": "/products/bedding/soft-washed-comforter",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104583d8a712b61d35078a_mlily-search-thumb-soft-washed-comforter.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104583d8a712b61d35078a_mlily-search-thumb-soft-washed-comforter.jpg",
+  "tagline": "Box-stitched microfiber · Down Alternative · Fluffy & huggable",
+  "description": "Add an extra layer of plush comfort to your bed with our ultra-soft microfiber down alternative comforters. The box stitched design keeps the filling in place, ensuring that it maintains its shape and fluffiness. Available in elegant gray and classic white, these comforters are designed to suit any bedroom décor while offering a luxurious, cozy feel for a perfect night’s sleep.",
+  "highlights": [
+   "Breathable Design",
+   "3 Year Warranty",
+   "Luxury Softness"
+  ]
  },
  {
   "objectID": "product-bedding-soft-washed-sheet-set",
@@ -529,7 +712,14 @@
   ],
   "skuCount": 14,
   "url": "/products/bedding/soft-washed-sheets",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104583121eced65e142a93_mlily-search-thumb-soft-washed-sheets.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104583121eced65e142a93_mlily-search-thumb-soft-washed-sheets.jpg",
+  "tagline": "Ultra-Soft · Breathable · Fits up to 16” deep",
+  "description": "Our sheets are crafted from the finest premium soft washed microfiber, designed to provide a silky-smooth touch that feels luxurious on your skin. Their breathable yet durable material holds up wash after wash so you can sleep cool and comfortable for an uninterrupted sleep.",
+  "highlights": [
+   "Breathable Design",
+   "Allergen Barrier",
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "product-bedding-super-cooling-duvet-insert",
@@ -547,7 +737,15 @@
   ],
   "skuCount": 2,
   "url": "/products/bedding/super-cooling-duvet",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104583fa97d90279af9926_mlily-search-thumb-super-cooling-duvet.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104583fa97d90279af9926_mlily-search-thumb-super-cooling-duvet.jpg",
+  "tagline": "Nylon mica + Spandex blend · Sorona® Polyester · Moisture-wicking",
+  "description": "Enjoy a cool and refreshing sleep with our Super Cooling Duvet Insert. Crafted from a blend of nylon mica and spandex for a luxuriously soft and cool feel, this duvet insert features advanced cooling fabrics like Sorona® Polyester to ensure a comfortable night’s sleep.",
+  "highlights": [
+   "Regulates Temperature",
+   "Luxury Softness",
+   "Breathable Design",
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "product-bedding-sierra-topper",
@@ -568,7 +766,12 @@
   ],
   "skuCount": 5,
   "url": "/products/bedding/sierra-topper",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045838c3f4115f185553c_mlily-search-thumb-sierra-topper.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045838c3f4115f185553c_mlily-search-thumb-sierra-topper.jpg",
+  "tagline": "Dual-layer Memory Foam · Cool Gel Technology · Breathable 3D Mesh Sides · 4 Corner Bands",
+  "description": "Add plush, pressure-relieving comfort to any mattress with a 2.5” dual-layer memory foam design and smooth-touch quilted surface. Cooling gel infusion helps regulate temperature, while breathable 3D mesh side panels enhance airflow and ventilation. The result is a softer, cooler, more supportive sleep experience, perfect for refreshing an existing mattress or elevating a new one.",
+  "highlights": [
+   "Regulates Temperature"
+  ]
  },
  {
   "objectID": "product-protector-full-encasement-protector",
@@ -590,7 +793,15 @@
   ],
   "skuCount": 6,
   "url": "/products/bedding/fully-encased-protector",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458437d50844dd5b6217_mlily-search-thumb-fully-encased-protector.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458437d50844dd5b6217_mlily-search-thumb-fully-encased-protector.jpg",
+  "tagline": "Full zip enclosure · Allergen + dust mite barrier",
+  "description": "The Fully Encased Mattress Protector delivers 360° defense against allergens, spills, dust, and bed-bugs with a breathable, quiet full-zipper design that fits mattresses up to 15 inches.",
+  "highlights": [
+   "360° Protection",
+   "Dust Mite & Mildew Resistant",
+   "Allergen Barrier",
+   "10-Year Warranty"
+  ]
  },
  {
   "objectID": "product-protector-polyester-knit-mattress-protector",
@@ -612,7 +823,14 @@
   ],
   "skuCount": 6,
   "url": "/products/bedding/polyester-knit-protector",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045848c3f4115f1855564_mlily-search-thumb-polyester-knit-protector.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045848c3f4115f1855564_mlily-search-thumb-polyester-knit-protector.jpg",
+  "tagline": "Waterproof top · Breathable · Temperature neutral",
+  "description": "The Single-Sided Polyester Mattress Protector guards against spills, allergens, and wear with a breathable, quiet barrier. Its fitted design fits mattresses up to 15 inches and works with adjustable bases.",
+  "highlights": [
+   "Allergen Barrier",
+   "Breathable Design",
+   "10-Year Warranty"
+  ]
  },
  {
   "objectID": "product-protector-rayon-bamboo-mattress-protector",
@@ -634,7 +852,15 @@
   ],
   "skuCount": 6,
   "url": "/products/bedding/rayon-bamboo-protector",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104584f1aef146978a54a2_mlily-search-thumb-rayon-bamboo-protector.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104584f1aef146978a54a2_mlily-search-thumb-rayon-bamboo-protector.jpg",
+  "tagline": "Waterproof top + sidewalls · Cooling fabric",
+  "description": "The Five-Sided Rayon Bamboo Mattress Protector offers breathable top and side protection against spills and allergens while helping wick moisture for a cooler, drier sleep surface.",
+  "highlights": [
+   "Allergen Barrier",
+   "Breathable Design",
+   "10-Year Warranty",
+   "Cooling Fabric"
+  ]
  },
  {
   "objectID": "product-protector-super-cooling-mattress-protector",
@@ -656,7 +882,16 @@
   ],
   "skuCount": 6,
   "url": "/products/bedding/super-cooling-protector",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045847477a29350fe6427_mlily-search-thumb-super-cooling-protector.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045847477a29350fe6427_mlily-search-thumb-super-cooling-protector.jpg",
+  "tagline": "Active heat dissipation · Cooling fibers · Moisture-wicking",
+  "description": "The Five-Sided Super Cooling Mattress Protector helps dissipate heat for a cooler sleep surface while protecting the top and sides against moisture and allergens. Its breathable design fits mattresses up to 18 inches.",
+  "highlights": [
+   "Allergen Barrier",
+   "Breathable Design",
+   "10-Year Warranty",
+   "Cooling Fabric",
+   "Luxury Softness"
+  ]
  },
  {
   "objectID": "product-pillow-essential-shredded-foam",
@@ -673,7 +908,12 @@
   ],
   "skuCount": 1,
   "url": "/products/pillows/essential-shredded-foam",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045827ee5772aeb3ecb04_mlily-search-thumb-essential-shredded-foam.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b1045827ee5772aeb3ecb04_mlily-search-thumb-essential-shredded-foam.jpg",
+  "tagline": "Essential Collection · 3-Year Warranty",
+  "description": "Experience cool, customizable comfort with our Shredded Foam Pillow, featuring breathable knit fabric, Shredded Gel AeroFusion® Memory Foam, and down-alternative fibers for soft, supportive sleep.",
+  "highlights": [
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "product-pillow-essential-ventilated-foam",
@@ -690,7 +930,12 @@
   ],
   "skuCount": 1,
   "url": "/products/pillows/essential-ventilated-foam",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458314d69c48bb0799d0_mlily-search-thumb-essential-ventilated-foam.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b10458314d69c48bb0799d0_mlily-search-thumb-essential-ventilated-foam.jpg",
+  "tagline": "Essential Collection · 3-Year Warranty",
+  "description": "Sleep cooler with breathable support from our Ventilated Foam Pillow, featuring Cooling Knit Fabric and Ventilated Gel AeroFusion® Memory Foam to promote airflow while gently cradling your head and neck.",
+  "highlights": [
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "product-base-value-base",
@@ -712,7 +957,13 @@
   ],
   "skuCount": 6,
   "url": "/products/bases/value-base",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44aed_mlily-search-thumb-value-base.jpg",
+  "tagline": "Quick Setup · No Box Spring Needed · 3-Year Warranty",
+  "description": "The Value Base delivers quiet, reliable support with quick, tool-free setup and no box spring required. Rounded corners, sturdy support legs, headboard compatibility, and non-slip tape help keep the mattress secure while adding everyday convenience.",
+  "highlights": [
+   "Quick Setup No Tools Required",
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "product-base-folding-base",
@@ -734,7 +985,13 @@
   ],
   "skuCount": 6,
   "url": "/products/bases/folding-base",
-  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg"
+  "image": "https://cdn.prod.website-files.com/6afc855366de062688bf940d/6b104581e7e02b1024c44afe_mlily-search-thumb-folding-base.jpg",
+  "tagline": "Quick Setup · Folds for Storage · 3-Year Warranty",
+  "description": "The Folding Platform Base offers reliable support with quick, tool-free setup and no box spring required. Its foldable design stores easily, while rounded corners, durable construction, and headboard compatibility add everyday convenience.",
+  "highlights": [
+   "Quick Setup No Tools Required",
+   "3 Year Warranty"
+  ]
  },
  {
   "objectID": "sku-MWX120T000FT",

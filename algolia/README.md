@@ -33,3 +33,29 @@ The site's head code (Webflow: Site settings → Custom code, set through the AP
 
 `shell/shell.js` reads it: products and SKUs come from Algolia, pages stay local. Without it (or after any error) the search is the local one, as before.
 The search-only key is public by design (it can only search). To stop the test, delete that line from the head code and publish.
+
+## "Need" searches (2026-12-10)
+
+Ramir typed "cooler memory foam mattress" and got nothing: the index only held names, SKUs, UPCs, sizes and feels. Now:
+
+- **Product records carry the page's words**: `tagline`, `description` and `highlights` (the rail's tagline, paragraph and badges, which the CMS fills from
+  the Price Book; six taglines are the page's own lines built from Price Book / Pocket Catalog facts). SKU records don't, so they don't crowd the results.
+  Products also search their `feels` and `sizes`.
+- **Settings** (`settings.json`): the new fields are searchable, after names and codes; English stop words don't count; words that match nothing are
+  dropped instead of emptying the results (`removeWordsIfNoResults: allOptional`); `tagline` is highlighted, so the search can show it.
+- **Synonyms** (`synonyms.json`, 20 entries): cooler = cooling, hot sleeper → cooling, all-foam → memory foam, coil = hybrid, SHK = Split Head King,
+  TXL = Twin XL and so on. These are our words, not sourced facts: keep them to plain equivalents.
+- **shell.js**: when the words name a type ("mattress", "pillow", "sheets"…) products of that type come first; a product shows its tagline when the search
+  matched it; 20 hits per search instead of 12; no results shows "Browse instead" (the four product types and Find Specs) instead of a dead end.
+
+### Upload (Ramir, in the Algolia dashboard, index `records`)
+
+1. **Records**: Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records).
+2. **Synonyms**: Configuration > Synonyms > Import synonyms > `algolia/synonyms.json`.
+3. **Configuration**, to match `settings.json`:
+   - Searchable attributes, in this order: `name`, `alias`, `sku`, `upc`, `meta`, `tagline`, `highlights`, `feels`, `feel`, `sizes`, `size`, `color`,
+     `category`, `kind`, `title`, `description` (all *unordered* except `sku` and `upc`).
+   - Language: query languages English; Remove stop words on (English); Ignore plurals on.
+   - Query strategies > Remove words if no results: All optional.
+   - Highlighting: attributes to highlight `name`, `sku`, `upc`, `tagline`.
+4. Review and save; Claude then checks the live settings and a set of searches with the read-only Algolia connector.

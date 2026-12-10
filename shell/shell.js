@@ -430,15 +430,32 @@
     // the keys go in the address, as Algolia's own clients send them, so the browser makes one plain request (no preflight)
     var url = "https://" + ALG.appId + "-dsn.algolia.net/1/indexes/" + encodeURIComponent(ALG.index || "mlilyu_3_0") + "/query" +
       "?x-algolia-application-id=" + encodeURIComponent(ALG.appId) + "&x-algolia-api-key=" + encodeURIComponent(ALG.searchKey);
-    return fetch(url, { method: "POST", body: JSON.stringify({ query: q, hitsPerPage: 12 }), signal: algCtl ? algCtl.signal : undefined })
+    // 20 hits (one search either way), so a product that ranks under a run of SKU rows still reaches the Products group
+    return fetch(url, { method: "POST", body: JSON.stringify({ query: q, hitsPerPage: 20 }), signal: algCtl ? algCtl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("Algolia " + r.status); return r.json(); })
-      .then(function (d) { algCache[q] = d.hits || []; return algCache[q]; });
+      .then(function (d) { algCache[q] = kindFirst(d.hits || [], q); return algCache[q]; });
+  }
+  // "Need" searches (2026-12-10, "cooler memory foam mattress"): Algolia ranks a name match above a type match, so "hot sleeper mattress" put the mattress
+  // protectors first. When the words name a product type, records of that type move up; otherwise Algolia's order stands (the sort is stable).
+  var KIND_WORDS = { mattress: "Mattress", mattresses: "Mattress", pillow: "Pillow", pillows: "Pillow", base: "Base", bases: "Base", adjustable: "Base",
+    sheet: "Bedding", sheets: "Bedding", duvet: "Bedding", comforter: "Bedding", topper: "Bedding", bedding: "Bedding", protector: "Protector", protectors: "Protector" };
+  function kindFirst(hits, q) {
+    var kinds = {};
+    q.toLowerCase().split(/[^a-z]+/).forEach(function (w) { if (KIND_WORDS[w]) kinds[KIND_WORDS[w]] = 1; });
+    if (!Object.keys(kinds).length) return hits;
+    return hits.map(function (h, i) { return { h: h, i: i, k: kinds[h.kind] ? 0 : 1 }; })
+      .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.h; });
+  }
+  // the tagline (the Price Book's subtitle) says why a product matched when the words hit it: "Adds 2” cooling foams + ActiveTemp™ PCM"
+  function taglineHit(h) {
+    var t = h._highlightResult && h._highlightResult.tagline;
+    return h.tagline && t && t.matchLevel && t.matchLevel !== "none" ? h.tagline : "";
   }
   function algItem(h) {
     var price = h.msrp != null ? "$" + Number(h.msrp).toLocaleString("en-US") : "";
     if (h.type === "sku") return { kind: "sku", label: h.sku, sub: [h.name, h.feel, h.size, h.color, price].filter(Boolean).join(" · "), href: h.url, icon: "specs", thumb: h.image || "" };
     var count = h.skuCount ? h.skuCount + (h.skuCount === 1 ? " SKU" : " SKUs") : "";
-    return { kind: "product", label: h.name, sub: [h.kind, h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products", thumb: h.image || "" };
+    return { kind: "product", label: h.name, sub: [h.kind, taglineHit(h) || h.meta || h.alias || count].filter(Boolean).join(" · "), href: h.url, icon: "products", thumb: h.image || "" };
   }
   function score(it, q) {
     var l = it.label.toLowerCase(), w = (it.sub + " " + it.words).toLowerCase();
@@ -447,6 +464,9 @@
     if (w.indexOf(q) >= 0) return 1;
     return 0;
   }
+  var BROWSE = [["Mattresses", "mattresses"], ["Pillows", "pillows"], ["Adjustable Bases", "bases"], ["Bedding & Protectors", "bedding"]].map(function (t) {
+    return { kind: "page", label: t[0], sub: "Products", href: "/products?type=" + t[1], icon: "products" };
+  }).concat([{ kind: "page", label: "Find Specs", sub: "SKU, UPC, MSRP and box details", href: "/find-specs", icon: "specs" }]);
   function renderResults() {
     var q = input.value.trim().toLowerCase();
     if (!q) { renderEmpty(); return; }
@@ -471,11 +491,14 @@
         });
       }, 160);
     }
-    var notes = [];
-    if (!prods.length && !skus.length && !pages.length) notes.push('No ' + (fromAlg ? "products, SKUs or pages" : "pages or " + WORDS.many) + ' match “' + esc(input.value.trim()) + "”.");
+    var notes = [], browse = [];
+    if (!prods.length && !skus.length && !pages.length) {
+      notes.push('No ' + (fromAlg ? "products, SKUs or pages" : "pages or " + WORDS.many) + ' match “' + esc(input.value.trim()) + "”.");
+      browse = BROWSE;   // 2026-12-10: never a dead end; the product types and Find Specs to look through instead
+    }
     notes.push(fromAlg ? "Files and PDFs join this search later."   // the "Search by Algolia" credit sits in the modal's footer
       : "Files and PDFs join this search later. For now it finds pages and " + WORDS.many + ".");
-    paint([[fromAlg ? "Products" : WORDS.Many, prods], ["SKUs", skus], ["Pages", pages]], notes, 0);
+    paint([[fromAlg ? "Products" : WORDS.Many, prods], ["SKUs", skus], ["Pages", pages], ["Browse instead", browse]], notes, browse.length ? -1 : 0);
   }
   // a row's picture: the product photo where there is one (cover-cropped square), else the icon in the same square, so names line up
   function art(it) {
