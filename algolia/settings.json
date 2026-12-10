@@ -1,26 +1,13 @@
 {
-  "searchableAttributes": [
-    "unordered(name)",
-    "unordered(alias)",
-    "sku",
-    "upc",
-    "unordered(meta)",
-    "unordered(tagline)",
-    "unordered(highlights)",
-    "unordered(feels)",
-    "unordered(feel)",
-    "unordered(sizes)",
-    "unordered(size)",
-    "unordered(color)",
-    "unordered(category)",
-    "unordered(kind)",
-    "unordered(title)",
-    "unordered(description)"
+  "alternativesAsExact": [
+    "ignorePlurals",
+    "singleWordSynonym"
   ],
-  "attributesForFaceting": [
-    "filterOnly(type)",
-    "filterOnly(category)"
-  ],
+  "attributeForDistinct": null,
+  "attributesForFaceting": null,
+  "attributesToHighlight": null,
+  "attributesToRetrieve": null,
+  "attributesToSnippet": null,
   "customRanking": [
     "asc(typeRank)"
   ],
@@ -28,35 +15,40 @@
     "sku",
     "upc"
   ],
-  "attributesToRetrieve": [
-    "type",
-    "category",
-    "kind",
-    "name",
-    "alias",
-    "meta",
-    "tagline",
-    "feel",
-    "size",
-    "color",
-    "sku",
-    "upc",
-    "msrp",
-    "skuCount",
-    "url",
-    "image"
+  "exactOnSingleWordQuery": "attribute",
+  "highlightPostTag": "</em>",
+  "highlightPreTag": "<em>",
+  "hitsPerPage": 20,
+  "maxValuesPerFacet": 100,
+  "minWordSizefor1Typo": 4,
+  "minWordSizefor2Typos": 8,
+  "numericAttributesToIndex": null,
+  "optionalWords": null,
+  "paginationLimitedTo": 1000,
+  "queryType": "prefixLast",
+  "ranking": [
+    "typo",
+    "geo",
+    "words",
+    "filters",
+    "proximity",
+    "attribute",
+    "exact",
+    "custom"
   ],
-  "attributesToHighlight": [
-    "name",
-    "sku",
-    "upc",
-    "tagline"
+  "removeWordsIfNoResults": "none",
+  "searchableAttributes": [
+    "unordered(name)",
+    "unordered(alias)",
+    "unordered(sku)",
+    "unordered(upc)",
+    "unordered(feel)",
+    "unordered(size)",
+    "unordered(color)",
+    "unordered(category)",
+    "unordered(kind)",
+    "unordered(title)"
   ],
-  "ignorePlurals": true,
-  "queryLanguages": [
-    "en"
-  ],
-  "removeStopWords": true,
-  "removeWordsIfNoResults": "allOptional",
-  "hitsPerPage": 8
+  "separatorsToIndex": "",
+  "unretrievableAttributes": null
 }

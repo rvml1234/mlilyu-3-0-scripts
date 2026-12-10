@@ -36,31 +36,23 @@ The search-only key is public by design (it can only search). To stop the test, 
 
 ## "Need" searches (2026-12-10)
 
-Ramir typed "cooler memory foam mattress" and got nothing: the index only held names, SKUs, UPCs, sizes and feels. Now:
+Ramir typed "cooler memory foam mattress" and got nothing: the index only held names, SKUs, UPCs, sizes and feels. The Algolia dashboard refused every
+settings change (Import Configuration said "Importing Settings failed." with nothing in the API log, twice; the searchable-attribute picker wouldn't take
+`meta`), so the fix needs **no settings change**:
 
-- **Product records carry the page's words**: `tagline`, `description` and `highlights` (the rail's tagline, paragraph and badges, which the CMS fills from
-  the Price Book; six taglines are the page's own lines built from Price Book / Pocket Catalog facts). SKU records don't, so they don't crowd the results.
-  Products also search their `feels` and `sizes`.
-- **Settings** (`settings.json`): the new fields are searchable, after names and codes; English stop words don't count; words that match nothing are
-  dropped instead of emptying the results (`removeWordsIfNoResults: allOptional`); `tagline` is highlighted, so the search can show it.
-- **Synonyms** (`synonyms.json`, 20 entries): cooler = cooling, hot sleeper → cooling, all-foam → memory foam, coil = hybrid, SHK = Split Head King,
-  TXL = Twin XL and so on. These are our words, not sourced facts: keep them to plain equivalents.
-- **shell.js**: when the words name a type ("mattress", "pillow", "sheets"…) products of that type come first; a product shows its tagline when the search
-  matched it; 20 hits per search instead of 12; no results shows "Browse instead" (the four product types and Find Specs) instead of a dead end.
+- **Product records put their words in fields the index already searches.** `title` = tagline | build line | badges | description (the page rail's
+  text, which the CMS fills from the Price Book; six taglines are the page's own lines built from Price Book / Pocket Catalog facts). `feel` and `size` =
+  the product's feels and sizes. SKU records are unchanged.
+- **shell.js sends the search options with each query**: `removeWordsIfNoResults: allOptional` (words that match nothing are dropped instead of emptying
+  the results), English stop words and plurals, and highlighting on `title`, so a product shows its tagline when the search matched it.
+- **Synonyms** (`synonyms.json`, 20 entries, live since 12-10 20:31): cooler = cooling, hot sleeper → cooling, all-foam → memory foam, coil = hybrid,
+  SHK = Split Head King, TXL = Twin XL and so on. These are our words, not sourced facts: keep them to plain equivalents.
+- **shell.js also**: when the words name a type ("mattress", "pillow", "sheets"…) products of that type come first; 20 hits per search; no results shows
+  "Browse instead" (the four product types and Find Specs).
+- `settings.json` is now the index's live settings as exported, for reference; the script doesn't change them.
 
 ### Upload (Ramir, in the Algolia dashboard, index `records`)
 
-1. **Back up first**: Manage index > Export Configuration, tick Settings, Synonyms and Rules, download. Importing settings replaces all of them, so this
-   file is the way back.
-2. **Settings + synonyms**: Manage index > Import Configuration > `algolia/import-config.json`, tick **Settings** and **Synonyms**, type `IMPORT`, confirm.
-3. **Records**: Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records). Records aren't part of the configuration.
-4. Claude then checks the live settings, synonyms and a set of searches with the read-only Algolia connector.
-
-The first `import-config.json` (settings + synonyms only) gave "Importing Settings failed." with nothing in the API log; it now copies the shape of the
-dashboard's own export (every exported settings key, `"rules": []`). If it still fails, import `import-config-min.json` (only keys the export has), then set
-query language English, remove stop words (English) and ignore plurals (English) by hand.
-
-If neither import works, set it all by hand: import `algolia/synonyms.json` under Configuration > Synonyms, and set the Configuration to match
-`settings.json` (searchable attributes in this order: `name`, `alias`, `sku`, `upc`, `meta`, `tagline`, `highlights`, `feels`, `feel`, `sizes`, `size`,
-`color`, `category`, `kind`, `title`, `description`, all unordered except `sku` and `upc`; query language English; remove stop words; ignore plurals;
-remove words if no results: All optional; highlight `name`, `sku`, `upc`, `tagline`).
+1. Manage index > Clear, then Add records > Upload file > `algolia/records.json` (219 records).
+2. Synonyms are already in (re-import `synonyms.json` only if `SYNONYMS` changes in the script).
+3. Push the scripts repo; repoint the shell.js pins in Webflow and publish (the per-query options and the tagline line are in shell.js).

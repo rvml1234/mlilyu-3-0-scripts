@@ -431,7 +431,11 @@
     var url = "https://" + ALG.appId + "-dsn.algolia.net/1/indexes/" + encodeURIComponent(ALG.index || "mlilyu_3_0") + "/query" +
       "?x-algolia-application-id=" + encodeURIComponent(ALG.appId) + "&x-algolia-api-key=" + encodeURIComponent(ALG.searchKey);
     // 20 hits (one search either way), so a product that ranks under a run of SKU rows still reaches the Products group
-    return fetch(url, { method: "POST", body: JSON.stringify({ query: q, hitsPerPage: 20 }), signal: algCtl ? algCtl.signal : undefined })
+    // the "need" search options go with each query (2026-12-10: the dashboard refused every settings change): words that match nothing are dropped instead
+    // of emptying the results, English stop words and plurals don't count, and highlighting covers title so taglineHit can tell what matched
+    var opts = { query: q, hitsPerPage: 20, removeWordsIfNoResults: "allOptional", queryLanguages: ["en"], removeStopWords: ["en"], ignorePlurals: ["en"],
+      attributesToHighlight: ["name", "sku", "upc", "title"], highlightPreTag: "<em>", highlightPostTag: "</em>" };
+    return fetch(url, { method: "POST", body: JSON.stringify(opts), signal: algCtl ? algCtl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("Algolia " + r.status); return r.json(); })
       .then(function (d) { algCache[q] = kindFirst(d.hits || [], q); return algCache[q]; });
   }
@@ -446,10 +450,11 @@
     return hits.map(function (h, i) { return { h: h, i: i, k: kinds[h.kind] ? 0 : 1 }; })
       .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.h; });
   }
-  // the tagline (the Price Book's subtitle) says why a product matched when the words hit it: "Adds 2” cooling foams + ActiveTemp™ PCM"
+  // the tagline (the Price Book's subtitle) says why a product matched when the words hit it: "Adds 2” cooling foams + ActiveTemp™ PCM". A product record's
+  // title starts with its tagline ("tagline | build | badges | description", tools/build-algolia-records.py), so a highlight in that first part means it matched.
   function taglineHit(h) {
-    var t = h._highlightResult && h._highlightResult.tagline;
-    return h.tagline && t && t.matchLevel && t.matchLevel !== "none" ? h.tagline : "";
+    var t = h.type === "product" && h.tagline && h._highlightResult && h._highlightResult.title;
+    return t && typeof t.value === "string" && t.value.split(" | ")[0].indexOf("<em>") >= 0 ? h.tagline : "";
   }
   function algItem(h) {
     var price = h.msrp != null ? "$" + Number(h.msrp).toLocaleString("en-US") : "";

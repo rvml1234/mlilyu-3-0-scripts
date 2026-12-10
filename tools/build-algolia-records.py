@@ -68,8 +68,8 @@ SYNONYMS = [
     {"objectID": "contour", "type": "synonym", "synonyms": ["contour", "contoured", "ergonomic"]},
 ]
 
-# the index's settings as the dashboard exported them on 2026-12-10 (Manage index > Export Configuration), the base of import-config.json
-IMPORT_BASE = json.loads(r'''{"alternativesAsExact": ["ignorePlurals", "singleWordSynonym"], "attributeForDistinct": null, "attributesForFaceting": null, "attributesToHighlight": null, "attributesToRetrieve": null, "attributesToSnippet": null, "customRanking": ["asc(typeRank)"], "disableTypoToleranceOnAttributes": ["sku", "upc"], "exactOnSingleWordQuery": "attribute", "highlightPostTag": "</em>", "highlightPreTag": "<em>", "hitsPerPage": 20, "maxValuesPerFacet": 100, "minWordSizefor1Typo": 4, "minWordSizefor2Typos": 8, "numericAttributesToIndex": null, "optionalWords": null, "paginationLimitedTo": 1000, "queryType": "prefixLast", "ranking": ["typo", "geo", "words", "filters", "proximity", "attribute", "exact", "custom"], "removeWordsIfNoResults": "none", "searchableAttributes": ["unordered(name)", "unordered(alias)", "unordered(sku)", "unordered(upc)", "unordered(feel)", "unordered(size)", "unordered(color)", "unordered(category)", "unordered(kind)", "unordered(title)"], "separatorsToIndex": "", "unretrievableAttributes": null}''')
+# the index's live settings as the dashboard exported them on 2026-12-10 (Manage index > Export Configuration)
+LIVE_SETTINGS = json.loads(r'''{"alternativesAsExact": ["ignorePlurals", "singleWordSynonym"], "attributeForDistinct": null, "attributesForFaceting": null, "attributesToHighlight": null, "attributesToRetrieve": null, "attributesToSnippet": null, "customRanking": ["asc(typeRank)"], "disableTypoToleranceOnAttributes": ["sku", "upc"], "exactOnSingleWordQuery": "attribute", "highlightPostTag": "</em>", "highlightPreTag": "<em>", "hitsPerPage": 20, "maxValuesPerFacet": 100, "minWordSizefor1Typo": 4, "minWordSizefor2Typos": 8, "numericAttributesToIndex": null, "optionalWords": null, "paginationLimitedTo": 1000, "queryType": "prefixLast", "ranking": ["typo", "geo", "words", "filters", "proximity", "attribute", "exact", "custom"], "removeWordsIfNoResults": "none", "searchableAttributes": ["unordered(name)", "unordered(alias)", "unordered(sku)", "unordered(upc)", "unordered(feel)", "unordered(size)", "unordered(color)", "unordered(category)", "unordered(kind)", "unordered(title)"], "separatorsToIndex": "", "unretrievableAttributes": null}''')
 
 SIZE_ORDER = ["Twin", "Twin XL", "Full", "Queen", "King", "Cal King", "Split Head King", "Split King", "Split Cal King", "Standard", "Queen pillow", "King pillow"]
 
@@ -192,9 +192,15 @@ def main():
     for p in products.values():
         label, one, _ = TABS[p["tab"]]
         sizes = sorted(p["sizes"], key=lambda s: SIZE_ORDER.index(s) if s in SIZE_ORDER else 99)
+        t = text_of.get(p["url"], {"tagline": "", "description": "", "highlights": []})
+        # 2026-12-10: the dashboard wouldn't take new searchable attributes (imports failed, the picker refused "meta"), so a product's words go in fields the
+        # index already searches: `title` = tagline | build line | badges | description (the tagline first: shell.js shows it when its part is highlighted),
+        # `feel` / `size` = the product's feels and sizes. SKU records keep their own title, feel and size.
+        title = " | ".join(x for x in [t["tagline"], p["meta"], " · ".join(t["highlights"]), t["description"]] if x)
         records.append({"objectID": "product-" + p["tab"] + "-" + p["slug"], "type": "product", "typeRank": 0, "category": label, "kind": one,
                         "name": p["name"], "alias": p.get("alias", ""), "meta": p["meta"], "feels": p["feels"], "sizes": sizes, "skuCount": len(p["skus"]),
-                        "url": p["url"], "image": thumb_of(p), **text_of.get(p["url"], {"tagline": "", "description": "", "highlights": []})})
+                        "feel": " · ".join(p["feels"]), "size": " · ".join(sizes), "title": title,
+                        "url": p["url"], "image": thumb_of(p), "tagline": t["tagline"]})
     for r in skus:
         p = products[r["key"]]
         label, one, _ = TABS[r["tab"]]
@@ -205,22 +211,9 @@ def main():
     ids = [r["objectID"] for r in records]
     assert len(ids) == len(set(ids)), "duplicate objectIDs"
 
-    # 2026-12-10 "need" searches: names and codes still rank first (attribute order), then the build line, tagline and badges, then the description; words
-    # that match nothing are dropped instead of emptying the results (removeWordsIfNoResults), and English stop words ("for", "a") don't count.
-    settings = {
-        "searchableAttributes": ["unordered(name)", "unordered(alias)", "sku", "upc", "unordered(meta)", "unordered(tagline)", "unordered(highlights)",
-                                 "unordered(feels)", "unordered(feel)", "unordered(sizes)", "unordered(size)", "unordered(color)", "unordered(category)", "unordered(kind)", "unordered(title)", "unordered(description)"],
-        "attributesForFaceting": ["filterOnly(type)", "filterOnly(category)"],
-        "customRanking": ["asc(typeRank)"],
-        "disableTypoToleranceOnAttributes": ["sku", "upc"],
-        "attributesToRetrieve": ["type", "category", "kind", "name", "alias", "meta", "tagline", "feel", "size", "color", "sku", "upc", "msrp", "skuCount", "url", "image"],
-        "attributesToHighlight": ["name", "sku", "upc", "tagline"],   # shell.js shows the tagline when a search word matched it
-        "ignorePlurals": True,
-        "queryLanguages": ["en"],
-        "removeStopWords": True,
-        "removeWordsIfNoResults": "allOptional",
-        "hitsPerPage": 8,
-    }
+    # the index's settings as they are live (exported 2026-12-10; set in the dashboard, not by this script). The "need" search options travel with each
+    # query from shell.js instead (removeWordsIfNoResults, stop words, plurals, highlighting), because the dashboard refused every settings change.
+    settings = LIVE_SETTINGS
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "records.json"), "w") as f:
         json.dump(records, f, ensure_ascii=False, indent=1)
@@ -228,18 +221,6 @@ def main():
         json.dump(settings, f, ensure_ascii=False, indent=2)
     with open(os.path.join(OUT, "synonyms.json"), "w") as f:
         json.dump(SYNONYMS, f, ensure_ascii=False, indent=1)
-    # one file for the dashboard's Manage index > Import Configuration. The first try ({settings, synonyms} only) gave "Importing Settings failed." with
-    # nothing in the API log, so the dashboard checks the file itself: this one copies the shape of its own export (settings with every key it exports,
-    # "rules": [], "synonyms"), the index's exported values as the base (IMPORT_BASE, 2026-12-10) and only our changes on top.
-    imp = dict(IMPORT_BASE)
-    imp.update({k: settings[k] for k in ("searchableAttributes", "attributesToHighlight", "removeWordsIfNoResults")})
-    imp.update({"ignorePlurals": ["en"], "removeStopWords": ["en"], "queryLanguages": ["en"]})
-    with open(os.path.join(OUT, "import-config.json"), "w") as f:
-        json.dump({"settings": imp, "rules": [], "synonyms": SYNONYMS}, f, ensure_ascii=False, indent=1)
-    # fallback if the dashboard refuses keys its export doesn't have (ignorePlurals, removeStopWords, queryLanguages): set those three by hand
-    minimal = {k: v for k, v in imp.items() if k in IMPORT_BASE}
-    with open(os.path.join(OUT, "import-config-min.json"), "w") as f:
-        json.dump({"settings": minimal, "rules": [], "synonyms": SYNONYMS}, f, ensure_ascii=False, indent=1)
     # the top-bar search's thumbnails before typing and in Recent (2026-12-02): each product page's picture, by its path
     thumbs = {r["url"]: r["image"] for r in records if r["type"] == "product" and r.get("image") and not r["url"].startswith("/find-specs")}
     for section, keys in (("/products/bases/", ("ms100", "ms200", "ms300", "ms600", "powercool-base", "value-base", "folding-base")),):   # fallback for a base page the records missed
