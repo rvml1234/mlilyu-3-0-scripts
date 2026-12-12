@@ -102,3 +102,5 @@ The prototype has earlier designs for some of these. Brand (#/brand: the PDF's 4
 
 
 **Account-menu placeholder pages (2026-12-12, Ramir: "Placeholder pages"; LIVE on webflow.io):** /whats-new (6b1da0fc41814165a8ec0050), /help (6b1da0fdba700721d7676719), /fr (6b1da0fd0e9881b45bdbfb12, copy in French, section lang="fr") and /sign-out (6b1da0fed48a357c63220050), duplicated from /training: Designer page-soon section (h1, one line, Products + Find Specs buttons); head/footer code copied by hand from /training (duplicating a page does not copy page custom code): shell.js @90a4b7b, shell.css @770dc01, panel-edge CSS. The account menu and phone drawer links no longer 404.
+
+**Home "View toolkit for this sale" (2026-12-12, Ramir: "Campaigns page"; LIVE on webflow.io):** the `.lib-sale__more` link (was href #) goes to the Campaigns page, as in Twin since 12-04. With "All campaigns" (same day) no link on Home goes nowhere.
