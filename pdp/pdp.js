@@ -717,4 +717,18 @@
     var name = $(".pairs__name", a);
     if (name) a.setAttribute("aria-label", text(name) + " (opens mlilyusa.com in a new tab)");
   });
+
+  /* 10 Preload the drawers and dialogs (2026-12-12, phone audit) ------------------------------------------------------------------------ */
+  // The drawers and dialogs are native Modals: a tap opens them at once, but their behaviour files load on the first hover or focus. A phone has no hover, so the
+  // first tap opened a drawer before its file arrived (the size drawer showed the sleeper photo at its full 416 x 1100 size until size-drawer.js placed it). Once the
+  // page has loaded and is idle, fetch the files this page uses, so they are ready before the first tap. Each loader runs once; a failed load retries on use.
+  function preload() {
+    if ($("dialog[data-specs]") || $("dialog[data-compare]")) loadDialogs().then(null, function () { dialogs = null; });
+    if (strip && lightboxEl) loadLightbox().then(null, function () { lightbox = null; });
+    if (layerLists && $("dialog[data-ldr]")) loadDrawer().then(null, function () { drawer = null; });
+    if (firmOpeners.length) loadFeelDrawer().then(null, function () { feelDrawer = null; });
+    if (sizeBox) loadSizeDrawer().then(null, function () { sizeDrawer = null; });
+  }
+  function whenIdle() { if (window.requestIdleCallback) requestIdleCallback(preload, { timeout: 2500 }); else setTimeout(preload, 600); }
+  if (document.readyState === "complete") whenIdle(); else window.addEventListener("load", whenIdle, { once: true });
 })();

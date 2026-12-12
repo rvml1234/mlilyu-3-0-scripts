@@ -146,6 +146,7 @@
     if (!dlg.open) return;
     if (first) dlg.classList.add("is-still");
     draw();
+    if ($("[data-sdr-stage]").clientWidth > 0) $("[data-sdr-stage]").classList.add("is-drawn");   // pdp.css keeps the canvas pieces hidden until now (a phone could open the drawer before this file arrived)
     if (first) requestAnimationFrame(function () { requestAnimationFrame(function () { dlg.classList.remove("is-still"); }); });
   }
   function go(i) {

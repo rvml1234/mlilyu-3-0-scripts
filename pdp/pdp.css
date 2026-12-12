@@ -242,6 +242,8 @@
 .drawer__icon[aria-disabled="true"] { opacity: .35; cursor: default; background-color: transparent; }
 .drawer__icon:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .drawer__title:focus { outline: none; }
+/* (2026-12-12, phone audit) the size canvas's pieces wait for size-drawer.js to place them: before it, the sleeper photo showed at its full 416 x 1100 size */
+.size-drawer__stage:not(.is-drawn) > * { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .drawer[open] { animation: drawer-fade .15s ease; }
   .drawer.is-closing { animation: drawer-fade-out .12s ease forwards; }
@@ -257,3 +259,6 @@
 [data-base-compare] .is-current { background: color-mix(in srgb, var(--_theme---text) 4%, transparent); padding-left: 10px; }
 [data-base-compare] .compare__cell.is-current, [data-base-compare] .compare__head.is-current { color: var(--_theme---text); }
 [data-base-compare] .feels__here { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--_theme---text-read); }
+
+/* Footer cards with none to show (2026-12-12, phone audit): the bedding pages have no download cards yet, so the heading stood alone over nothing */
+.downloads__header:has(+ .w-dyn-list > .w-dyn-empty) { display: none; }
