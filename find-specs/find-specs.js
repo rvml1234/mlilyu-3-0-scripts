@@ -294,7 +294,6 @@
       else if (k === "size") add("Size", function (r) { return r.size || "One size"; });
       else add(c.label, function (r) { return r[k]; });
     });
-    add("Notes", function (r) { return r.notes.join(" "); });
     return [head].concat(rows.map(function (r) { return get.map(function (g) { var v = g(r); return v == null ? "" : String(v); }); }));
   }
   function tsv(t) { return t.map(function (row) { return row.map(function (v) { return v.replace(/[\t\r\n]+/g, " "); }).join("\t"); }).join("\n"); }
