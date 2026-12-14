@@ -245,3 +245,6 @@ html.sh-iconrail.theme-light { --sh-iconrail-ring: rgba(0, 0, 0, .05); --sh-icon
 @media (min-width: 1300px) {
   html.sh-iconrail { --sh-search-x: calc(var(--sh-rail-c) + 248px); }
 }
+
+/* Home, Ecommerce Guide banner: light text on a dark panel in both themes (Designer can't hold font smoothing) */
+.lib-guide { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
