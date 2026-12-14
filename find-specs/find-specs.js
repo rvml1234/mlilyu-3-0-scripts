@@ -209,6 +209,8 @@
   /* ------------------------------------------------------------------ details panel */
   function setD(key, v) { all('[data-d="' + key + '"]', drawer).forEach(function (el) { el.textContent = v == null ? "" : v; }); }
   function setRow(key, v) { var row = drawer.querySelector('[data-d-row="' + key + '"]'), on = v !== "" && v != null; if (row) row.hidden = !on; setD(key, on ? v : ""); }
+  // MSRP is the Price Book's; the 11.5″ PowerCool SKUs (mattresses with no product page) are only in the ecommerce guide
+  function msrpSource(r) { return r.msrp == null ? "" : isMattress() && !r.product ? "List Price in the ecommerce guide" : MSRP_SOURCE; }
   function fillDrawer(r) {
     var m = isMattress(), title = r.name + (m && r.feel ? " " + r.feel : ""), img = drawer.querySelector("[data-d-image]"), link = drawer.querySelector("[data-d-link]");
     setD("category", panel().label); setD("title", title); setD("sub", [r.size || "One size", r.color].filter(Boolean).join(" · "));
@@ -223,7 +225,7 @@
     setRow("construction", m ? r.construction : ""); setRow("layers", m ? r.layers : ""); setRow("coil", m ? r.coil : ""); setRow("cover", m ? r.cover : "");
     setRow("top", m ? [r.top, r.topMaterial].filter(Boolean).join(", ") : "");
     setRow("color", r.color); setRow("pieces", r.pieces); setRow("includes", (r.includes || []).join(", ")); setRow("closure", r.closure); setRow("water", r.water); setRow("origin", r.origin); setRow("warranty", r.warranty);
-    drawer.querySelector('[data-d-section="price"] .specs-drawer__fine').textContent = m && r.product ? MSRP_SOURCE : "List Price in the ecommerce guide";
+    drawer.querySelector('[data-d-section="price"] .specs-drawer__fine').textContent = msrpSource(r);
     setD("listing-title", r.title); setD("description", r.description); setRow("keywords", r.keywords);
     drawer.querySelector('[data-d="listing-title"]').hidden = !r.title;
     drawer.querySelector('[data-d="description"]').hidden = !r.description;
@@ -259,7 +261,7 @@
     if (build) out.push("Build " + build);
     if (r.origin) out.push("Made in " + r.origin);
     if (r.warranty) out.push("Warranty " + r.warranty);
-    out.push("Source: " + SOURCE + "; MSRP: " + MSRP_SOURCE);
+    out.push("Source: " + SOURCE + (r.msrp == null ? "" : "; MSRP: " + msrpSource(r)));
     return out.join("\n");
   }
   function listingText(r) { return [r.title, (r.bullets || []).map(function (b) { return "- " + b; }).join("\n"), r.description].filter(Boolean).join("\n\n"); }
