@@ -12,10 +12,10 @@
 
 /* Find Specs: the feel chips, one feel at a time */
 .spec-dialog__feel { height: 36px; margin: 0; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--_theme---text) 15%, transparent); border-radius: 4px; background: none;
-  font: inherit; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--_theme---text-read); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+  font: inherit; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--_theme---text-read); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
 .spec-dialog__feel:hover { border-color: color-mix(in srgb, var(--_theme---text) 40%, transparent); color: var(--_theme---text); }
 .spec-dialog__feel[aria-pressed="true"] { border-color: var(--_theme---text); background: var(--_theme---text); color: var(--_theme---page); }
-.spec-dialog__check { display: inline-block; margin-left: 8px; padding: 1px 6px; background: color-mix(in srgb, #fbb042 24%, var(--_theme---page)); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--_theme---text); }
+.spec-dialog__check { display: inline-block; margin-left: 8px; padding: 1px 6px; background: color-mix(in srgb, #fbb042 24%, var(--_theme---page)); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--_theme---text); }
 .spec-dialog__slot.is-size { display: flex; align-items: center; }
 .spec-dialog__value.is-none { color: var(--_theme---text-muted, #a1a1a2); }
 .spec-dialog__icon.is-done { color: var(--_theme---link, #a2c2fa); }
@@ -29,17 +29,17 @@
 }
 
 /* Compare: the picker and the side by side table */
-.compare-dialog__current { color: var(--_theme---text); font-weight: 600; }
+.compare-dialog__current { color: var(--_theme---text); font-weight: 500; }
 .compare-dialog__vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .compare-dialog__select { appearance: none; -webkit-appearance: none; height: 40px; min-width: 176px; margin: 0; padding: 0 36px 0 12px; border: 1px solid color-mix(in srgb, var(--_theme---text) 40%, transparent);
-  border-radius: 4px; background: var(--_theme---page); color: var(--_theme---text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  border-radius: 4px; background: var(--_theme---page); color: var(--_theme---text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
 .compare-dialog__select:hover { border-color: color-mix(in srgb, var(--_theme---text) 65%, transparent); }
 .compare-dialog__select option { background: var(--_theme---surface, #212021); color: var(--_theme---text); }
 .compare-dialog__chev { position: absolute; right: 12px; pointer-events: none; color: var(--_theme---text-read); }
 .compare-dialog__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .compare-dialog__grid :is(th, td) { padding: 12px 12px 12px 0; border-top: 1px solid var(--_theme---line); text-align: left; vertical-align: top; }
 .compare-dialog__grid td { font-size: 15px; line-height: 1.5; color: var(--_theme---text-read); }
-.compare-dialog__grid thead th { padding-top: 0; border-top: 0; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--_theme---text); }
+.compare-dialog__grid thead th { padding-top: 0; border-top: 0; font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--_theme---text); }
 .compare-dialog__grid thead th:first-child, .compare-dialog__grid tbody th { width: 96px; }
 .compare-dialog__grid tbody th { font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--_theme---text-read); }
 .compare-dialog__grid tr.is-different td { color: var(--_theme---text); }

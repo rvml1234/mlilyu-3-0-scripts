@@ -80,7 +80,7 @@
 /* Common questions: paragraphs and links inside the Rich Text answers */
 .faq__a p { margin: 0; }
 .faq__a p + p { margin-top: 12px; }
-.faq__a a { color: var(--_theme---link, #a2c2fa); font-weight: 600; text-decoration: underline; text-decoration-color: var(--_theme---link-underline, rgba(162, 194, 250, .4)); }
+.faq__a a { color: var(--_theme---link, #a4c8e1); font-weight: 500; text-decoration: underline; text-decoration-color: var(--_theme---link-underline, rgba(164, 200, 225, .4)); }
 .faq__a a:hover { text-decoration-color: currentColor; }
 
 /* Pairs with: the arrow only on cards that leave MLILY U */

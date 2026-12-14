@@ -101,7 +101,7 @@
 .specs-wrap:focus-visible { outline-offset: -2px; }
 
 /* Table */
-.specs-count b { font-weight: 600; color: var(--_theme---text); }
+.specs-count b { font-weight: 500; color: var(--_theme---text); }
 .specs-sort.is-sorted { color: var(--_theme---text); }
 .specs-sort.is-sorted .specs-sort__icon, .specs-sort:hover .specs-sort__icon { opacity: 1; }
 .specs-th.is-on { display: block; }
