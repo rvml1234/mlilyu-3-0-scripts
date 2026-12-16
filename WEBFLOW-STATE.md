@@ -154,3 +154,4 @@ Ramir: "Yes, move it". Sales has a new Option field **Sale type** (Consumer / Re
 - Bound: card title = Name, photo + alt = Photo + Photo description, dates line = Dates shown, card data-lib-start/end + bar data-lib-start/end = Start/End date, timer data-countdown = End date, bar name = Short name, each offer line = amount (lib-retail__off) + products (new class lib-retail__what); lib-retail__item is now flex with a 0.3em gap.
 - home.js: data-countdown accepts a CMS date and counts to the next midnight after the end date (still accepts ms); the hero line hides when there is no retailer item.
 To change the offer: edit the Retailer sale item in Sales. Only one Retailer item should be live at a time (the list shows the earliest start date).
+- Done after the push: Home footer pins home.js @2da747d; countdown on staging reads 47 d 05 h 58 m at Dec 15 18:01 (ends Feb 1 00:00), checked dark 867 px + light 375 px.
