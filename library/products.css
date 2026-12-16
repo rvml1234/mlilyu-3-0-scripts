@@ -1,0 +1,86 @@
+/* MLILY U 3.0 Products index (/products): the page CSS that Designer cannot hold. Moved out of the page head 2026-12-15 so the page code stays short;
+   loaded from the page head after shell.css. */
+/* /library/products (2026-12-05, port of :5250 #/products): what Designer can't hold. Layout, type, colours, the search/sort icons and the tick live on the products-index / pidx-* / product-card classes. */
+/* Radio filter (Ramir 12-05: "let's go with the radio filter"): the chosen ring turns accent with an 8 px dot; the chosen name is the text colour. */
+.pidx-radio__opt:has(.pidx-radio__input:checked){color:var(--_theme---text)}
+.pidx-radio__dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--_theme---accent);transform:scale(0);transition:transform .15s}
+.pidx-radio__opt:hover .pidx-radio__dot{border-color:var(--_theme---text)}
+.pidx-radio__input:checked+.pidx-radio__dot{border-color:var(--_theme---accent)}
+.pidx-radio__input:checked+.pidx-radio__dot::after{transform:scale(1)}
+.pidx-radio__opt:has(.pidx-radio__input:focus-visible){outline:2px solid var(--_theme---accent);outline-offset:4px;border-radius:4px}
+.pidx-radio__input:focus-visible,.pidx-check__input:focus-visible{outline:none}
+.products-index__results>.products-index__section{margin-top:40px}
+@media (max-width:991px){.products-index__results>.products-index__section{margin-top:32px}}
+.products-index__section[hidden],.w-dyn-item[hidden],.pidx-check[hidden],.pidx-facet[hidden],.pidx-clear[hidden],.pidx-empty[hidden]{display:none}
+.products-index__link:hover{text-underline-offset:3px}
+.product-card__height::after{content:"\201D\00a0"}
+/* a mattress without a 5:4 banner (PowerCool Pro keeps its original 4:1) shows its 4:1 banner instead */
+.product-card__img.w-dyn-bind-empty{display:none}
+.product-card__img.w-dyn-bind-empty+.product-card__img--wide:not(.w-dyn-bind-empty){display:block}
+.product-card:hover .product-card__img{transform:scale(1.03)}
+.products-index__link:focus-visible,.product-card:focus-visible{outline:2px solid var(--_theme---accent);outline-offset:2px;border-radius:4px}
+.products-index h1:focus{outline:none}
+/* DEEPER INDEX (2026-12-05, port of :5250 "DEEPER" + "LEFT-RAIL FILTERS"; not reviewed). Webflow drops `hidden` on publish, so until the script has run
+   (.pidx-ready) the empty state, the bar's Clear filters and the one-Type groups stay out of sight. */
+[data-pidx-root]:not(.pidx-ready) .pidx-empty,[data-pidx-root]:not(.pidx-ready) [data-pidx-clear="bar"],[data-pidx-root]:not(.pidx-ready) .pidx-facet[data-only]{display:none}
+.pidx-facet:not(.is-open) .pidx-check[data-extra]:not(:has(.pidx-check__input:checked)){display:none}
+.pidx-search__input::placeholder{color:var(--_theme---text-muted);opacity:1}
+.pidx-search__input:hover{border-color:var(--_theme---text-read)}
+.pidx-search__input:focus{outline:none;border-color:var(--_theme---accent);box-shadow:0 0 0 1px var(--_theme---accent)}
+.pidx-search__input::-webkit-search-cancel-button{cursor:pointer}
+.pidx-check:hover,.pidx-check:has(.pidx-check__input:checked){color:var(--_theme---text)}
+.pidx-check:hover .pidx-check__box{border-color:var(--_theme---text)}
+.pidx-check__input:checked+.pidx-check__box{border-color:var(--_theme---accent);background-color:var(--_theme---accent)}
+/* the tick itself is pidx-check__box ::after in Designer; light theme turns it white, checking draws it */
+.theme-light .pidx-check__box::after{border-color:#fff}
+.pidx-check__input:checked+.pidx-check__box::after{transform:rotate(45deg) scale(1)}
+.pidx-check.is-off{opacity:.45;cursor:default}
+.pidx-check.is-off .pidx-check__input{cursor:default}
+.pidx-check.is-off:hover{color:var(--_theme---text-read)}
+.pidx-check.is-off:hover .pidx-check__box{border-color:var(--_theme---text-muted)}
+.pidx-check:has(.pidx-check__input:focus-visible){outline:2px solid var(--_theme---accent);outline-offset:2px;border-radius:4px}
+.pidx-more:hover{text-decoration:underline;text-underline-offset:3px}
+.pidx-more:focus-visible,.pidx-filters-toggle:focus-visible,.pidx-clear:focus-visible,.pidx-view__btn:focus-visible,.pidx-sort__select:focus-visible{outline:2px solid var(--_theme---accent);outline-offset:2px;border-radius:4px}
+.pidx-clear:hover{background-color:color-mix(in srgb,var(--_theme---text) 8%,transparent)}
+.pidx-view__btn:hover{color:var(--_theme---text)}
+.pidx-view__btn[aria-pressed="true"]{background-color:var(--_theme---card);color:var(--_theme---text)}
+.pidx-sort__select{-webkit-appearance:none;appearance:none}
+.pidx-sort__select option{color:#101820;background:#fff}
+@media (max-width:991px){
+.pidx-filters-toggle[aria-expanded="true"]{background-color:var(--_theme---card)}
+[data-pidx-root]:not(.pidx-facets-open) .pidx-facets{display:none}
+}
+/* List view: the same cards in rows (picture, name + card line, then that type's own CMS facts), one header row per section. */
+[data-pidx="mattresses"],[data-pidx="pillows"]{--pidx-cols:3}
+[data-pidx="bases"],[data-pidx="bedding"]{--pidx-cols:2}
+.products-index--list .products-index__cols,.products-index--list .product-card{display:grid;grid-template-columns:112px minmax(0,1.6fr) repeat(var(--pidx-cols,2),minmax(0,1fr));align-items:center;column-gap:24px}
+.products-index--list .products-index__grid{display:block}
+.products-index--list .product-card{padding:14px 0;border-bottom:1px solid var(--_theme---divider)}
+.products-index--list .product-card__media{margin:0;border-radius:6px}
+.products-index--list .product-card:hover .product-card__img{transform:none}
+.products-index--list .product-card:hover .product-card__name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.products-index--list .product-card__name{font-size:16px}
+.products-index--list .product-card__facts{display:contents}
+[data-fact="height"] .product-card__fact-v:not(.is-none)::after{content:"\201D"}
+@media (max-width:767px){
+.products-index--list .products-index__cols{display:none}
+.products-index--list .product-card{grid-template-columns:96px minmax(0,1fr);align-items:start;column-gap:14px}
+.products-index--list .product-card__main{grid-column:2}
+.products-index--list .product-card__media{grid-row:1/span 2}
+.products-index--list .product-card__facts{display:flex;flex-wrap:wrap;gap:2px 12px;grid-column:2;margin-top:6px}
+.products-index--list .product-card__fact{display:flex;gap:4px;font-size:13px;line-height:18px}
+.products-index--list .product-card__fact-label{position:static;width:auto;height:auto;overflow:visible;clip:auto;color:var(--_theme---text-muted)}
+}
+@media (prefers-reduced-motion:reduce){.product-card__img,.pidx-radio__dot,.pidx-radio__dot::after,.pidx-check__box,.pidx-check__box::after{transition:none}.product-card:hover .product-card__img{transform:none}}
+/* Panel edge: the same ring + two faint lifts and sticky rounded cap as the dashboard (/home). Desktop only (992 px+). */
+:root{--pnl-ring:rgba(255,255,255,.06);--pnl-lift:rgba(0,0,0,.2)}
+.theme-light{--pnl-ring:rgba(0,0,0,.05);--pnl-lift:rgba(19,19,22,.04)}
+@media (min-width:992px){
+.library__panel{box-shadow:0 0 0 1px var(--pnl-ring),0 1px 2px var(--pnl-lift),0 2px 8px var(--pnl-lift)}
+main.library::before{content:"";display:block;position:sticky;top:64px;z-index:4;height:8px;margin:0 2px -8px 238px;pointer-events:none;transition:margin-left .2s cubic-bezier(.215,.61,.355,1);background-repeat:no-repeat;
+background-image:radial-gradient(circle at 100% 100%,transparent 7.5px,var(--pnl-ring) 8.5px,var(--pnl-ring) 8.75px,transparent 9.5px),radial-gradient(circle at 100% 100%,transparent 7.5px,var(--_theme---frame) 8.5px),linear-gradient(var(--_theme---frame),transparent),radial-gradient(circle at 0 100%,transparent 7.5px,var(--pnl-ring) 8.5px,var(--pnl-ring) 8.75px,transparent 9.5px),radial-gradient(circle at 0 100%,transparent 7.5px,var(--_theme---frame) 8.5px),linear-gradient(var(--_theme---frame),transparent);
+background-size:9px 9px,9px 9px,9px 8px,9px 9px,9px 9px,9px 8px;
+background-position:9px -1px,9px -1px,0 0,calc(100% - 9px) -1px,calc(100% - 9px) -1px,100% 0}
+html[data-rail="compact"] main.library::before,html[data-rail="overlay"] main.library::before{margin-left:54px}
+}
+@media (prefers-reduced-motion:reduce){main.library::before{transition:none}}
