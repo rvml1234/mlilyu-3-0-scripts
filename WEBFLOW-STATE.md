@@ -175,3 +175,8 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 
 ## 2026-12-16 · Taller toolkit cards (Designer only)
 - `lib-sale-card` height 232 → 272 px (main). `lib-sale__img` width 267 px → clamp(267px, calc(40vw - 140px), 320px) (main): 320×240 at 1440, 267 at ~1000. Tablet/phone unchanged. Published to staging; Twin matches (@shell library.css tktall2).
+
+## 2026-12-16 · Timeline gray bars + type pass 2; guide button Best Blue
+- Theme variables (Designer): Timeline Bar #17191C dark / #E8EAED light; Timeline Ink light #101820 (dark #fff); Month Ink Idle dark 55 %; Month Ink 92 % dark / 88 % light.
+- Styles: `lib-tl__name` letter-spacing 0, padding-top 1px; `lib-tl__today-label` letter-spacing .02em; `lib-guide__btn` color #003B95. Published to staging, checked dark/light, 360/375 phone.
+- Commit d575a09 (NOT pushed yet): home.js wraps the month's year in `.lib-tl__yr`; home.css quieter year + antialiased timeline type on dark. Repin home.js/home.css after push.
