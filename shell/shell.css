@@ -248,3 +248,13 @@ html.sh-iconrail.theme-light { --sh-iconrail-ring: rgba(0, 0, 0, .05); --sh-icon
 
 /* Home, Ecommerce Guide banner: light text on a dark panel in both themes (Designer can't hold font smoothing) */
 .lib-guide { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* ---- shell round 3 (2026-12-15, approved in the :5250 prototype; Ramir: "push these changes towards Webflow staging") -------------------
+   The current page: a lifted navy pill (Theme "Rail Current": #1F2935 dark, ink 7% light), white text and icon (ink in light), weight 500.
+   Idle items are full ink (the Designer class), hover keeps the Hover fill. Same in the phone drawer. The group dividers and type are in the
+   Designer classes (sh-rail__group / __heading / __item). */
+.sh-rail__item[aria-current], html.sh-iconrail .sh-rail__item[aria-current], .sh-sheet__link[aria-current] {
+  background-color: var(--_theme---rail-current, #1f2935); color: var(--sh-ink); font-weight: 500; }
+.sh-rail__item[aria-current]:hover, .sh-sheet__link[aria-current]:hover { background-color: var(--_theme---rail-current, #1f2935); }
+.sh-rail__item[aria-current] .sh-rail__icon, .sh-sheet__link[aria-current] svg { color: var(--sh-ink); }
+html[data-rail="compact"] .sh-rail__group { margin-top: 8px; padding-top: 8px; }

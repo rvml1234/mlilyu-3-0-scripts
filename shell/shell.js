@@ -43,16 +43,16 @@
        and product photos (Brand keeps the guidelines). */
     tools: [
       { id: "find-specs", label: "Find Specs", href: "/find-specs", icon: "specs", meta: "164 SKUs", job: "Every SKU, UPC, MSRP and box size, with filters, copy and CSV." },
-      { id: "downloads", label: "Downloads", href: "/downloads", icon: "download", meta: "551 photos · every brand file", job: "Logos, fonts, ad toolkits, social posts, templates, 3D renders and 551 product photos, ready to download." } ],
+      { id: "downloads", label: "Downloads", href: "/downloads", icon: "download", meta: "551 photos · every brand file", job: "Logos, fonts, ad toolkits, social posts, templates, 3D renders and 551 product photos, ready to download." },
+      { id: "selling-online", label: "Ecommerce Guide", href: "/ecommerce-guide", icon: "online",   // 2026-12-15 Ramir: "under downloads, ecommerce guide can live there". 2026-12-09 Ramir: "Rename the address" (was /selling-online; 301 in Site settings)
+          meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ],
     groups: [
       { id: "learn", label: "Learn", items: [
         { id: "products", label: "Products", href: "/products", icon: "products", meta: "37 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
         { id: "training", label: "Training", href: "/training", icon: "training", meta: "27 videos", job: "Six training videos, one per mattress line, and 21 product videos in one list." } ] },
       { id: "sell", label: "Sell", items: [
         { id: "floor-tools", label: "Floor tools", href: "/floor-tools", icon: "floor", meta: "68 cards · Price Book", job: "Fillable price cards, spec cards, quick guides and manuals, some in French, plus the current Price Book." },
-        { id: "display", label: "Display", href: "/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." },
-        { id: "selling-online", label: "Ecommerce Guide", href: "/ecommerce-guide", icon: "online",   // 2026-12-09 Ramir: "Rename the address" (was /selling-online; 301 in Site settings)
-          meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ] },
+        { id: "display", label: "Display", href: "/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." } ] },
       { id: "market", label: "Market", items: [
         // 2026-12-03, Ramir: "Split": Campaigns (seasonal kits) and Brand (guidelines + files), as in the prototype's data/nav.js
         { id: "campaigns", label: "Campaigns", href: "/campaigns", icon: "campaigns", meta: "One page per sale", job: "Sale kits for every promotion, with one page per campaign: the offer and terms, ads and videos." },
