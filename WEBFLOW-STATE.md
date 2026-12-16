@@ -7,7 +7,7 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 
 | Page | Path | Webflow page | Scripts pinned |
 |---|---|---|---|
-| Home (dashboard) | / | Home - Gated University | shell.css + shell.js @e2fe415, library/home.css + library/home.js @3f2391a (page code = short tags since 12-15; sale-bg.js dropped) |
+| Home (dashboard) | / | Home - Gated University | shell.css + shell.js @e2fe415, library/home.css @3f2391a + library/home.js @9a051ca (page code = short tags since 12-15; sale-bg.js dropped) |
 | Find Specs | /find-specs | Find Specs | shell.js @90a4b7b, find-specs.js @db9c79f, shell.css @a56eda8, find-specs.css @770dc01 |
 | Products index | /products | Products (site root) | shell.js @90a4b7b, shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
 | Mattresses ×7 | /products/mattresses/&lt;slug&gt; | Mattresses Template (folder Products) | pdp.js @52c7f86, shell.js @90a4b7b (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @52c7f86 |
@@ -164,3 +164,6 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 
 
 **Home container 1520 (2026-12-16, Ramir: "can you push container expanding changes to staging?"):** Designer class `lib` max-width 1240 → 1520 px (padding unchanged 56/24/16). `lib` is on Home only (checked every page and template on staging), so no other page moves. Published; content 339 @375, 768 @820, 1064 @1440 (unchanged), 1352 @1728, 1408 @1920+; matches Twin (css/library.css 12-16, ?homewiderbefore). No sideways scroll, no console errors.
+
+**Timeline: 3 months on phones, 5 from 768 px (2026-12-16, Ramir: "It's fine to have a few more months shown for desktop and maybe tablet but for mobile, we go with the truncated version"; "Pushed"):** home.js @9a051ca lays the Designer's five month spans out for 5 months from 768 px and 3 under it (extra spans hidden), and re-lays them out when the window crosses 768 px. Home footer pins home.js @9a051ca (home.css stays @3f2391a). Published; checked 320–1728: phones Dec–Feb (Presidents Day 133 px bar at 375, "…" at 320), 800 px and up Dec–Apr (179 px bar at 820), resize 1000 → 400 → 768 redraws, no sideways scroll, no console errors. Twin: same @f0343cb.
+
