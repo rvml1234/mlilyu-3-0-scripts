@@ -140,8 +140,7 @@ Staging unchanged: 3900 / 3907 / 3668 px at 1440 / 820 / 375, both themes, conso
 - Fixed in Designer classes:
   - Find Specs showed all five tab panels stacked on the canvas, about 4300 px tall. Now `specs-panel` is display none, a new combo `specs-panel.is-active` is display flex, and the Mattresses panel carries `is-active`. `specs-item__group` is display none; the page code still shows the first header of each group on staging.
   - Home `lib-aura` is 760 px tall at medium, matching home.css.
-- Waiting on a push:
-  - Products filters on tablet and phone: the canvas shows them open, staging shows them closed. Commit 16e2320 adds the open rule to products.css. After the push, repin /products and set `pidx-facets` medium to display none.
+- Done after the push: /products now loads products.css @1906b1b, and `pidx-facets` is display none at medium. Filters open and close on staging at 820 and 375. The canvas at tablet and phone is now within about 70 px of staging (it was about 930 to 1290 px taller).
 - Left as they are, because Designer classes can't express them (CMS-empty `:has` rules, `data-extra`, `aria-selected`):
   - PDP: empty fact cells and empty-list states show on the canvas.
   - PDP: the hero image versus the compact image depends on which CMS fields are empty.
