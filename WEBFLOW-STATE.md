@@ -126,3 +126,9 @@ The prototype has earlier designs for some of these. Brand (#/brand: the PDF's 4
 - Explore: lib-wayz__card colour = Theme/Text (was the browser's link blue); picture 80 px at tiny; lede full width ≤991.
 Checked against MAIN: page height 3900 vs 3901 (1440), 3907 vs 3911 (820), 3668 vs 3665 (375); both themes; no overflow; console clean.
 
+
+**Toolkits block on the Designer canvas + CMS (2026-12-15):** Ramir: "display this properly on designer, adjust what needs to be put into the cms as well".
+- Canvas showed the two toolkit cards side by side (squeezed: ads over the name, "View toolkit" wrapping). Cause: the canvas doesn't treat the collection lists' display:contents like the browser. Fix: lib-cal is now flex column (gaps unchanged), so the cards stack either way.
+- The card glow lived only in home.css. Now in the Designer too: lib-sale-card background = Theme/Toolkit Ground + two radial gradients on Theme/Toolkit Glow Hi and Toolkit Glow (new Theme variables, dark: #0f1317 / Best Blue .82 / Better Blue .38; light: #eef3f8 / Good Blue .95 / white .55). home.css keeps its finer eased version on staging (it wins on specificity).
+- CMS (Sales): Presidents Day "Dates shown" = "Jan 18 – Feb 21, 2027" (en dash in the CMS, not script); "Toolkit link" = /campaigns and View toolkit now binds to it (each sale can point at its own toolkit page later); Next sale gets an ads description; help texts updated.
+Staging unchanged: 3900 / 3907 / 3668 px at 1440 / 820 / 375, both themes, console clean.
