@@ -162,3 +162,5 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - Home head + footer pin home.css/home.js @3f2391a; published, checked 320–1728: every name ends inside its bar (Presidents Day 132 px bar at 375, was 79), 3 months, no sideways scroll, no console errors, dark + light.
 - Twin: same change @e8fc037 (?tl5before = five months).
 
+
+**Home container 1520 (2026-12-16, Ramir: "can you push container expanding changes to staging?"):** Designer class `lib` max-width 1240 → 1520 px (padding unchanged 56/24/16). `lib` is on Home only (checked every page and template on staging), so no other page moves. Published; content 339 @375, 768 @820, 1064 @1440 (unchanged), 1352 @1728, 1408 @1920+; matches Twin (css/library.css 12-16, ?homewiderbefore). No sideways scroll, no console errors.
