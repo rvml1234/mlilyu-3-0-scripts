@@ -176,3 +176,7 @@ html:has(.lib-modal[open]){overflow:hidden}
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
 }
 .lib-wayz__head.is-trace .lib-wayz__w { display: inline-block; opacity: .22; will-change: opacity; }
+
+/* timeline type pass 2 (2026-12-16): the year as a quieter span after the month (added by home.js), names/months/Today antialiased on dark only */
+.lib-tl__yr{font-weight:400;opacity:.55}
+html:not(.theme-light) .lib-tl :is(.lib-tl__name,.lib-tl__month,.lib-tl__today-label){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}

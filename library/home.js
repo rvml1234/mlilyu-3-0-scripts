@@ -56,7 +56,7 @@
     var N = TL_PHONE && TL_PHONE.matches ? 3 : 5;
     var from = new Date(t.getFullYear(), t.getMonth(), 1), to = new Date(t.getFullYear(), t.getMonth() + N, 1), pct = function (x) { return Math.max(0, Math.min(100, (x - from) / (to - from) * 100)); };
     [].forEach.call(tl.querySelectorAll(".lib-tl__month"), function (el, i) { if (i >= N) { el.style.display = "none"; return; } el.style.display = ""; var m = new Date(from.getFullYear(), from.getMonth() + i, 1);
-      el.style.position = "absolute"; el.style.top = "0"; el.style.left = pct(m) + "%"; el.textContent = MON[m.getMonth()] + (m.getMonth() === 0 || i === 0 ? " " + m.getFullYear() : ""); });
+      el.style.position = "absolute"; el.style.top = "0"; el.style.left = pct(m) + "%"; el.innerHTML = MON[m.getMonth()] + (m.getMonth() === 0 || i === 0 ? ' <span class="lib-tl__yr">' + m.getFullYear() + "</span>" : ""); });
     [].forEach.call(tl.querySelectorAll(".lib-tl__bar"), function (b) { var a = d(b.getAttribute("data-lib-start")), e = d(b.getAttribute("data-lib-end"));
       if (!a || !e || status(a, e).k === "ended" || a >= to) { b.style.display = "none"; return; } b.style.display = ""; var x = pct(a), y = pct(new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1)); b.style.left = x + "%"; b.style.width = (y - x) + "%"; });
     var td = tl.querySelector(".lib-tl__today"); if (td) td.style.left = pct(t) + "%";
