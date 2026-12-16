@@ -1,0 +1,289 @@
+/* MLILY U 3.0 home (/): page behaviour, moved out of the page footer 2026-12-15 so the page code stays short. Loaded after gsap and shell.js.
+   Three parts: the library behaviour, the sales calendar modal, the home round of 2026-12-15. */
+/* /library behaviour (port of :5250 js/library.js): greeting, key hint, hero search, sale dates and timeline, card backgrounds, ad carousel, "View toolkit" motion.
+   2026-12-04: the Sales calendar (cards, timeline bars, hero chip) comes from the CMS collection "Sales"; dates arrive as "January 18, 2027". */
+(function () {
+  var doc = document, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var mm = function (q) { return window.matchMedia ? window.matchMedia(q).matches : false; }, still = mm("(prefers-reduced-motion: reduce)");
+  // a sale date as a local calendar day: ISO "2027-01-18" or the CMS's "January 18, 2027"
+  function d(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    var x = new Date(s || ""); return isNaN(x) ? null : new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
+  var n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  function status(a, b) {
+    if (t > b) return { k: "ended" };
+    if (t >= a) { var left = Math.round((b - t) / 864e5); return { k: "now", text: left === 0 ? "Last day" : left + (left === 1 ? " day left" : " days left") }; }
+    return { k: "next", text: "starts " + MON[a.getMonth()] + " " + a.getDate() };
+  }
+  // greeting for the time of day
+  var h = doc.querySelector("[data-lib-greeting]"), hr = n.getHours();
+  if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.nodeValue = "Good " + (hr < 12 ? "morning" : hr < 17 ? "afternoon" : "evening") + ". ";
+  var k = doc.querySelector("[data-lib-kbd]");
+  if (k && !/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || "")) k.textContent = "Ctrl K";
+  // the hero search opens the shell's search modal (the top bar's button)
+  function openSearch() { var b = doc.querySelector(".sh-top .sh-search"); if (b) b.click(); }
+  var f = doc.querySelector("[data-hero-search]"), comp = doc.querySelector("[data-hero-composer]");
+  if (f) {
+    f.addEventListener("click", openSearch);
+    f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey)) { e.preventDefault(); openSearch(); } });
+  }
+  if (comp) comp.addEventListener("click", function (e) { if (e.target === comp || e.target.classList.contains("lib-composer__foot")) openSearch(); });
+  // placeholder links (All campaigns, View toolkit: their pages are still to come) stay put instead of jumping to the top
+  [].forEach.call(doc.querySelectorAll('.library a[href="#"]'), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+  // chips jump to their card (data-lib-chip = the sale's slug = the card's id)
+  var chips = [].slice.call(doc.querySelectorAll("[data-lib-chip]"));
+  chips.forEach(function (a) {
+    var c = doc.getElementById(a.getAttribute("data-lib-chip")); if (c) a.setAttribute("href", "#" + c.id);
+    a.addEventListener("click", function (e) { var c = doc.getElementById(a.getAttribute("data-lib-chip")); if (!c) return; e.preventDefault();
+      c.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); var l = c.querySelector("a"); if (l) l.focus({ preventScroll: true }); });
+  });
+  // sale states from their dates: card tag, chip, timeline bar; an ended sale leaves the page (the Coming soon card has no dates)
+  [].forEach.call(doc.querySelectorAll(".lib-sale-card[data-lib-start]"), function (c) {
+    var a = d(c.getAttribute("data-lib-start")), b = d(c.getAttribute("data-lib-end")), chip = doc.querySelector('[data-lib-chip="' + c.id + '"]');
+    if (!a || !b) return;
+    var st = status(a, b), w = c.querySelector("[data-lib-when]");
+    if (st.k === "ended") { c.style.display = "none"; if (chip) { chip.style.display = "none"; chip.setAttribute("data-lib-ended", ""); } return; }
+    if (w) w.textContent = st.k === "now" ? "Running now · " + st.text : "Next";
+    var cw = chip && chip.querySelector("[data-lib-chip-when]"); if (cw) cw.textContent = st.text;
+  });
+  // the hero shows one sale chip: the next sale that hasn't ended (the list is sorted by start date)
+  var shown = false; chips.forEach(function (a) { if (a.hasAttribute("data-lib-ended")) return; if (shown) a.style.display = "none"; shown = true; });
+  // the timeline: five months from this one, the sales as bars, today as a line (Designer lays the months out evenly; this places them by date)
+  var tl = doc.querySelector("[data-lib-tl]");
+  if (tl) {
+    var from = new Date(t.getFullYear(), t.getMonth(), 1), to = new Date(t.getFullYear(), t.getMonth() + 5, 1), pct = function (x) { return Math.max(0, Math.min(100, (x - from) / (to - from) * 100)); };
+    [].forEach.call(tl.querySelectorAll(".lib-tl__month"), function (el, i) { var m = new Date(from.getFullYear(), from.getMonth() + i, 1);
+      el.style.position = "absolute"; el.style.top = "0"; el.style.left = pct(m) + "%"; el.textContent = MON[m.getMonth()] + (m.getMonth() === 0 || i === 0 ? " " + m.getFullYear() : ""); });
+    [].forEach.call(tl.querySelectorAll(".lib-tl__bar"), function (b) { var a = d(b.getAttribute("data-lib-start")), e = d(b.getAttribute("data-lib-end"));
+      if (!a || !e || status(a, e).k === "ended" || a >= to) { b.style.display = "none"; return; } var x = pct(a), y = pct(new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1)); b.style.left = x + "%"; b.style.width = (y - x) + "%"; });
+    var td = tl.querySelector(".lib-tl__today"); if (td) td.style.left = pct(t) + "%";
+  }
+  if (still) return;
+  // the ads' hover carousel: the right one comes to the front, the front one steps left, the left one passes behind to the right (0.7 s moves, 1.4 s holds), plus a lean toward the pointer
+  var touch = mm("(hover: none)"), MOVE = 700, HOLD = 1400, MAX = Math.PI / 16;
+  [].forEach.call(doc.querySelectorAll(".lib-sale-card [data-lib-fan]"), function (fan) {
+    var card = fan.closest(".lib-sale-card"), rest = [].slice.call(fan.querySelectorAll(".lib-fan__ad"));
+    if (!card || rest.length !== 3) return;
+    var order = rest.slice(), timer = 0, wrapT = 0, playing = false;
+    // positions are the Designer combos on .lib-fan__ad: is-left, (none) = front, is-right, is-back
+    function pos(el, p) { el.classList.remove("is-left", "is-right", "is-back"); if (p) el.classList.add(p); }
+    function place() { pos(order[0], "is-left"); pos(order[1], ""); pos(order[2], "is-right"); }
+    function step() { var w = order[0]; order = [order[1], order[2], order[0]]; pos(order[0], "is-left"); pos(order[1], ""); pos(w, "is-back"); clearTimeout(wrapT);
+      wrapT = setTimeout(function () { w.classList.add("is-wrap"); pos(w, "is-right"); wrapT = setTimeout(function () { w.classList.remove("is-wrap"); }, MOVE / 2); }, MOVE / 2); }
+    function play() { if (playing) return; playing = true; step(); timer = setInterval(step, MOVE + HOLD); }
+    function stop() { if (!playing) return; playing = false; clearInterval(timer); clearTimeout(wrapT); rest.forEach(function (a) { a.classList.remove("is-wrap"); }); order = rest.slice(); place(); }
+    fan.classList.add("lib-fan--ring"); place();
+    var tx = 0, ty = 0, rx = 0, ry = 0, raf = 0, last = 0, clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
+    function tick(ts) { var dt = Math.min((ts - (last || ts)) / 1000, 1 / 30); last = ts; rx += (tx - rx) * Math.min(1, 4 * dt); ry += (ty - ry) * Math.min(1, 4 * dt);
+      fan.style.transform = "perspective(1600px) rotateX(" + (-ry * MAX) + "rad) rotateY(" + (rx * MAX) + "rad)";
+      if (Math.abs(tx - rx) > 0.001 || Math.abs(ty - ry) > 0.001) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; if (!tx && !ty) fan.style.transform = ""; } }
+    function lean(x, y) { tx = x; ty = y; if (!raf) raf = requestAnimationFrame(tick); }
+    if (touch) { if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) play(); else stop(); }, { threshold: 0.5 }).observe(card); }
+    else {
+      card.addEventListener("pointerenter", play);
+      card.addEventListener("pointerleave", function () { stop(); lean(0, 0); });
+      card.addEventListener("pointermove", function (e) { var r = fan.getBoundingClientRect(); lean(clamp((e.clientX - r.left) / r.width * 2 - 1), clamp((e.clientY - r.top) / r.height * 2 - 1)); });
+    }
+    card.addEventListener("focusin", play);
+    card.addEventListener("focusout", function (e) { if (!card.contains(e.relatedTarget)) stop(); });
+    doc.addEventListener("visibilitychange", function () { if (doc.hidden) stop(); });
+  });
+  // "View toolkit": the underline draws off right and back in from the left in white; the arrow leaves top right and a fresh one comes in bottom left
+  var G = window.gsap; if (!G) return;
+  [].forEach.call(doc.querySelectorAll(".lib-sale-card .lib-sale__more"), function (a) {
+    var card = a.closest(".lib-sale-card"), line = a.querySelector(".lib-sale__line"), ico = a.querySelector(".lib-sale__arrow svg"), tw = null, REST = "rgba(255, 255, 255, 0.45)";
+    if (!card || !line || !ico) return;
+    G.set(line, { backgroundColor: REST, scaleX: 1, transformOrigin: "right center" });
+    function on() { if (tw) tw.kill();
+      tw = G.timeline().to(line, { scaleX: 0, duration: 0.22, ease: "power2.in" }, 0).to(ico, { x: 14, y: -14, duration: 0.22, ease: "power2.in" }, 0)
+        .set(line, { transformOrigin: "left center", backgroundColor: "#fff" }).set(ico, { x: -14, y: 14 })
+        .to(line, { scaleX: 1, duration: 0.38, ease: "power3.out" }).to(ico, { x: 0, y: 0, duration: 0.38, ease: "power3.out" }, "<"); }
+    function off() { if (tw) tw.kill(); tw = null;
+      G.to(line, { scaleX: 1, backgroundColor: REST, duration: 0.3, ease: "power2.out", onComplete: function () { G.set(line, { transformOrigin: "right center" }); } });
+      G.to(ico, { x: 0, y: 0, duration: 0.3, ease: "power2.out" }); }
+    card.addEventListener("pointerenter", on); card.addEventListener("pointerleave", off);
+    card.addEventListener("focusin", on); card.addEventListener("focusout", function (e) { if (!card.contains(e.relatedTarget)) off(); });
+  });
+})();
+
+/* /library sales calendar (2026-12-04, port of :5250 js/library.js): the strip opens the Designer-built modal (Webflow Modal, [data-cal]); its rows come from the
+   CMS collection "Sales". This fills the Designer-built month grid and adds row states, "Add to" links, .ics files (made in the page; nothing is sent anywhere), copy link, email,
+   toast, close motion, backdrop close and #calendar. */
+(function () {
+  var doc = document, dlg = doc.querySelector("[data-cal]"); if (!dlg) return;
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DOW = ["Su","Mo","Tu","We","Th","Fr","Sa"], still = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 767px)");
+  function d(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    var x = new Date(s || ""); return isNaN(x) ? null : new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
+  function plus(x, n) { return new Date(x.getFullYear(), x.getMonth(), x.getDate() + n); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function txt(el) { return el && !el.classList.contains("w-dyn-bind-empty") ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  var n0 = new Date(), T = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate());
+  function status(s) { if (T > s.b) return { k: "ended" }; if (T >= s.a) { var l = Math.round((s.b - T) / 864e5); return { k: "now", text: l === 0 ? "Last day" : l + (l === 1 ? " day left" : " days left") }; }
+    return { k: "next", text: "Starts " + MON[s.a.getMonth()] + " " + s.a.getDate() }; }
+  // the sales, read from the CMS rows; an ended sale leaves the list
+  var sales = [];
+  [].forEach.call(dlg.querySelectorAll("[data-cal-row]"), function (row) {
+    var s = { el: row, id: row.getAttribute("data-sale"), a: d(row.getAttribute("data-start")), b: d(row.getAttribute("data-end")),
+      name: txt(row.querySelector(".lib-mrow__name")), range: txt(row.querySelector(".lib-mrow__dates")), offer: txt(row.querySelector(".lib-mrow__offer")) };
+    if (!s.a || !s.b) return; s.st = status(s);
+    if (s.st.k === "ended") { row.style.display = "none"; return; }
+    var pill = row.querySelector("[data-cal-pill]"), when = row.querySelector("[data-cal-when]");
+    if (pill) { pill.textContent = s.st.k === "now" ? "Running now" : "Next"; pill.classList.toggle("is-now", s.st.k === "now"); }
+    if (when) when.textContent = s.st.text;
+    sales.push(s);
+  });
+  [].forEach.call(dlg.querySelectorAll("[data-cal-legend]"), function (li) { var k = li.getAttribute("data-cal-legend"); if (!sales.some(function (s) { return s.st.k === k; })) li.style.display = "none"; });
+  // ---- .ics: every sale an all-day event with a stable UID; a week-before reminder for sales that haven't started
+  function ymd(x) { return x.getFullYear() + ("0" + (x.getMonth() + 1)).slice(-2) + ("0" + x.getDate()).slice(-2); }
+  function iso(x) { return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
+  function icsEsc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function fold(line) { var enc = new TextEncoder(), out = "", n = 0;
+    for (var i = 0; i < line.length; i++) { var ch = line[i], c = line.charCodeAt(i); if (c >= 0xd800 && c < 0xdc00 && i + 1 < line.length) ch += line[++i];
+      var b = enc.encode(ch).length; if (n + b > 75) { out += "\r\n "; n = 1; } out += ch; n += b; } return out; }
+  function icsText(list) {
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MLILY U//Sales calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:MLILY sales"];
+    list.forEach(function (s) {
+      L.push("BEGIN:VEVENT", "UID:" + s.id + "-" + iso(s.a) + "@mlilyu.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(s.a), "DTEND;VALUE=DATE:" + ymd(plus(s.b, 1)),
+        "SUMMARY:" + icsEsc("MLILY " + s.name), "DESCRIPTION:" + icsEsc(s.offer), "TRANSP:TRANSPARENT");
+      if (s.st.k === "next") L.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(s.name + " starts in a week"), "TRIGGER;RELATED=START:-P6DT15H", "END:VALARM");
+      L.push("END:VEVENT");
+    });
+    L.push("END:VCALENDAR"); return L.map(fold).join("\r\n") + "\r\n";
+  }
+  function save(name, text) { var url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" })), a = doc.createElement("a");
+    a.href = url; a.download = name; doc.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000); }
+  // ---- toast: the Designer-built [data-cal-toast] (popover="manual") inside the modal, bottom centre on off-black. Steps for Google/Outlook stay until closed; the rest go after 5 s.
+  var toastEl = dlg.querySelector("[data-cal-toast]"), toastT = 0;
+  function hideToast() { clearTimeout(toastT); if (toastEl && toastEl.matches(":popover-open")) toastEl.hidePopover(); }
+  if (toastEl) { var tx = toastEl.querySelector(".lib-toast__x"); if (tx) tx.addEventListener("click", hideToast);
+    toastEl.addEventListener("mouseenter", function () { clearTimeout(toastT); });
+    toastEl.addEventListener("mouseleave", function () { if (!toastEl._sticky) toastT = setTimeout(hideToast, 3000); }); }
+  function toast(msg, sticky) {
+    if (!toastEl || !toastEl.showPopover) return;
+    clearTimeout(toastT); toastEl._sticky = !!sticky; var m = toastEl.querySelector(".lib-toast__msg"); m.textContent = "";
+    if (toastEl.matches(":popover-open")) toastEl.hidePopover();
+    var host = dlg.open ? dlg : doc.body; if (toastEl.parentNode !== host) host.appendChild(toastEl);
+    toastEl.showPopover(); setTimeout(function () { m.textContent = msg; }, 30);
+    if (!sticky) toastT = setTimeout(hideToast, 5000);
+  }
+  // ---- each row's "Add to": Google / Outlook work / Outlook personal open that calendar's own event page in a new tab; Apple saves the .ics
+  function qs(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
+  sales.forEach(function (s) {
+    var a = s.a, b = plus(s.b, 1), title = "MLILY " + s.name;
+    var ms = function (host) { return "https://" + host + "/calendar/deeplink/compose?path=/calendar/action/compose&rru=addevent&" + qs({ subject: title, startdt: iso(a), enddt: iso(b), allday: "true", body: esc(s.offer) }); };
+    var L = { google: "https://calendar.google.com/calendar/render?action=TEMPLATE&" + qs({ text: title }) + "&dates=" + ymd(a) + "/" + ymd(b) + "&" + qs({ details: s.offer }),
+      outlook: ms("outlook.office.com"), live: ms("outlook.live.com") };
+    [].forEach.call(s.el.querySelectorAll("[data-cal-to]"), function (l) { l.href = L[l.getAttribute("data-cal-to")]; l.target = "_blank"; l.rel = "noopener"; });
+    var g = s.el.querySelector("[data-cal-addto]"); if (g) g.setAttribute("aria-label", "Add the " + s.name + " to a calendar");
+  });
+  // ---- links that act as buttons (Webflow renders them as <a>)
+  [].forEach.call(dlg.querySelectorAll("[data-ics-to],[data-cal-ics],[data-cal-copy],[data-cal-nav]"), function (b) { if (b.tagName === "A") { b.setAttribute("role", "button"); b.removeAttribute("target"); } });
+  // ---- month grid: the Designer holds two .lib-mo blocks of 42 .lib-mo__d cells (the second hides on phones); this fills them: day numbers, the day-state
+  // combos (is-past, in-now / in-next, is-start / is-end, r-l / r-r, is-today, is-sale) and is-out on the cells after the last day
+  var off = 0;
+  function span() { return narrow.matches ? 1 : 2; }
+  function lastMonth() { var e = sales.map(function (s) { return s.b; }).sort(function (x, y) { return y - x; })[0]; return e ? (e.getFullYear() - T.getFullYear()) * 12 + e.getMonth() - T.getMonth() : 0; }
+  function maxOff() { return Math.max(0, lastMonth() - span() + 1); }
+  function saleOn(x) { return sales.filter(function (s) { return x >= s.a && x <= s.b; })[0]; }
+  function fill(mo, y, m) {
+    var lead = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(), nm = mo.querySelector(".lib-mo__name");
+    if (nm) nm.textContent = FULL[m] + " " + y;
+    [].forEach.call(mo.querySelectorAll(".lib-mo__d"), function (el, k) {
+      var i = k - lead + 1, c = "lib-mo__d"; el.removeAttribute("data-day-sale"); el.removeAttribute("title");
+      if (i < 1 || i > n) { el.className = c + (i > n ? " is-out" : ""); el.textContent = ""; return; }
+      var x = new Date(y, m, i), s = saleOn(x), wd = x.getDay();
+      if (s) c += " in-" + s.st.k + (+x === +s.a ? " is-start" : "") + (+x === +s.b ? " is-end" : "") + (i === 1 || wd === 0 || +x === +s.a ? " r-l" : "") + (i === n || wd === 6 || +x === +s.b ? " r-r" : "") + " is-sale";
+      if (x < T) c += " is-past";
+      if (+x === +T) c += " is-today";
+      el.className = c; el.textContent = i;
+      if (s) { el.setAttribute("data-day-sale", s.id); el.setAttribute("title", s.name); }
+    });
+  }
+  function label() { var a = new Date(T.getFullYear(), T.getMonth() + off, 1), b = new Date(T.getFullYear(), T.getMonth() + off + span() - 1, 1);
+    return span() === 1 ? FULL[a.getMonth()] + " " + a.getFullYear() : FULL[a.getMonth()] + (a.getFullYear() !== b.getFullYear() ? " " + a.getFullYear() : "") + " and " + FULL[b.getMonth()] + " " + b.getFullYear(); }
+  var box = dlg.querySelector("[data-cal-months]"), lab = dlg.querySelector("[data-cal-label]"), prev = dlg.querySelector('[data-cal-nav="-1"]'), next = dlg.querySelector('[data-cal-nav="1"]');
+  function shift(k) {
+    off = Math.max(0, Math.min(maxOff(), off + k)); if (!box) return; var mos = box.querySelectorAll(".lib-mo");
+    for (var i = 0; i < Math.min(span(), mos.length); i++) { var f = new Date(T.getFullYear(), T.getMonth() + off + i, 1); fill(mos[i], f.getFullYear(), f.getMonth()); }
+    if (lab) lab.textContent = label();
+    if (prev) prev.setAttribute("aria-disabled", String(off <= 0)); if (next) next.setAttribute("aria-disabled", String(off >= maxOff()));
+  }
+  shift(0);
+  (narrow.addEventListener ? narrow.addEventListener.bind(narrow, "change") : narrow.addListener.bind(narrow))(function () { shift(0); });
+  // ---- copy link + email
+  function link() { return location.origin + location.pathname + "#calendar"; }
+  var mail = dlg.querySelector("[data-cal-mail]");
+  if (mail) mail.href = "mailto:?subject=" + encodeURIComponent("MLILY sales calendar") + "&body=" + encodeURIComponent(sales.map(function (s) { return s.name + ": " + s.range; }).join("\n") + "\n\nThe calendar on MLILY U: " + link());
+  function copy() { var url = link(), done = function (ok) { toast(ok ? "Link copied." : "Couldn\u2019t copy. The link: " + url, !ok); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); }); else done(false); }
+  function openSale(id) { var s = sales.filter(function (x) { return x.id === id; })[0]; if (!s) return; var det = s.el.querySelector("details"); if (det) det.open = true;
+    (s.el.querySelector("summary") || s.el).focus({ preventScroll: true }); s.el.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "center" }); }
+  // ---- open: back to this month, rows closed, focus on the title. Close: a short fade, then the native close.
+  function onOpen() { if (dlg.classList.contains("is-closing")) return; off = 0; shift(0); [].forEach.call(dlg.querySelectorAll("details"), function (x) { x.open = false; });
+    var sc = dlg.querySelector("[data-cal-scroll]"); if (sc) sc.scrollTop = 0; var t = dlg.querySelector("#lib-modal-t"); if (t) t.focus({ preventScroll: true }); }
+  new MutationObserver(function () { if (dlg.open) onOpen(); }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
+  function close() {
+    if (!dlg.open || dlg.classList.contains("is-closing")) return; var done = false;
+    function shut() { if (done) return; done = true; hideToast(); dlg.classList.remove("is-closing"); if (dlg.open) dlg.close(); if (location.hash === "#calendar") history.replaceState(null, "", location.pathname + location.search); }
+    if (still.matches) return shut(); dlg.classList.add("is-closing");
+    dlg.addEventListener("animationend", function h(e) { if (e.target === dlg) { dlg.removeEventListener("animationend", h); shut(); } }); setTimeout(shut, 260);
+  }
+  function show() { if (!dlg.open) try { dlg.showModal(); } catch (e) {} }
+  dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+  var downOut = false;
+  dlg.addEventListener("mousedown", function (e) { downOut = e.target === dlg; });
+  dlg.addEventListener("click", function (e) {
+    var t = e.target, b, list, n;
+    if (t === dlg) { var r = dlg.getBoundingClientRect(); if (downOut && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) close(); return; }
+    if (t.closest("[data-cal-close]")) { e.preventDefault(); close(); }
+    else if ((b = t.closest("[data-cal-nav]"))) { e.preventDefault(); if (b.getAttribute("aria-disabled") !== "true") shift(+b.getAttribute("data-cal-nav")); }
+    else if (t.closest("[data-cal-copy]")) { e.preventDefault(); copy(); }
+    else if ((b = t.closest("[data-day-sale]"))) openSale(b.getAttribute("data-day-sale"));
+    else if ((b = t.closest("[data-cal-ics]"))) { e.preventDefault(); var row = b.closest("[data-cal-row]"), s = sales.filter(function (x) { return x.el === row; })[0];
+      if (s) { save("mlily-" + s.id + ".ics", icsText([s])); toast("Saved mlily-" + s.id + ".ics. Open it to add the " + s.name + " to your calendar."); } }
+    else if ((b = t.closest("[data-ics-to]"))) {
+      e.preventDefault(); var to = b.getAttribute("data-ics-to"); list = sales; n = list.length + (list.length === 1 ? " sale" : " sales");
+      save("mlily-sales.ics", icsText(list));
+      if (to === "google") { window.open("https://calendar.google.com/calendar/r/settings/export", "_blank", "noopener"); toast("Saved mlily-sales.ics. In the Google Calendar tab that just opened, choose the file under Import, then press Import to add " + n + ".", true); }
+      else if (to === "outlook") { window.open("https://outlook.office.com/calendar/", "_blank", "noopener"); toast("Saved mlily-sales.ics. In the Outlook tab that just opened: Add calendar \u203a Upload from file, choose the file, then Import to add " + n + ".", true); }
+      else toast("Saved mlily-sales.ics. Open it to add " + n + " to Apple Calendar.");
+    }
+  });
+  // Space on a link that acts as a button
+  dlg.addEventListener("keydown", function (e) { if (e.key !== " ") return; var b = e.target.closest && e.target.closest('a[role="button"]'); if (b) { e.preventDefault(); b.click(); } });
+  // the strip's button opens it (Webflow's modal link); a link to #calendar opens it too
+  [].forEach.call(doc.querySelectorAll("[data-cal-open]"), function (b) { if (b.tagName === "A" && !b.hasAttribute("command")) b.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
+  if (location.hash === "#calendar") show();
+  addEventListener("hashchange", function () { if (location.hash === "#calendar") show(); });
+})();
+
+/* Home round (2026-12-15, port of the :5250 Twin): the retailer sale's countdown and its line in the hero updates, jump links to the card, the dates on the
+   timeline bars, and the toolkit cards' one-line dates ("Next · Jan 18 – Feb 21, 2027"). */
+(function () {
+  var doc = document, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function d(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    var x = new Date(s || ""); return isNaN(x) ? null : new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
+  var n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  // the retailer sale: days left in the hero line; card and line leave once it has ended
+  var rc = doc.getElementById("card-retailer"), rw = doc.querySelector("[data-lib-retail-when]"), rg = rw && rw.closest("a");
+  if (rc) { var a = d(rc.getAttribute("data-lib-start")), b = d(rc.getAttribute("data-lib-end"));
+    if (a && b) { if (t > b) { rc.style.display = "none"; if (rg) rg.style.display = "none"; }
+      else if (rw) { var left = Math.round((b - t) / 864e5); rw.textContent = t < a ? "starts " + MON[a.getMonth()] + " " + a.getDate() : left === 0 ? "Last day" : left + (left === 1 ? " day left" : " days left"); } } }
+  // the countdown: days, hours and minutes to the end of the sale, once a minute
+  [].forEach.call(doc.querySelectorAll("[data-countdown]"), function (el) {
+    var end = +el.getAttribute("data-countdown"), pad = function (v) { return ("0" + v).slice(-2); };
+    function set(k, v) { var x = el.querySelector('[data-t="' + k + '"]'); if (x) x.textContent = v; }
+    function tick() { var ms = Math.max(0, end - Date.now()); set("d", Math.floor(ms / 864e5)); set("h", pad(Math.floor(ms % 864e5 / 36e5))); set("m", pad(Math.floor(ms % 36e5 / 6e4))); }
+    tick(); setInterval(tick, 60000);
+  });
+  // update links that jump to a card on this page
+  [].forEach.call(doc.querySelectorAll("[data-lib-jump]"), function (l) { l.addEventListener("click", function (e) {
+    var c = doc.getElementById(l.getAttribute("data-lib-jump")); if (!c) return; e.preventDefault();
+    c.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); var f = c.querySelector("a"); if (f) f.focus({ preventScroll: true }); }); });
+  // each timeline bar shows its dates after the name
+  [].forEach.call(doc.querySelectorAll(".lib-tl__bar"), function (bar) { if (bar.querySelector(".lib-tl__dates")) return;
+    var a = d(bar.getAttribute("data-lib-start")), b = d(bar.getAttribute("data-lib-end")); if (!a || !b) return;
+    var s = doc.createElement("span"); s.className = "lib-tl__dates"; s.textContent = MON[a.getMonth()] + " " + a.getDate() + " – " + MON[b.getMonth()] + " " + b.getDate(); bar.appendChild(s); });
+  // the toolkit cards' dates read "Jan 18 – Feb 21, 2027"
+  [].forEach.call(doc.querySelectorAll(".lib-tk .lib-tag > div"), function (x) { x.textContent = x.textContent.replace(/ to /, " – "); });
+})();

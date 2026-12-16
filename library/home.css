@@ -1,0 +1,150 @@
+/* MLILY U 3.0 home (/): the page CSS that Designer cannot hold. Moved out of the page head 2026-12-15 so the page code stays short;
+   loaded from the page head after shell.css. Layout and colours live on the Designer classes. */
+/* /library: what Designer can't hold (gradients with variables, pseudo-elements, keyframes, masks, attribute states). Layout and colours live on the classes. */
+.lib{position:relative;z-index:1}
+.lib-aura{height:min(980px,115vh);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)}
+.lib-aura__a,.lib-aura__b{will-change:transform}
+.lib-aura__a{background:radial-gradient(42% 46% at 28% 34%,var(--_theme---aura-a),transparent 70%),radial-gradient(36% 40% at 78% 62%,var(--_theme---aura-a2),transparent 72%);animation:lib-aura-a 38s ease-in-out infinite alternate}
+.lib-aura__b{background:radial-gradient(34% 38% at 70% 30%,var(--_theme---aura-b),transparent 70%),radial-gradient(30% 34% at 24% 70%,var(--_theme---aura-b2),transparent 72%);animation:lib-aura-b 52s ease-in-out infinite alternate}
+@keyframes lib-aura-a{0%{transform:translate3d(-4%,-2%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-2%,5%,0) rotate(-6deg) scale(1.02)}}
+@keyframes lib-aura-b{0%{transform:translate3d(4%,2%,0) rotate(0deg) scale(1.04)}50%{transform:translate3d(-6%,-3%,0) rotate(-10deg) scale(.96)}100%{transform:translate3d(3%,-4%,0) rotate(6deg) scale(1.1)}}
+@media (max-width:991px){.lib-aura{height:min(760px,100vh)}}
+.lib-composer{background-image:radial-gradient(42% 70% at 34% 62%,var(--_theme---composer-pool-a),transparent 72%),radial-gradient(36% 60% at 70% 70%,var(--_theme---composer-pool-b),transparent 72%)}
+.lib-composer::before{content:"";position:absolute;z-index:-1;inset:-64px -88px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--_theme---composer-haze),transparent 100%)}
+.lib-hero__search{outline:none}
+.lib-hero__search:focus-visible .lib-hero__box{outline:2px solid var(--_theme---accent);outline-offset:6px;border-radius:6px}
+.lib-chip:focus-visible,.lib-chip-sale:focus-visible,.lib-more:focus-visible{outline:2px solid var(--_theme---accent);outline-offset:2px}
+.lib-sale-card{isolation:isolate;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.lib-sale__bg{border-radius:inherit}
+.lib-sale-card:has(>.lib-sale__bg canvas){background:transparent}
+.lib-sale__bg:has(canvas)::after{display:none}
+.lib-sale__bg::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;pointer-events:none;background-size:120px 120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lib-sale__name{text-wrap:balance}
+.lib-fan--ring{transform-origin:50% 50%;will-change:transform}
+.lib-fan--ring .lib-fan__ad{transition:transform .7s cubic-bezier(.65,0,.35,1),height .7s cubic-bezier(.65,0,.35,1),filter .7s ease}
+.lib-fan--ring .lib-fan__ad.is-back{transition-duration:.35s;transition-timing-function:cubic-bezier(.45,0,.8,.4)}
+.lib-fan--ring .lib-fan__ad.is-wrap{z-index:0;transition-duration:.35s;transition-timing-function:cubic-bezier(.2,.6,.55,1)}
+.lib-fan__blur{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.lib-sale__more{outline:none}
+.lib-sale__more::before{content:"";position:absolute;inset:0;z-index:3}
+.lib-sale-card:has(.lib-sale__more:focus-visible){outline:2px solid var(--_theme---accent);outline-offset:2px}
+.lib-sale__line{transform-origin:right center}
+.lib-sale-card:hover .lib-sale__line{background-color:#fff}
+@media (max-width:767px){.lib-composer::before{inset:-32px -24px}}
+@media (prefers-reduced-motion:reduce){.lib-aura__a,.lib-aura__b{animation:none}.lib-fan--ring .lib-fan__ad{transition:none}}
+/* Panel edge (2026-12-04, Ramir: "apply this shadow for the shell ... to the dashboard as well", then "make sure we have edge curving for dashboard when
+   scrolling"): the same Runway-style edge as the product and Find Specs panels, a 1 px ring plus two faint lifts (dark: a faint light ring). The window
+   scrolls, so the panel's rounded top would slide away under the top bar; a sticky 8 px cap (main.library::before) stays just under the bar and draws the
+   corners there: frame tone outside an 8 px curve, the ring on the curve, reaching 10 px past the panel's sides over its ring and lifts (fading out). At the
+   top of the page it sits exactly on the panel's own corners. It follows the rail like the panel (248 px expanded, 64 px compact). Desktop only (992 px+). */
+:root{--pnl-ring:rgba(255,255,255,.06);--pnl-lift:rgba(0,0,0,.2)}
+.theme-light{--pnl-ring:rgba(0,0,0,.05);--pnl-lift:rgba(19,19,22,.04)}
+@media (min-width:992px){
+.library__panel{box-shadow:0 0 0 1px var(--pnl-ring),0 1px 2px var(--pnl-lift),0 2px 8px var(--pnl-lift)}
+main.library::before{content:"";display:block;position:sticky;top:64px;z-index:2;height:8px;margin:0 2px -8px 238px;pointer-events:none;transition:margin-left .2s cubic-bezier(.215,.61,.355,1);background-repeat:no-repeat;
+background-image:radial-gradient(circle at 100% 100%,transparent 7.5px,var(--pnl-ring) 8.5px,var(--pnl-ring) 8.75px,transparent 9.5px),radial-gradient(circle at 100% 100%,transparent 7.5px,var(--_theme---frame) 8.5px),linear-gradient(var(--_theme---frame),transparent),radial-gradient(circle at 0 100%,transparent 7.5px,var(--pnl-ring) 8.5px,var(--pnl-ring) 8.75px,transparent 9.5px),radial-gradient(circle at 0 100%,transparent 7.5px,var(--_theme---frame) 8.5px),linear-gradient(var(--_theme---frame),transparent);
+background-size:9px 9px,9px 9px,9px 8px,9px 9px,9px 9px,9px 8px;
+background-position:9px -1px,9px -1px,0 0,calc(100% - 9px) -1px,calc(100% - 9px) -1px,100% 0}
+html[data-rail="compact"] main.library::before,html[data-rail="overlay"] main.library::before{margin-left:54px}
+}
+@media (prefers-reduced-motion:reduce){main.library::before{transition:none}}
+/* Sales calendar strip + modal (2026-12-04): what Designer can't hold. The strip, modal, month grid (cells + day-state combos), rows and toast are Designer
+   elements and classes; this keeps pseudo-elements, :has/:popover-open/[open] states, keyframes and the gradients with variables. */
+.lib-strip__cta{position:static}
+.lib-strip__cta::before{content:"";position:absolute;inset:0;border-radius:16px}
+.lib-strip__cta:focus-visible{outline:none}
+.lib-strip:has(.lib-strip__cta:focus-visible){outline:2px solid var(--_theme---link);outline-offset:2px}
+.lib-strip__thumb::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:soft-light;pointer-events:none;background-size:120px 120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lib-modal[open]{display:block;animation:lib-modal-in .26s cubic-bezier(.2,.7,.2,1)}
+.lib-modal::backdrop{background:rgba(0,0,0,.66);animation:lib-fade .26s ease}
+html.theme-light .lib-modal::backdrop{background:rgba(16,24,32,.55)}
+.lib-modal.is-closing{animation:lib-modal-out .17s ease-in forwards}
+.lib-modal.is-closing::backdrop{animation:lib-fade-out .17s ease-in forwards}
+@keyframes lib-modal-in{from{opacity:0;translate:0 14px;scale:.985}}
+@keyframes lib-modal-out{to{opacity:0;translate:0 8px;scale:.99}}
+@keyframes lib-fade{from{opacity:0}}
+@keyframes lib-fade-out{to{opacity:0}}
+html:has(.lib-modal[open]){overflow:hidden}
+.lib-modal :is(a,button,summary):focus-visible{outline:2px solid var(--_theme---link);outline-offset:2px}
+.lib-modal__title:focus,.lib-modal__h3:focus{outline:none}
+.lib-modal__title{text-wrap:balance}
+.lib-mcal__nav[aria-disabled="true"]{opacity:.4;cursor:default}
+.lib-mcal__key--now{background-image:linear-gradient(90deg,var(--_theme---text) 0 7px,var(--_theme---chip-line) 7px)}
+.lib-mcal__key--next{background-image:linear-gradient(90deg,var(--_theme---line-hover) 0 7px,var(--_theme---switch-track) 7px)}
+.lib-mo__d.is-today::after{content:"";position:absolute;inset:3px;border:2px solid currentColor;border-radius:4px}
+.lib-mrow__head::-webkit-details-marker{display:none}
+.lib-mrow__head:not(.lib-mrow__head--static):hover .lib-mrow__name{text-decoration:underline;text-underline-offset:3px}
+.lib-mrow__acc[open] .lib-mrow__chev{transform:rotate(180deg)}
+.lib-mrow__acc{interpolate-size:allow-keywords}
+.lib-mrow__acc::details-content{height:0;overflow:clip;transition:height .24s cubic-bezier(.2,.7,.2,1),content-visibility .24s allow-discrete}
+.lib-mrow__acc[open]::details-content{height:auto}
+.lib-toast{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.lib-toast:popover-open{display:flex;animation:lib-toast-in .22s cubic-bezier(.2,.7,.2,1)}
+.lib-toast__msg{text-wrap:pretty}
+.lib-toast__x:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@keyframes lib-toast-in{from{opacity:0;transform:translate(-50%,8px)}}
+@media (prefers-reduced-motion:reduce){.lib-modal[open],.lib-modal::backdrop,.lib-modal.is-closing,.lib-modal.is-closing::backdrop,.lib-toast:popover-open{animation:none}.lib-mrow__acc::details-content,.lib-mrow__chev{transition:none}}
+/* HOME ROUND (2026-12-15, port of :5250 Twin): what Designer can't hold for the new home. Layout and colours live on the classes; this keeps the
+   gradients, pseudo-elements, keyframes and the one-line dates. */
+.lib-tl__month::before{content:"";position:absolute;left:0;top:-92px;bottom:0;width:1px;background:var(--_theme---month-rule,rgba(255,255,255,.04));pointer-events:none}
+.theme-light .lib-tl__dates{color:#3d4453}
+/* hero updates: quiet text, a 1 px divider between them; stacked without dividers on phones */
+.lib-hero__chips :is(.lib-chip,.lib-chip-sale){position:relative}
+.lib-hero__chips :is(.lib-chip,.lib-chip-sale)::before{content:"";position:absolute;left:-10px;top:50%;width:1px;height:14px;margin-top:-7px;background:var(--_theme---update-rule,rgba(255,255,255,.16))}
+.lib-hero__chips>a:first-child::before{display:none}
+.lib-chip:hover .lib-chip__new,.lib-chip-sale:hover .lib-chip__name{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:767px){.lib-hero__chips :is(.lib-chip,.lib-chip-sale)::before{display:none}}
+/* light trace round the search: one lap every 15 s, soft; rests on hover/focus and for reduced motion */
+@property --trace-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.lib-composer::after{content:"";position:absolute;inset:-1px;z-index:1;padding:1px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--trace-a),transparent 0deg,transparent 290deg,var(--trace-tail) 330deg,var(--trace-head) 356deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;animation:lib-trace 15s linear 2s infinite;--trace-tail:rgba(164,200,225,.22);--trace-head:rgba(255,255,255,.5)}
+.theme-light .lib-composer::after{--trace-tail:rgba(0,59,149,.12);--trace-head:rgba(0,59,149,.38)}
+@keyframes lib-trace{0%{--trace-a:0deg;opacity:0}4%{opacity:1}32%{opacity:1}36%{--trace-a:360deg;opacity:0}100%{--trace-a:360deg;opacity:0}}
+.lib-composer:is(:hover,:focus-within)::after{animation-play-state:paused;opacity:0}
+/* retailer card */
+.lib-retail{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.lib-retail__title{text-wrap:balance}
+.lib-timer__n{font-variant-numeric:tabular-nums}
+.lib-retail__btn:focus-visible,.lib-tk__btn:focus-visible{outline:2px solid var(--_theme---link);outline-offset:3px}
+.lib-tk__btn:hover{border-color:var(--_theme---text)}
+/* toolkit cards: a soft Best Blue light behind the ads, brand colours only, eased fall-offs (no edges), a light grain; the WebGL layer is off here */
+.lib-tk .lib-sale__bg{display:none}
+.lib-tk .lib-cal .lib-sale-card{background:radial-gradient(ellipse 42% 80% at 79% 50%,rgba(94,138,180,.40) 0%,rgba(94,138,180,.35) 14%,rgba(94,138,180,.27) 28%,rgba(94,138,180,.18) 42%,rgba(94,138,180,.10) 56%,rgba(94,138,180,.05) 70%,rgba(94,138,180,.02) 84%,rgba(94,138,180,0) 100%),radial-gradient(ellipse 80% 170% at 80% 50%,rgba(0,59,149,.86) 0%,rgba(0,59,149,.80) 12%,rgba(0,59,149,.69) 24%,rgba(0,59,149,.55) 36%,rgba(0,59,149,.40) 48%,rgba(0,59,149,.26) 60%,rgba(0,59,149,.14) 72%,rgba(0,59,149,.06) 85%,rgba(0,59,149,0) 100%),#0f1317}
+.lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,.lib-tk .lib-cal .lib-sale-card[data-lib-soon]{background:radial-gradient(ellipse 42% 80% at 79% 50%,rgba(94,138,180,.28) 0%,rgba(94,138,180,.24) 14%,rgba(94,138,180,.19) 28%,rgba(94,138,180,.13) 42%,rgba(94,138,180,.07) 56%,rgba(94,138,180,.035) 70%,rgba(94,138,180,.014) 84%,rgba(94,138,180,0) 100%),radial-gradient(ellipse 80% 170% at 80% 50%,rgba(0,59,149,.72) 0%,rgba(0,59,149,.67) 12%,rgba(0,59,149,.58) 24%,rgba(0,59,149,.46) 36%,rgba(0,59,149,.33) 48%,rgba(0,59,149,.22) 60%,rgba(0,59,149,.12) 72%,rgba(0,59,149,.05) 85%,rgba(0,59,149,0) 100%),#0f1317}
+.theme-light .lib-tk .lib-cal .lib-sale-card,.theme-light .lib-tk .lib-cal .lib-sale-card[data-lib-soon]{background:radial-gradient(ellipse 34% 62% at 80% 52%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 62% 130% at 82% 50%,rgba(164,200,225,.95) 0%,rgba(164,200,225,.4) 50%,rgba(164,200,225,0) 88%),#eef3f8}
+.lib-tk .lib-sale-card{position:relative}
+.lib-tk .lib-sale-card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.lib-tk .lib-sale-card>:not(.lib-sale__bg){position:relative;z-index:1}
+.theme-light .lib-tk .lib-sale-card{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
+/* the state and the dates as one quiet line: "Next · Jan 18 – Feb 21, 2027" (no pills) */
+.lib-tk .lib-tags{display:flex;align-items:center;gap:8px;margin:0;color:var(--_theme---text-read);font-size:14px;line-height:20px;white-space:nowrap}
+.lib-tk .lib-tag{display:contents}
+.lib-tk .lib-tag .lib-tag__ico{order:-1;width:16px;height:16px;flex:none}
+.lib-tk .lib-tag:has([data-lib-when]) .lib-tag__ico{display:none}
+.lib-tk [data-lib-when]{color:var(--_theme---text);font-weight:500}
+.lib-tk .lib-tag:has([data-lib-when])+.lib-tag>div::before{content:"\00b7";margin-right:8px}
+.theme-light .lib-sale__line{background-color:rgba(16,24,32,.35)!important}
+.theme-light .lib-sale-card:hover .lib-sale__line{background-color:#101820!important}
+/* the toolkits title holds one line where its column is narrow (992-1279 px): one step down the site scale */
+@media (min-width:992px) and (max-width:1279px){.lib-tk__title{font-size:17px;line-height:22px}.lib-tk__line{font-size:13px;line-height:20px}}
+/* Explore cards */
+.lib-wayz__card:focus-visible{outline:2px solid var(--_theme---link);outline-offset:2px}
+.lib-wayz__card:hover .lib-wayz__name{text-decoration:none}
+/* Ecommerce Guide banner: soft brand glows that drift on their own loops (19-31 s), a fine grain over them; dark in both themes; still for reduced motion */
+@property --g-gold-x{syntax:"<percentage>";inherits:false;initial-value:83%}
+@property --g-gold-y{syntax:"<percentage>";inherits:false;initial-value:12%}
+@property --g-sky-x{syntax:"<percentage>";inherits:false;initial-value:57%}
+@property --g-sky-y{syntax:"<percentage>";inherits:false;initial-value:10%}
+@property --g-edge-x{syntax:"<percentage>";inherits:false;initial-value:93%}
+@property --g-edge-y{syntax:"<percentage>";inherits:false;initial-value:54%}
+@property --g-best-x{syntax:"<percentage>";inherits:false;initial-value:46%}
+@property --g-best-y{syntax:"<percentage>";inherits:false;initial-value:93%}
+@property --g-left-x{syntax:"<percentage>";inherits:false;initial-value:7%}
+@property --g-left-y{syntax:"<percentage>";inherits:false;initial-value:67%}
+.lib-guide::before{content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;background:radial-gradient(30% 34% at 17% 19%,#101820 0%,rgba(16,24,32,0) 100%),radial-gradient(30% 40% at var(--g-gold-x) var(--g-gold-y),rgba(210,228,240,.5) 0%,rgba(210,228,240,0) 100%),radial-gradient(28% 30% at var(--g-sky-x) var(--g-sky-y),rgba(164,200,225,.6) 0%,rgba(164,200,225,0) 100%),radial-gradient(20% 50% at var(--g-edge-x) var(--g-edge-y),rgba(94,138,180,.75) 0%,rgba(94,138,180,0) 100%),radial-gradient(50% 26% at var(--g-best-x) var(--g-best-y),rgba(0,59,149,1) 0%,rgba(0,59,149,0) 100%),radial-gradient(22% 30% at 91% 91%,rgba(94,138,180,.45) 0%,rgba(94,138,180,0) 100%),radial-gradient(18% 50% at var(--g-left-x) var(--g-left-y),rgba(94,138,180,.6) 0%,rgba(94,138,180,0) 100%),#101820;animation:g-gold 23s ease-in-out infinite alternate,g-sky 19s ease-in-out infinite alternate,g-edge 29s ease-in-out infinite alternate,g-best 31s ease-in-out infinite alternate,g-left 26s ease-in-out infinite alternate}
+@keyframes g-gold{0%{--g-gold-x:83%;--g-gold-y:12%}50%{--g-gold-x:66%;--g-gold-y:22%}100%{--g-gold-x:90%;--g-gold-y:30%}}
+@keyframes g-sky{0%{--g-sky-x:57%;--g-sky-y:10%}50%{--g-sky-x:76%;--g-sky-y:6%}100%{--g-sky-x:40%;--g-sky-y:16%}}
+@keyframes g-edge{0%{--g-edge-x:93%;--g-edge-y:54%}50%{--g-edge-x:88%;--g-edge-y:30%}100%{--g-edge-x:95%;--g-edge-y:80%}}
+@keyframes g-best{0%{--g-best-x:46%;--g-best-y:93%}50%{--g-best-x:70%;--g-best-y:90%}100%{--g-best-x:26%;--g-best-y:95%}}
+@keyframes g-left{0%{--g-left-x:7%;--g-left-y:67%}50%{--g-left-x:10%;--g-left-y:40%}100%{--g-left-x:5%;--g-left-y:86%}}
+.lib-guide::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:soft-light;background-size:160px 160px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.lib-composer::after{animation:none;opacity:0}.lib-guide::before{animation:none}}
