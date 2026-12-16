@@ -7,7 +7,7 @@ Use this file to bring the :5250 prototype in line with Webflow and to pick the 
 
 | Page | Path | Webflow page | Scripts pinned |
 |---|---|---|---|
-| Home (dashboard) | / | Home - Gated University | shell.css + shell.js @e2fe415, library/home.css + library/home.js @e2fe415 (page code = short tags since 12-15; sale-bg.js dropped) |
+| Home (dashboard) | / | Home - Gated University | shell.css + shell.js @e2fe415, library/home.css + library/home.js @3f2391a (page code = short tags since 12-15; sale-bg.js dropped) |
 | Find Specs | /find-specs | Find Specs | shell.js @90a4b7b, find-specs.js @db9c79f, shell.css @a56eda8, find-specs.css @770dc01 |
 | Products index | /products | Products (site root) | shell.js @90a4b7b, shell.css @770dc01, inline page code (filters, counts, sort, list view, card links) |
 | Mattresses ×7 | /products/mattresses/&lt;slug&gt; | Mattresses Template (folder Products) | pdp.js @52c7f86, shell.js @90a4b7b (kind crumb → /products?type=&lt;kind&gt;), pdp CSS @52c7f86 |
@@ -155,3 +155,10 @@ Ramir: "Yes, move it". Sales has a new Option field **Sale type** (Consumer / Re
 - home.js: data-countdown accepts a CMS date and counts to the next midnight after the end date (still accepts ms); the hero line hides when there is no retailer item.
 To change the offer: edit the Retailer sale item in Sales. Only one Retailer item should be live at a time (the list shows the earliest start date).
 - Done after the push: Home footer pins home.js @2da747d; countdown on staging reads 47 d 05 h 58 m at Dec 15 18:01 (ends Feb 1 00:00), checked dark 867 px + light 375 px.
+
+**Timeline, three months (2026-12-16, Ramir: "reduce months shown so president's day text isn't seeping out on mobile or possibly desktop"; "Pushed"):**
+- home.js @3f2391a: TL_MONTHS = 3 (was five); month spans past the third are hidden, so the Designer's 5 spans can stay. home.css: phone bar sides 10 px; under 360 px the name ends in "…".
+- Designer: lib-tl__name at tiny gets flex-shrink 1 + min-width 0 (the base flex-shrink 0 stopped the "…"); lib-tl__today z-index 0 and lib-tl__bar z-index 1, so the Today line runs behind the bars (it crossed "Retailer sale" once the months widened), as in Twin.
+- Home head + footer pin home.css/home.js @3f2391a; published, checked 320–1728: every name ends inside its bar (Presidents Day 132 px bar at 375, was 79), 3 months, no sideways scroll, no console errors, dark + light.
+- Twin: same change @e8fc037 (?tl5before = five months).
+
