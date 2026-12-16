@@ -47,11 +47,13 @@
   });
   // the hero shows one sale chip: the next sale that hasn't ended (the list is sorted by start date)
   var shown = false; chips.forEach(function (a) { if (a.hasAttribute("data-lib-ended")) return; if (shown) a.style.display = "none"; shown = true; });
-  // the timeline: five months from this one, the sales as bars, today as a line (Designer lays the months out evenly; this places them by date)
-  var tl = doc.querySelector("[data-lib-tl]");
+  /* the timeline: three months from this one (was five; 2026-12-16, Ramir: "reduce months shown so president's day text isn't seeping out on mobile or
+     possibly desktop"), the sales as bars, today as a line. The Designer lays the months out evenly; this places them by date and hides any month span
+     past the third. */
+  var tl = doc.querySelector("[data-lib-tl]"), TL_MONTHS = 3;
   if (tl) {
-    var from = new Date(t.getFullYear(), t.getMonth(), 1), to = new Date(t.getFullYear(), t.getMonth() + 5, 1), pct = function (x) { return Math.max(0, Math.min(100, (x - from) / (to - from) * 100)); };
-    [].forEach.call(tl.querySelectorAll(".lib-tl__month"), function (el, i) { var m = new Date(from.getFullYear(), from.getMonth() + i, 1);
+    var from = new Date(t.getFullYear(), t.getMonth(), 1), to = new Date(t.getFullYear(), t.getMonth() + TL_MONTHS, 1), pct = function (x) { return Math.max(0, Math.min(100, (x - from) / (to - from) * 100)); };
+    [].forEach.call(tl.querySelectorAll(".lib-tl__month"), function (el, i) { if (i >= TL_MONTHS) { el.style.display = "none"; return; } var m = new Date(from.getFullYear(), from.getMonth() + i, 1);
       el.style.position = "absolute"; el.style.top = "0"; el.style.left = pct(m) + "%"; el.textContent = MON[m.getMonth()] + (m.getMonth() === 0 || i === 0 ? " " + m.getFullYear() : ""); });
     [].forEach.call(tl.querySelectorAll(".lib-tl__bar"), function (b) { var a = d(b.getAttribute("data-lib-start")), e = d(b.getAttribute("data-lib-end"));
       if (!a || !e || status(a, e).k === "ended" || a >= to) { b.style.display = "none"; return; } var x = pct(a), y = pct(new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1)); b.style.left = x + "%"; b.style.width = (y - x) + "%"; });
