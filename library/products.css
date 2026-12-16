@@ -49,6 +49,7 @@
 @media (max-width:991px){
 .pidx-filters-toggle[aria-expanded="true"]{background-color:var(--_theme---card)}
 [data-pidx-root]:not(.pidx-facets-open) .pidx-facets{display:none}
+[data-pidx-root].pidx-facets-open .pidx-facets{display:flex} /* the Designer class hides the filters below 992 px so the canvas matches the closed state (12-15) */
 }
 /* List view: the same cards in rows (picture, name + card line, then that type's own CMS facts), one header row per section. */
 [data-pidx="mattresses"],[data-pidx="pillows"]{--pidx-cols:3}
