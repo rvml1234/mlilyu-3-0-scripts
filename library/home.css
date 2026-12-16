@@ -148,3 +148,6 @@ html:has(.lib-modal[open]){overflow:hidden}
 @keyframes g-left{0%{--g-left-x:7%;--g-left-y:67%}50%{--g-left-x:10%;--g-left-y:40%}100%{--g-left-x:5%;--g-left-y:86%}}
 .lib-guide::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:soft-light;background-size:160px 160px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){.lib-composer::after{animation:none;opacity:0}.lib-guide::before{animation:none}}
+/* light theme: the toolkit cards are pale, so their dates line and icons read in ink, not white (2026-12-15) */
+.theme-light .lib-tk .lib-sale-card .lib-tag,.theme-light .lib-tk .lib-sale-card .lib-tag>div,.theme-light .lib-tk .lib-sale-card .lib-tag svg{color:rgba(16,24,32,.72)!important}
+.theme-light .lib-tk .lib-sale-card .lib-tag>span{color:#101820!important}

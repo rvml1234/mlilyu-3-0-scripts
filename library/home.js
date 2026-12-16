@@ -285,5 +285,5 @@
     var a = d(bar.getAttribute("data-lib-start")), b = d(bar.getAttribute("data-lib-end")); if (!a || !b) return;
     var s = doc.createElement("span"); s.className = "lib-tl__dates"; s.textContent = MON[a.getMonth()] + " " + a.getDate() + " – " + MON[b.getMonth()] + " " + b.getDate(); bar.appendChild(s); });
   // the toolkit cards' dates read "Jan 18 – Feb 21, 2027"
-  [].forEach.call(doc.querySelectorAll(".lib-tk .lib-tag > div"), function (x) { x.textContent = x.textContent.replace(/ to /, " – "); });
+  [].forEach.call(doc.querySelectorAll(".lib-tk .lib-tag > div"), function (x) { x.textContent = x.textContent.replace(/(\d) to (?=[A-Z])/, "$1 – ");   /* only between two dates: "Dates to be announced" stays as it is */ });
 })();
