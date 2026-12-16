@@ -134,3 +134,16 @@ Checked against MAIN: page height 3900 vs 3901 (1440), 3907 vs 3911 (820), 3668 
 Staging unchanged: 3900 / 3907 / 3668 px at 1440 / 820 / 375, both themes, console clean.
 
 **Timeline canvas defaults (2026-12-15):** Ramir asked whether the sales calendar needs Webflow tweaks. It is placed by home.js on staging (months, bars, Today line by date); the Designer classes now hold matching defaults so the canvas reads right: lib-tl__months display flex (5 even months), lib-tl__bar.lib-tl__bar--store left 0%/width 41% (Dec 1 – Jan 31), lib-tl__today left 9.5%. Presidents Day bar default stays 31.8%/23.2%. Staging unchanged (script still sets every position).
+
+**Sitewide canvas audit (12-15).** Every staging page was compared with and without its page code. Without page code is roughly what the Designer canvas shows.
+- Placeholder rail pages, Brand, Campaigns, Downloads, Training, Floor tools, Display, Ecommerce Guide, What's new, Help, FR and Sign out: no difference.
+- Fixed in Designer classes:
+  - Find Specs showed all five tab panels stacked on the canvas, about 4300 px tall. Now `specs-panel` is display none, a new combo `specs-panel.is-active` is display flex, and the Mattresses panel carries `is-active`. `specs-item__group` is display none; the page code still shows the first header of each group on staging.
+  - Home `lib-aura` is 760 px tall at medium, matching home.css.
+- Waiting on a push:
+  - Products filters on tablet and phone: the canvas shows them open, staging shows them closed. Commit 16e2320 adds the open rule to products.css. After the push, repin /products and set `pidx-facets` medium to display none.
+- Left as they are, because Designer classes can't express them (CMS-empty `:has` rules, `data-extra`, `aria-selected`):
+  - PDP: empty fact cells and empty-list states show on the canvas.
+  - PDP: the hero image versus the compact image depends on which CMS fields are empty.
+  - Products: the extra filter options show expanded on the canvas.
+  - Find Specs: the current tab underline doesn't show on the canvas.
