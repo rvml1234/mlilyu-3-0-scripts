@@ -293,3 +293,30 @@
   // the toolkit cards' dates read "Jan 18 – Feb 21, 2027"
   [].forEach.call(doc.querySelectorAll(".lib-tk .lib-tag > div"), function (x) { x.textContent = x.textContent.replace(/(\d) to (?=[A-Z])/, "$1 – ");   /* only between two dates: "Dates to be announced" stays as it is */ });
 })();
+/* Explore MLILY U (2026-12-16, port of :5250 js/library.js wireWayVideos + wireWayTrace; Ramir: "push the features cards and videos to staging" / "as well as the text trace"):
+   1. The Products and Training feature cards play their films (.lib-wayz__film) only while on screen, muted and looping (publishing drops those attributes from the markup);
+      reduced motion keeps the poster.
+   2. A light trace on "Explore MLILY U": as the section scrolls in (GSAP ScrollTrigger, scrubbed), a band of light crosses the title left to right and leaves it at full
+      ink, then the lede's words brighten one by one. Reduced motion, no ScrollTrigger or ?wztracebefore = the plain heading. Styles in home.css (.is-trace). */
+(function () {
+  var doc = document, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [].forEach.call(doc.querySelectorAll(".lib-wayz__film"), function (v) {
+    v.muted = true; v.loop = true; v.setAttribute("playsinline", "");
+    if (still) { v.removeAttribute("autoplay"); v.pause(); return; }
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: 0.25 }).observe(v);
+  });
+  var head = doc.querySelector(".lib-wayz__head");
+  if (!head || still || !window.gsap || !window.ScrollTrigger || /[?&#]wztracebefore\b/.test(location.href)) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var t = head.querySelector(".lib-wayz__title"), l = head.querySelector(".lib-wayz__lede");
+  if (!t) return;
+  head.style.setProperty("--tr-ink", getComputedStyle(t).color);
+  if (l) l.innerHTML = l.textContent.split(" ").map(function (w) { var s = doc.createElement("span"); s.className = "lib-wayz__w"; s.textContent = w; return s.outerHTML; }).join(" ");
+  head.classList.add("is-trace");
+  var tl = gsap.timeline({ scrollTrigger: { trigger: head, start: "top 92%", end: "top 38%", scrub: 0.8 } });
+  tl.fromTo(t, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", ease: "none", duration: 1 }, 0);
+  if (l) tl.fromTo(l.querySelectorAll(".lib-wayz__w"), { opacity: 0.22 }, { opacity: 1, ease: "none", duration: 0.28, stagger: 0.045 }, 0.3);
+  window.addEventListener("load", function () { ScrollTrigger.refresh(); }, { once: true });
+  setTimeout(function () { ScrollTrigger.refresh(); }, 800);
+})();

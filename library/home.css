@@ -154,3 +154,25 @@ html:has(.lib-modal[open]){overflow:hidden}
 /* timeline, three months (2026-12-16): phones give the bar 10 px sides so a name fits inside it; under 360 a name that still can't fit ends in "…" */
 @media (max-width:767px){.lib-tl .lib-tl__bar{padding-left:10px;padding-right:10px}}
 @media (max-width:359px){.lib-tl .lib-tl__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* EXPLORE FEATURE CARDS (2026-12-16, port of :5250): Products and Training fill their card with a film (Designer: combo is-feature on lib-wayz__card / __img / __text /
+   __name / __line, a video.lib-wayz__film in the picture span). Here only what Designer can't hold: the dark fade under the words and the slow zoom on hover. No shadows. */
+.lib-wayz__card.is-feature::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(to top, rgba(5, 7, 9, .86) 0%, rgba(5, 7, 9, .62) 22%, rgba(5, 7, 9, .28) 46%, rgba(5, 7, 9, 0) 70%); }
+.lib-wayz__card.is-feature .lib-wayz__img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.lib-wayz__card.is-feature:hover .lib-wayz__img { transform: scale(1.03); }
+.lib-wayz__card.is-feature .lib-wayz__text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+@media (prefers-reduced-motion: reduce) { .lib-wayz__card.is-feature .lib-wayz__img { transition: none; } .lib-wayz__card.is-feature:hover .lib-wayz__img { transform: none; } }
+
+/* EXPLORE HEADING LIGHT TRACE (2026-12-16, port of :5250): only once home.js adds .is-trace. The title is filled with a 300%-wide gradient (full ink | a band of light |
+   dim ink); GSAP scrubs background-position 100% → 0%, so the light crosses the words and leaves them at full ink. The light is the letters' own fill, no glow.
+   Dark: Good-Blue-to-white band; light theme (html.theme-light): Best Blue band. --tr-ink is the title's own colour, set by home.js. */
+.lib-wayz__head.is-trace { --tr-dim: rgba(255, 255, 255, .16); --tr-edge: #5e9be0; --tr-core: #ffffff; --tr-ink2: #cfe3f5; }
+.theme-light .lib-wayz__head.is-trace { --tr-dim: rgba(16, 24, 32, .22); --tr-edge: #003b95; --tr-core: #2f6fd0; --tr-ink2: var(--tr-ink); }
+.lib-wayz__head.is-trace .lib-wayz__title {
+  width: fit-content; max-width: 100%;
+  background-image: linear-gradient(100deg, var(--tr-ink) 0%, var(--tr-ink) 43%, var(--tr-ink2) 45.5%, var(--tr-edge) 47.5%, var(--tr-core) 50%, var(--tr-edge) 52.5%, var(--tr-dim) 57%, var(--tr-dim) 100%);
+  background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.lib-wayz__head.is-trace .lib-wayz__w { display: inline-block; opacity: .22; will-change: opacity; }
