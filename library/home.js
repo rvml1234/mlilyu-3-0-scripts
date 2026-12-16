@@ -266,12 +266,13 @@
   var n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   // the retailer sale: days left in the hero line; card and line leave once it has ended
   var rc = doc.getElementById("card-retailer"), rw = doc.querySelector("[data-lib-retail-when]"), rg = rw && rw.closest("a");
+  if (!rc && rg) rg.style.display = "none"; // no retailer sale in the CMS: no hero line either
   if (rc) { var a = d(rc.getAttribute("data-lib-start")), b = d(rc.getAttribute("data-lib-end"));
     if (a && b) { if (t > b) { rc.style.display = "none"; if (rg) rg.style.display = "none"; }
       else if (rw) { var left = Math.round((b - t) / 864e5); rw.textContent = t < a ? "starts " + MON[a.getMonth()] + " " + a.getDate() : left === 0 ? "Last day" : left + (left === 1 ? " day left" : " days left"); } } }
   // the countdown: days, hours and minutes to the end of the sale, once a minute
   [].forEach.call(doc.querySelectorAll("[data-countdown]"), function (el) {
-    var end = +el.getAttribute("data-countdown"), pad = function (v) { return ("0" + v).slice(-2); };
+    var raw = el.getAttribute("data-countdown") || "", end = /^\d+$/.test(raw) ? +raw : (function () { var x = d(raw); return x ? +new Date(x.getFullYear(), x.getMonth(), x.getDate() + 1) : 0; })(), pad = function (v) { return ("0" + v).slice(-2); };
     function set(k, v) { var x = el.querySelector('[data-t="' + k + '"]'); if (x) x.textContent = v; }
     function tick() { var ms = Math.max(0, end - Date.now()); set("d", Math.floor(ms / 864e5)); set("h", pad(Math.floor(ms % 864e5 / 36e5))); set("m", pad(Math.floor(ms % 36e5 / 6e4))); }
     tick(); setInterval(tick, 60000);

@@ -146,3 +146,11 @@ Staging unchanged: 3900 / 3907 / 3668 px at 1440 / 820 / 375, both themes, conso
   - PDP: the hero image versus the compact image depends on which CMS fields are empty.
   - Products: the extra filter options show expanded on the canvas.
   - Find Specs: the current tab underline doesn't show on the canvas.
+
+## Retailer sale in the CMS (12-15)
+Ramir: "Yes, move it". Sales has a new Option field **Sale type** (Consumer / Retailer) plus retailer-only fields: Photo, Photo description, Offer 1–3 amount + products. Item **Retailer sale** (slug retailer-sale, 2026-12-01 → 2027-01-31, placeholder dates). Presidents Day + Next sale = Consumer.
+- The six existing Sales lists on Home also filter Sale type = Consumer, so the retailer item never shows as a toolkit card, chip or second bar.
+- Two new one-item lists (Sale type = Retailer, limit 1, empty state hidden): one wraps the `lib-retail` card (DOM id card-retailer kept via domId), one wraps the `lib-tl__bar--store` bar in the timeline track.
+- Bound: card title = Name, photo + alt = Photo + Photo description, dates line = Dates shown, card data-lib-start/end + bar data-lib-start/end = Start/End date, timer data-countdown = End date, bar name = Short name, each offer line = amount (lib-retail__off) + products (new class lib-retail__what); lib-retail__item is now flex with a 0.3em gap.
+- home.js: data-countdown accepts a CMS date and counts to the next midnight after the end date (still accepts ms); the hero line hides when there is no retailer item.
+To change the offer: edit the Retailer sale item in Sales. Only one Retailer item should be live at a time (the list shows the earliest start date).
