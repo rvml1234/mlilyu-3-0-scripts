@@ -192,3 +192,4 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - Less greyish, no blue: glass tint only white .02 → .01 (was .055 → .025; a navy try was rejected); toolkit cards' ground #0C0E11 in dark (was #0F1317).
 - Background light subtler: core .24 (was .36), light theme .22 (was .32).
 - 2026-12-17: home.css repinned @a63e8b0 (glass toolkits panel), published to staging; checked dark, light, 375 px. Second card kept #0F1317 in dark (older .lib-dyn+.lib-dyn rule wins) — fixed in d4d2509, waits on push.
+- 2026-12-17: home.css repinned @16bb01e (softer card light, second card ground), published + checked. Glass Edge Light mode now rgba(16,24,32,.20) (was .08, invisible at 0.5 px).
