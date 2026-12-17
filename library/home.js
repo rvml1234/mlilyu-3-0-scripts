@@ -322,13 +322,13 @@
 })();
 
 /* Hero search: typed example searches (port of :5250 wireTyper, 2026-12-17). The hint shows first, untyped; then each example is typed, held,
-   and faded out (text and caret together) before the next. Real searches, checked against Algolia "records" 12-17 (the training and specs ones
-   find their pages once the index is updated). Pauses for keyboard focus and off screen; plain hint for reduced motion. */
+   and faded out (text and caret together) before the next. Real searches, checked against Algolia "records" 12-17 (the training one
+   finds its page once the index is updated). Pauses for keyboard focus and off screen; plain hint for reduced motion. */
 (function () {
   var ph = document.querySelector("[data-hero-search] .lib-hero__placeholder");
   if (!ph || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  var LINES = [ph.textContent, "Try “Midnight ICE king”", "Try “cooling pillow”", "Try “WellFlex training video”",
-    "Try “ChiroPro queen”", "Try “adjustable base”", "Try “PowerCool Pro specs”"];
+  var LINES = [ph.textContent, "Try “Midnight ICE king”", "Try “mattress protector”", "Try “WellFlex training video”",
+    "Try “MS600”", "Try “ChiroPro queen”", "Try “adjustable base”"];
   ph.textContent = "";
   ph.classList.add("lib-typer");
   var out = document.createElement("span"), caret = document.createElement("span");

@@ -197,3 +197,4 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 ## 2026-12-17: clean light-mode search + typed examples (Ramir: "Yes, add to staging")
 - LIVE (variables, Light mode only): Composer Fill #fff; Composer Line Hover rgba(16,24,32,.20); Composer Pool A/B, Composer Haze, Aura A/A2/B/B2 all transparent (only Home's home.css uses them). Dark unchanged. = Twin's light option B.
 - Committed bfe1739, waits on push: home.js typer (hint first, then 6 real Algolia searches typed, held, faded with the caret; pauses for keyboard focus and off screen; plain hint for reduced motion); home.css typer styles, icon Best Blue light / Good Blue dark, edge light 9 s. Tested by injection on staging 12-17 (light): types, fades, white card, no pools/haze.
+- Examples changed 12-17 (Ramir): Midnight ICE king, mattress protector, WellFlex training video, MS600, ChiroPro queen, adjustable base.
