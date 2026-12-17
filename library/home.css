@@ -194,7 +194,7 @@ html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card{background-image:radial-g
 html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card[data-lib-soon]{background-image:radial-gradient(ellipse 42% 80% at 79% 50%,rgba(94,138,180,.168) 0%,rgba(94,138,180,.144) 14%,rgba(94,138,180,.114) 28%,rgba(94,138,180,.078) 42%,rgba(94,138,180,.042) 56%,rgba(94,138,180,.021) 70%,rgba(94,138,180,.008) 84%,rgba(94,138,180,0) 100%),radial-gradient(ellipse 80% 170% at 80% 50%,rgba(0,59,149,.432) 0%,rgba(0,59,149,.402) 12%,rgba(0,59,149,.348) 24%,rgba(0,59,149,.276) 36%,rgba(0,59,149,.198) 48%,rgba(0,59,149,.132) 60%,rgba(0,59,149,.072) 72%,rgba(0,59,149,.03) 85%,rgba(0,59,149,0) 100%)}
 /* hero search typer + some life (2026-12-17, port of :5250): text and caret fade together; caret solid while typing, soft blink while held;
    white caret on dark, the text's grey on light (the card is white there); search icon Best Blue on light, Good Blue on dark; edge light every 9 s */
-.lib-typer{display:flex;align-items:center;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
+.lib-typer{display:flex;align-items:center;height:var(--_type---text--line,24px);transition:opacity .4s cubic-bezier(.4,0,.2,1)}   /* fixed line height: the bar no longer shrinks 6 px while the field is empty between examples (12-17) */
 .lib-typer.is-out{opacity:0}
 .lib-typer__text{white-space:pre;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .lib-typer__caret{flex:none;width:1.5px;height:18px;margin-left:2px;background:#fff;animation:lib-caret-soft 1.1s ease-in-out infinite}
