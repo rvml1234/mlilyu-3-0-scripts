@@ -192,4 +192,4 @@ html:not(.theme-light) .lib-tl :is(.lib-tl__name,.lib-tl__month,.lib-tl__today-l
 .lib-tk .lib-sale-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .theme-light .lib-tk .lib-sale-card::after{box-shadow:inset 0 0 0 1px rgba(16,24,32,.05)}
 /* less greyish, no blue (2026-12-17): only a trace of white on the glass (above), darker neutral card ground in dark */
-html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card{background-color:#0c0e11}
+html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card,html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card[data-lib-soon]{background-color:#0c0e11}
