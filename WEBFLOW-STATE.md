@@ -191,3 +191,4 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - home.css: lib-tk isolation; ::before Best Blue light behind the panel (inset -120px -14% -170px); ::after glass tint + 24 px backdrop blur; toolkit cards keep their solid ground + their own much fainter 1 px inset edge (white 6% / ink 5%).
 - Less greyish, no blue: glass tint only white .02 → .01 (was .055 → .025; a navy try was rejected); toolkit cards' ground #0C0E11 in dark (was #0F1317).
 - Background light subtler: core .24 (was .36), light theme .22 (was .32).
+- 2026-12-17: home.css repinned @a63e8b0 (glass toolkits panel), published to staging; checked dark, light, 375 px. Second card kept #0F1317 in dark (older .lib-dyn+.lib-dyn rule wins) — fixed in d4d2509, waits on push.
