@@ -166,8 +166,8 @@ html:has(.lib-modal[open]){overflow:hidden}
 
 /* EXPLORE HEADING LIGHT TRACE (2026-12-16, port of :5250): only once home.js adds .is-trace. The title is filled with a 300%-wide gradient (full ink | a band of light |
    dim ink); GSAP scrubs background-position 100% → 0%, so the light crosses the words and leaves them at full ink. The light is the letters' own fill, no glow.
-   Dark: Good-Blue-to-white band; light theme (html.theme-light): Best Blue band. --tr-ink is the title's own colour, set by home.js. */
-.lib-wayz__head.is-trace { --tr-dim: rgba(255, 255, 255, .16); --tr-edge: #5e9be0; --tr-core: #ffffff; --tr-ink2: #cfe3f5; }
+   Dark: Good-Blue-to-white band; light theme (html.theme-light): Best Blue band. --tr-ink is the title's theme colour (--_theme---text), so it follows a theme switch (12-17). */
+.lib-wayz__head.is-trace { --tr-ink: var(--_theme---text); --tr-dim: rgba(255, 255, 255, .16); --tr-edge: #5e9be0; --tr-core: #ffffff; --tr-ink2: #cfe3f5; }
 .theme-light .lib-wayz__head.is-trace { --tr-dim: rgba(16, 24, 32, .22); --tr-edge: #003b95; --tr-core: #2f6fd0; --tr-ink2: var(--tr-ink); }
 .lib-wayz__head.is-trace .lib-wayz__title {
   width: fit-content; max-width: 100%;

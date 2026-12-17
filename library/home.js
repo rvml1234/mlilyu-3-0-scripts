@@ -311,7 +311,7 @@
   gsap.registerPlugin(ScrollTrigger);
   var t = head.querySelector(".lib-wayz__title"), l = head.querySelector(".lib-wayz__lede");
   if (!t) return;
-  head.style.setProperty("--tr-ink", getComputedStyle(t).color);
+  // the title ink comes from the theme colour in home.css (12-17): setting it here froze the load-time colour, so after a theme switch the title went near-white on white
   if (l) l.innerHTML = l.textContent.split(" ").map(function (w) { var s = doc.createElement("span"); s.className = "lib-wayz__w"; s.textContent = w; return s.outerHTML; }).join(" ");
   head.classList.add("is-trace");
   var tl = gsap.timeline({ scrollTrigger: { trigger: head, start: "top 92%", end: "top 38%", scrub: 0.8 } });
