@@ -181,3 +181,5 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - Styles: `lib-tl__name` letter-spacing 0, padding-top 1px; `lib-tl__today-label` letter-spacing .02em; `lib-guide__btn` color #003B95. Published to staging, checked dark/light, 360/375 phone.
 - Commit d575a09 (NOT pushed yet): home.js wraps the month's year in `.lib-tl__yr`; home.css quieter year + antialiased timeline type on dark. Repin home.js/home.css after push.
 - d575a09 pushed by Ramir; Home head home.css + footer home.js repinned @d575a09, published. Staging check: months "Dec <yr>2026</yr>", year 400 at 55 %, dark names antialiased, bars #17191C, no console errors. Designer canvas snapshot shows the gray bars and Best Blue "Open the guide" (months on the canvas keep their plain text; the year span is added by home.js).
+
+- 2026-12-17: /products card images in the Pillows, Bases and Bedding lists rebound from Card image to Banner 5:4 (Designer, page 6b1474b62adf80329403c517); all 20 banner files byte-identical to imagine-art-gens *_5x4.jpg. Published to webflow.io.
