@@ -210,3 +210,9 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - Designer only, no script change (= Twin 9282e01). Home `lib-wayz__list` (grid, 12 px gap) now holds h3 `lib-wayz__grp-h` "Learn", "Sell", "Market" before Products, Floor tools and Campaigns.
 - Class `lib-wayz__grp-h`: Montserrat 500 17/24, letter-spacing -0.005em, colour Theme/Text (white dark, ink #101820 light); margin-top 20 px (small: 16 px), 0 on :first-child; margin-bottom -2 px.
 - LIVE on webflow.io, checked 12-17: 24 px tall, 10 px to the card below, 32 px above Sell/Market (28 px at 375), aligned with the cards at 1440/820/375, no sideways scroll, no console errors. Same numbers as the Twin.
+
+## 2026-12-17: Ecommerce Guide banner glitch (Ramir: "weird glitchiness when i scroll down to the ecommerce guide banner")
+- Cause: the poster (asset 6b204e40…) is the film's held frame at 1.6–2 s ("Your MLILY catalog…"), but HomeGuideFilm 1.0.1 started play at 0 s, an empty blue frame, so the banner jumped back and typed the headline again; with preload none the film also only began loading once on screen (one cold-load hitch of ~370 ms measured).
+- Fix: registered inline script HomeGuideFilm 1.0.2 (id homeguidefilm), applied to Home footer in place of 1.0.1, published. It loads the film 800 px before the banner shows (preload auto + load) and seeks to 1.6 s before the first play; loops still restart at 0 s as cut. Reduced motion still waits for the button.
+- Checked live 12-17: 1.0.2 served, film loaded ~780 px below the screen, frame at 1.6 s ready before it showed, played on from 1.6 s, no frame over 19 ms while scrolling, pause/play button and pause-off-screen work, no console errors.
+- If the film or poster changes: the poster must be the film's frame at START (1.6 s), or change START.
