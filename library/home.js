@@ -320,3 +320,43 @@
   window.addEventListener("load", function () { ScrollTrigger.refresh(); }, { once: true });
   setTimeout(function () { ScrollTrigger.refresh(); }, 800);
 })();
+
+/* Hero search: typed example searches (port of :5250 wireTyper, 2026-12-17). The hint shows first, untyped; then each example is typed, held,
+   and faded out (text and caret together) before the next. Real searches, checked against Algolia "records" 12-17 (the training and specs ones
+   find their pages once the index is updated). Pauses for keyboard focus and off screen; plain hint for reduced motion. */
+(function () {
+  var ph = document.querySelector("[data-hero-search] .lib-hero__placeholder");
+  if (!ph || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var LINES = [ph.textContent, "Try “Midnight ICE king”", "Try “cooling pillow”", "Try “WellFlex training video”",
+    "Try “ChiroPro queen”", "Try “adjustable base”", "Try “PowerCool Pro specs”"];
+  ph.textContent = "";
+  ph.classList.add("lib-typer");
+  var out = document.createElement("span"), caret = document.createElement("span");
+  out.className = "lib-typer__text"; caret.className = "lib-typer__caret"; caret.setAttribute("aria-hidden", "true");
+  out.textContent = LINES[0]; ph.appendChild(out); ph.appendChild(caret);
+  var box = ph.closest("[data-hero-search]"), line = 0, n = LINES[0].length, mode = "hold", seen = true, paused = false, t = null;
+  function tick() {
+    t = null;
+    if (paused || !seen) {
+      if (mode !== "hold" || !out.textContent) { ph.classList.remove("is-out", "is-typing"); out.textContent = LINES[line]; n = LINES[line].length; mode = "hold"; }
+      t = setTimeout(tick, 400); return;
+    }
+    var text = LINES[line];
+    if (mode === "type") {
+      n++; out.textContent = text.slice(0, n); ph.classList.add("is-typing");
+      if (n >= text.length) { mode = "hold"; ph.classList.remove("is-typing"); t = setTimeout(tick, 1800); return; }
+      t = setTimeout(tick, 38 + Math.random() * 40); return;
+    }
+    if (mode === "hold") { mode = "clear"; ph.classList.add("is-out"); t = setTimeout(tick, 420); return; }
+    if (mode === "clear") {
+      out.textContent = ""; ph.classList.remove("is-out");
+      line = line + 1 < LINES.length ? line + 1 : 1; n = 0; mode = "type"; t = setTimeout(tick, 360); return;   // the plain hint is never typed
+    }
+  }
+  if (box) {
+    box.addEventListener("focusin", function () { if (box.matches(":focus-visible")) { paused = true; if (t) clearTimeout(t); t = setTimeout(tick, 0); } });
+    box.addEventListener("focusout", function () { paused = false; });
+  }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(ph);
+  t = setTimeout(tick, 2200);
+})();

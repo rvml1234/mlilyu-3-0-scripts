@@ -197,3 +197,15 @@ html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card,html:not(.theme-light) .l
 /* cards' own blue light softer (2026-12-17, Ramir: "gradient on these cards is a bit too strong actually."): about 60 % of before, dark only */
 html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card{background-image:radial-gradient(ellipse 42% 80% at 79% 50%,rgba(94,138,180,.24) 0%,rgba(94,138,180,.21) 14%,rgba(94,138,180,.162) 28%,rgba(94,138,180,.108) 42%,rgba(94,138,180,.06) 56%,rgba(94,138,180,.03) 70%,rgba(94,138,180,.012) 84%,rgba(94,138,180,0) 100%),radial-gradient(ellipse 80% 170% at 80% 50%,rgba(0,59,149,.516) 0%,rgba(0,59,149,.48) 12%,rgba(0,59,149,.414) 24%,rgba(0,59,149,.33) 36%,rgba(0,59,149,.24) 48%,rgba(0,59,149,.156) 60%,rgba(0,59,149,.084) 72%,rgba(0,59,149,.036) 85%,rgba(0,59,149,0) 100%)}
 html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card[data-lib-soon]{background-image:radial-gradient(ellipse 42% 80% at 79% 50%,rgba(94,138,180,.168) 0%,rgba(94,138,180,.144) 14%,rgba(94,138,180,.114) 28%,rgba(94,138,180,.078) 42%,rgba(94,138,180,.042) 56%,rgba(94,138,180,.021) 70%,rgba(94,138,180,.008) 84%,rgba(94,138,180,0) 100%),radial-gradient(ellipse 80% 170% at 80% 50%,rgba(0,59,149,.432) 0%,rgba(0,59,149,.402) 12%,rgba(0,59,149,.348) 24%,rgba(0,59,149,.276) 36%,rgba(0,59,149,.198) 48%,rgba(0,59,149,.132) 60%,rgba(0,59,149,.072) 72%,rgba(0,59,149,.03) 85%,rgba(0,59,149,0) 100%)}
+/* hero search typer + some life (2026-12-17, port of :5250): text and caret fade together; caret solid while typing, soft blink while held;
+   white caret on dark, the text's grey on light (the card is white there); search icon Best Blue on light, Good Blue on dark; edge light every 9 s */
+.lib-typer{display:flex;align-items:center;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
+.lib-typer.is-out{opacity:0}
+.lib-typer__text{white-space:pre;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lib-typer__caret{flex:none;width:1.5px;height:18px;margin-left:2px;background:#fff;animation:lib-caret-soft 1.1s ease-in-out infinite}
+.theme-light .lib-typer__caret{background:#5d6b7c}
+.lib-typer.is-typing .lib-typer__caret{animation:none;opacity:1}
+@keyframes lib-caret-soft{0%,45%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
+.lib-hero__search .lib-hero__icon{color:#a4c8e1}
+.theme-light .lib-hero__search .lib-hero__icon{color:#003b95}
+.lib-composer::after{animation-duration:9s}
