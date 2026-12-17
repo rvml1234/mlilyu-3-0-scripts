@@ -185,3 +185,9 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - 2026-12-17: /products card images in the Pillows, Bases and Bedding lists rebound from Card image to Banner 5:4 (Designer, page 6b1474b62adf80329403c517); all 20 banner files byte-identical to imagine-art-gens *_5x4.jpg. Published to webflow.io.
 
 - 2026-12-17: Body (All Pages) tag style background-color = Theme variable Frame (variable-c790da1e-…, #11171f / light #f1f4f8); overscroll no longer shows white. Published.
+
+## 2026-12-17 · Toolkits panel as glass (Fiverr-style)
+- Designer: new Theme variable Glass Edge (variable-7d7ad4bf-…; base rgba(255,255,255,.12), Light rgba(16,24,32,.08); was .22/.14 before "subtler stroke"); lib-tk border colour bound to it (was Frame Line); border width 0.5 px (hairline on Retina, his "lessen the stroke width a bit").
+- home.css: lib-tk isolation; ::before Best Blue light behind the panel (inset -120px -14% -170px); ::after glass tint + 24 px backdrop blur; toolkit cards keep their solid ground + their own much fainter 1 px inset edge (white 6% / ink 5%).
+- Less greyish, no blue: glass tint only white .02 → .01 (was .055 → .025; a navy try was rejected); toolkit cards' ground #0C0E11 in dark (was #0F1317).
+- Background light subtler: core .24 (was .36), light theme .22 (was .32).

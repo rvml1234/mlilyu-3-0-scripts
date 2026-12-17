@@ -180,3 +180,16 @@ html:has(.lib-modal[open]){overflow:hidden}
 /* timeline type pass 2 (2026-12-16): the year as a quieter span after the month (added by home.js), names/months/Today antialiased on dark only */
 .lib-tl__yr{font-weight:400;opacity:.55}
 html:not(.theme-light) .lib-tl :is(.lib-tl__name,.lib-tl__month,.lib-tl__today-label){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* toolkits panel as glass, Fiverr-style (2026-12-17, as in the prototype): a soft Best Blue light on the page behind the panel (::before, spilling past
+   it), the panel a faint white tint with a 24 px blur over it (::after); its 1 px edge is the Designer border (Theme variable Glass Edge, white 12 % /
+   light ink 8 %). The two cards stay solid, with their own much fainter edge (white 6 % / ink 5 %). No shadows. */
+.lib-tk{isolation:isolate}
+.lib-tk::before{content:"";position:absolute;inset:-120px -14% -170px;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 48% 42% at 50% 64%,rgba(0,59,149,.24) 0%,rgba(0,59,149,.20) 16%,rgba(0,59,149,.15) 34%,rgba(0,59,149,.09) 52%,rgba(0,59,149,.04) 72%,rgba(0,59,149,.013) 88%,rgba(0,59,149,0) 100%),radial-gradient(ellipse 30% 24% at 40% 72%,rgba(94,138,180,.07) 0%,rgba(94,138,180,.045) 36%,rgba(94,138,180,.013) 70%,rgba(94,138,180,0) 100%)}
+.lib-tk::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.02) 0%,rgba(255,255,255,.01) 100%);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2)}
+.theme-light .lib-tk::before{background:radial-gradient(ellipse 48% 42% at 50% 64%,rgba(120,165,205,.22) 0%,rgba(120,165,205,.17) 18%,rgba(120,165,205,.11) 40%,rgba(120,165,205,.05) 66%,rgba(120,165,205,.014) 86%,rgba(120,165,205,0) 100%)}
+.theme-light .lib-tk::after{background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 100%)}
+.lib-tk .lib-sale-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.theme-light .lib-tk .lib-sale-card::after{box-shadow:inset 0 0 0 1px rgba(16,24,32,.05)}
+/* less greyish, no blue (2026-12-17): only a trace of white on the glass (above), darker neutral card ground in dark */
+html:not(.theme-light) .lib-tk .lib-cal .lib-sale-card{background-color:#0c0e11}
