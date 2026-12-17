@@ -205,3 +205,8 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - 12-17 fix (Ramir: "fix tracing in light mode"): after switching dark→light the Explore title went near-white on white, because home.js froze the load-time title colour into --tr-ink. --tr-ink now = var(--_theme---text) in home.css. Waits on push.
 - LIVE 12-17 @87e0471 (home.css + home.js repinned, published): search bar steady at 124 px through the typing (also while empty); trace title white in dark, ink #101820 after switching to light; no console errors.
 - Glass panel from Designer LIVE on staging (published by the forked session with home.css @87e0471, which includes 06392f2). Checked 12-17: dark (glow + glass layers, no ::before/::after, single 6% card edge, cards #0C0E11), light at 1440 (pale halo, white glass, ink 20% panel edge, 5% card edge), 288 px (no sideways scroll), no console errors.
+
+## 2026-12-17: Explore group headings (Ramir: "looks good, go and push to staging")
+- Designer only, no script change (= Twin 9282e01). Home `lib-wayz__list` (grid, 12 px gap) now holds h3 `lib-wayz__grp-h` "Learn", "Sell", "Market" before Products, Floor tools and Campaigns.
+- Class `lib-wayz__grp-h`: Montserrat 500 17/24, letter-spacing -0.005em, colour Theme/Text (white dark, ink #101820 light); margin-top 20 px (small: 16 px), 0 on :first-child; margin-bottom -2 px.
+- LIVE on webflow.io, checked 12-17: 24 px tall, 10 px to the card below, 32 px above Sell/Market (28 px at 375), aligned with the cards at 1440/820/375, no sideways scroll, no console errors. Same numbers as the Twin.
