@@ -119,7 +119,6 @@ html:has(.lib-modal[open]){overflow:hidden}
 .lib-tk .lib-tags{display:flex;align-items:center;gap:8px;margin:0;color:var(--_theme---text-read);font-size:14px;line-height:20px;white-space:nowrap}
 .lib-tk .lib-tag{display:contents}
 .lib-tk .lib-tag .lib-tag__ico{order:-1;width:16px;height:16px;flex:none}
-.lib-tk .lib-tag:has([data-lib-when]) .lib-tag__ico{display:none}
 .lib-tk [data-lib-when]{color:var(--_theme---text);font-weight:500}
 .lib-tk .lib-tag:has([data-lib-when])+.lib-tag>div::before{content:"\00b7";margin-right:8px}
 .theme-light .lib-sale__line{background-color:rgba(16,24,32,.35)!important}
@@ -205,14 +204,15 @@ html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:no
 .theme-light .lib-hero__search .lib-hero__icon{color:#003b95}
 .lib-composer::after{animation-duration:9s}
 
-/* Vertical toolkit cards (2026-12-18): the layout is in Designer (combo is-toolkits on the cards' lib-cal, lib-sale-card, lib-sale__name/img/foot). Here: the blue light behind the ads (same strengths, was at the right), 992 px up; smaller side padding up to 1279 px; from 1280 px the heading keeps its line clear of the cards. */
-@media (min-width:992px){
+/* Vertical toolkit cards (2026-12-18): the layout is in Designer (combo is-toolkits on the cards' lib-cal, lib-sale-card, lib-sale__name/img/foot). Here: the blue light behind the ads at every size (same strengths, was at the right); smaller side padding up to 1279 px; from 1280 px the heading keeps its line clear of the cards. */
 html:not(.theme-light) .lib-tk .lib-cal.is-toolkits .lib-sale-card{background-image:radial-gradient(ellipse 62% 40% at 50% 46%,rgba(94,138,180,.24) 0%,rgba(94,138,180,.21) 14%,rgba(94,138,180,.162) 28%,rgba(94,138,180,.108) 42%,rgba(94,138,180,.06) 56%,rgba(94,138,180,.03) 70%,rgba(94,138,180,.012) 84%,rgba(94,138,180,0) 100%),radial-gradient(ellipse 105% 60% at 50% 46%,rgba(0,59,149,.516) 0%,rgba(0,59,149,.48) 12%,rgba(0,59,149,.414) 24%,rgba(0,59,149,.33) 36%,rgba(0,59,149,.24) 48%,rgba(0,59,149,.156) 60%,rgba(0,59,149,.084) 72%,rgba(0,59,149,.036) 85%,rgba(0,59,149,0) 100%)}
 html:not(.theme-light) .lib-tk .lib-cal.is-toolkits .lib-dyn+.lib-dyn .lib-sale-card,html:not(.theme-light) .lib-tk .lib-cal.is-toolkits .lib-sale-card[data-lib-soon]{background-image:radial-gradient(ellipse 62% 40% at 50% 46%,rgba(94,138,180,.168) 0%,rgba(94,138,180,.147) 14%,rgba(94,138,180,.113) 28%,rgba(94,138,180,.076) 42%,rgba(94,138,180,.042) 56%,rgba(94,138,180,.021) 70%,rgba(94,138,180,.008) 84%,rgba(94,138,180,.0) 100%),radial-gradient(ellipse 105% 60% at 50% 46%,rgba(0,59,149,.433) 0%,rgba(0,59,149,.403) 12%,rgba(0,59,149,.348) 24%,rgba(0,59,149,.277) 36%,rgba(0,59,149,.202) 48%,rgba(0,59,149,.131) 60%,rgba(0,59,149,.071) 72%,rgba(0,59,149,.03) 85%,rgba(0,59,149,.0) 100%)}
 html.theme-light .lib-tk .lib-cal.is-toolkits .lib-sale-card,html.theme-light .lib-tk .lib-cal.is-toolkits .lib-sale-card[data-lib-soon]{background-image:radial-gradient(ellipse 50% 32% at 50% 46%,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 98% 58% at 50% 46%,rgba(164,200,225,0.85) 0%,rgba(164,200,225,0.36) 50%,rgba(164,200,225,0) 88%)}
-}
 @media (min-width:992px) and (max-width:1279px){.lib-tk .is-toolkits .lib-sale__name{padding-left:24px;padding-right:24px}.lib-tk .is-toolkits .lib-sale__foot{padding:0 24px 28px}}
 @media (min-width:1280px){.lib-tk{grid-template-columns:minmax(296px,1fr) minmax(0,760px)}}
 /* narrow cards (small laptops): tighter sides and spacing so the dates stay on one line */
-@media (min-width:992px){.lib-tk .is-toolkits{container:toolkits/inline-size}}
+@media (min-width:600px){.lib-tk .is-toolkits{container:toolkits/inline-size}}
 @container toolkits (max-width:540px){.lib-tk .is-toolkits .lib-sale__name{padding-left:20px;padding-right:20px}.lib-tk .is-toolkits .lib-sale__foot{padding-left:20px;padding-right:20px}.lib-tk .is-toolkits .lib-tags{gap:4px}.lib-tk .is-toolkits .lib-tag:has([data-lib-when])+.lib-tag>div::before{margin-right:4px}}
+/* large phones held sideways (600 to 767 px): two cards side by side, as on tablets; phones under 600 px keep one card per row (Designer) */
+.lib-tk__line{text-wrap:balance}
+@media (min-width:600px) and (max-width:767px){.lib-tk{gap:24px}.lib-tk__head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:28px 24px 0}.lib-tk__line{max-width:none;margin-top:8px}.lib-tk__btn{margin-top:0}.lib-tk .lib-cal.is-toolkits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lib-tk .is-toolkits .lib-sale-card{grid-template-rows:auto auto 1fr}.lib-tk .is-toolkits .lib-sale__name{padding-top:36px}.lib-tk .is-toolkits .lib-sale__img{aspect-ratio:1.28;margin:24px 0}.lib-tk .is-toolkits .lib-sale__foot{padding-bottom:28px}}
