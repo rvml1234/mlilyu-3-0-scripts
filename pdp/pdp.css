@@ -262,3 +262,50 @@
 
 /* Footer cards with none to show (2026-12-12, phone audit): the bedding pages have no download cards yet, so the heading stood alone over nothing */
 .downloads__header:has(+ .w-dyn-list > .w-dyn-empty) { display: none; }
+
+/* SHORT LAPTOP WINDOWS (2026-12-17, Ramir: "our product page is a bit cramped on smaller screens", a MacBook Air window of about 1440 x 700; = Twin 0c49234,
+   css/pdp-short.css there). The index sits outside .pdp-page, hence body.
+   Here and not in Designer because Designer has no breakpoints on the window's height.
+   1. From 1101 px wide, any height: the index and the right column are never taller than the window. They scroll when they have to, with a thin bar and a
+      fade at the end that has more (pdp.js part 11 sets data-more; a Mac hides scrollbars until you scroll, so the fade is the cue). */
+@media screen and (min-width: 1101px) {
+  .pdp-page { --ps-top: 140px; --ps-end: 16px; }
+  .pdp-page .resource-strip {
+    top: var(--ps-top); box-sizing: border-box; max-height: calc(100vh - var(--ps-top) - var(--ps-end)); max-height: calc(100dvh - var(--ps-top) - var(--ps-end));
+    padding: 2px 12px 2px 2px; margin: -2px -12px -2px -2px;   /* room for the focus rings and the bar; the content stays where it was */
+    overflow: hidden auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--_theme---text) 28%, transparent) transparent;
+  }
+  .pdp-page .resource-strip > * { flex: none; }
+  body .side-index { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--_theme---text) 28%, transparent) transparent; }
+  body :is(.resource-strip, .side-index)[data-more] {
+    --ps-a: 0px; --ps-b: 0px;
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--ps-a), #000 calc(100% - var(--ps-b)), transparent);
+            mask-image: linear-gradient(transparent, #000 var(--ps-a), #000 calc(100% - var(--ps-b)), transparent);
+  }
+  body :is(.resource-strip, .side-index)[data-more~="up"] { --ps-a: 40px; }
+  body :is(.resource-strip, .side-index)[data-more~="down"] { --ps-b: 40px; }
+}
+/* 2. Windows up to 820 px tall: tighter, so both columns fit most pages without scrolling. Type stays, but for the video title and training list (15 to 14 px). */
+@media screen and (min-width: 1101px) and (max-height: 820px) {
+  .pdp-page { --ps-top: 128px; --ps-end: 8px; }
+  .pdp-page .product-hero { min-height: min(clamp(360px, 32vw, 600px), max(320px, 52vh)); }   /* 364 at 700 (was 461) */
+  body .side-index__inner { padding-bottom: 8px; }
+  body .side-index__search { margin-bottom: 14px; }
+  body .side-index__label { margin-bottom: 4px; }
+  body .side-index__group { gap: 2px; }
+  body .side-index__sections { padding-bottom: 4px; }
+  body .side-index__product { height: 32px; }
+  body .side-index__section { height: 28px; }
+  .pdp-page .page-container { grid-template-columns: minmax(0, max(50vw - 44px, 756px)) clamp(272px, 20vw, 320px); column-gap: 32px; }
+  .pdp-page .resource-strip { gap: 10px; }
+  .pdp-page .overview-video__text { padding: 12px 14px 14px; }
+  .pdp-page .overview-video__title { font-size: 14px; line-height: 20px; }
+  .pdp-page .overview-checks__list { gap: 10px; }
+  .pdp-page :is(.overview-checks__item, .overview-checks__text) { font-size: 14px; line-height: 20px; }
+  .pdp-page .overview-checks__more { margin-top: 8px; }
+  .pdp-page .downloads__header { padding-top: 10px; }
+  .pdp-page .page-actions { margin-bottom: 28px; }
+  .pdp-page .variant-card { padding-top: 12px; padding-bottom: 12px; }
+  .pdp-page .variant-card__body { gap: 20px; }
+  .pdp-page .variant-card__picture { width: 96px; height: 96px; }
+}

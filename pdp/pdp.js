@@ -521,7 +521,8 @@
     if (over) {
       checksMore.style.display = "inline-block";
       setOpen(false);
-      checksMore.addEventListener("click", function (e) { e.stopPropagation(); setOpen(checksMore.getAttribute("aria-expanded") !== "true"); });
+      checksMore.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation();   // a "#" link: it jumped the page to the top (2026-12-17)
+        setOpen(checksMore.getAttribute("aria-expanded") !== "true"); });
       window.addEventListener("resize", syncFade);
     }
   }
@@ -731,4 +732,37 @@
   }
   function whenIdle() { if (window.requestIdleCallback) requestIdleCallback(preload, { timeout: 2500 }); else setTimeout(preload, 600); }
   if (document.readyState === "complete") whenIdle(); else window.addEventListener("load", whenIdle, { once: true });
+
+  /* 11 The two side columns in short windows (2026-12-17; = Twin's js/pdp-short.js) --------------------------------------------------------- */
+  // data-more="up down" says which end of the index or the right column has more to scroll to; pdp.css fades that end. The index also keeps the section in view
+  // visible as you read: it moves its own list only, never the page, and not while the pointer is on it.
+  (function () {
+    var index = $(".side-index"), column = $(".resource-strip");
+    function mark(el) {
+      var rest = el.scrollHeight - el.clientHeight, more = [];
+      if (rest > 4 && /auto|scroll/.test(getComputedStyle(el).overflowY)) {
+        if (el.scrollTop > 4) more.push("up");
+        if (el.scrollTop < rest - 4) more.push("down");
+      }
+      var v = more.join(" ");
+      if (v === (el.getAttribute("data-more") || "")) return;
+      if (v) el.setAttribute("data-more", v); else el.removeAttribute("data-more");
+    }
+    [index, column].forEach(function (el) {
+      if (!el) return;
+      var queued = false, again = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; mark(el); }); };
+      el.addEventListener("scroll", again, { passive: true });
+      window.addEventListener("resize", again);
+      if (window.ResizeObserver) { var ro = new ResizeObserver(again); ro.observe(el); [].forEach.call(el.children, function (c) { ro.observe(c); }); }
+      new MutationObserver(again).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      again();
+    });
+    if (index) new MutationObserver(function () {
+      var row = $('.side-index__section[aria-current="true"]', index);
+      if (!row || index.scrollHeight - index.clientHeight <= 4 || index.matches(":hover")) return;
+      var r = row.getBoundingClientRect(), b = index.getBoundingClientRect(), pad = 48;
+      if (r.bottom > b.bottom - pad) index.scrollTop += r.bottom - b.bottom + pad;
+      else if (r.top < b.top + pad) index.scrollTop -= b.top + pad - r.top;
+    }).observe(index, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  })();
 })();
