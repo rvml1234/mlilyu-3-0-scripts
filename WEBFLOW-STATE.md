@@ -227,3 +227,5 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - The canvas kept an old picture width until the page was switched and reopened (stale canvas, not a style problem).
 
 **Breadcrumb size (2026-12-18, "slightly smaller"; LIVE on webflow.io):** page-crumbs__list main 14/22 px (was 15/22); medium and below stay 13/18. Designer only, no script change. Twin: css/webflow-sync.css.
+
+**Explore cards scale up (2026-12-18, "add a gsap animation reveal for the learn sell market area" / "send to staging"):** library/home.js only, nothing in Designer. GSAP ScrollTrigger, plays once per load; `?wzrevbefore` = without. Not live until Home's footer pin for home.js moves to this commit.

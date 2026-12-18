@@ -321,6 +321,35 @@
   setTimeout(function () { ScrollTrigger.refresh(); }, 800);
 })();
 
+/* Explore cards scale up (2026-12-18, port of :5250 js/library.js wireWayReveal; Ramir: "add a gsap animation reveal for the learn sell market area. maybe a scale up
+   type of thing" / "send to staging"). Each card grows into place once as it scrolls in (GSAP ScrollTrigger): the film cards from 86% while their picture and film settle
+   from 125%, the row cards from 92%; the Learn / Sell / Market headings fade in and rise 14 px, 0.4 s after their turn. The start line is measured from the layout
+   position (offsetTop), which the scale does not change. GSAP removes its inline styles at the end, so hover works as before. A focused card shows at once.
+   Reduced motion, no GSAP or ?wzrevbefore = the cards are simply there. */
+(function () {
+  var list = document.querySelector(".lib-wayz__list");
+  if (!list || !window.gsap || !window.ScrollTrigger || /[?&#]wzrevbefore\b/.test(location.href)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var MOVED = "transform,translate,rotate,scale", next = 0;   // next: parts that arrive together start 0.1 s apart, top to bottom
+  function top(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  [].slice.call(list.children).forEach(function (el) {
+    var head = el.classList.contains("lib-wayz__grp-h"), feat = el.classList.contains("is-feature"), tl = gsap.timeline({ paused: true });
+    if (head) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", clearProps: "opacity," + MOVED }, 0.4);
+    else {
+      tl.fromTo(el, { scale: feat ? 0.86 : 0.92, y: feat ? 56 : 28 }, { scale: 1, y: 0, duration: feat ? 1.4 : 0.95, ease: "power2.out", clearProps: MOVED }, 0);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "none", clearProps: "opacity" }, 0);
+      // the picture and film themselves: their frame (.lib-wayz__img) carries the hover zoom's CSS transition
+      if (feat) tl.fromTo(el.querySelectorAll(".lib-wayz__pic, .lib-wayz__film"), { scale: 1.25 }, { scale: 1, duration: 1.6, ease: "power2.out", clearProps: MOVED }, 0);
+    }
+    // px from the window's foot for headings and rows: the last row must pass the line even when the page cannot scroll any further
+    var st = ScrollTrigger.create({ trigger: el, start: function () { return Math.max(0, top(el) - (feat ? innerHeight * 0.86 : innerHeight - 48)); }, end: "+=1", once: true, onEnter: function () {
+      var now = gsap.ticker.time, wait = Math.max(0, next - now); next = now + wait + 0.1; tl.delay(wait).restart(true); } });
+    el.addEventListener("focusin", function () { st.kill(); tl.pause().progress(1); });
+  });
+  setTimeout(function () { ScrollTrigger.refresh(); }, 800);
+})();
+
 /* Hero search: typed example searches (port of :5250 wireTyper, 2026-12-17). The hint shows first, untyped; then each example is typed, held,
    and faded out (text and caret together) before the next. Real searches, checked against Algolia "records" 12-17 (the training one
    finds its page once the index is updated). Pauses for keyboard focus and off screen; plain hint for reduced motion. */
