@@ -233,3 +233,12 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 ## Product page small section labels (2026-12-18)
 
 Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regular", "increase the font size by a bit", "Yes, add to staging". Designer styles only, no script: `rail__label-small` and `overview-checks__label` are weight 400 (500 before) in the new Theme colour "Text Label" (#8b8d90 dark, #656b72 light; "Text Muted" before). Size stays on the Detail tokens, 13/18. All 35 product pages. LIVE on webflow.io 2026-12-18 21:04 UTC.
+
+## 2026-12-18 · Home search as a card over the factory film
+- Ramir: "turn our search bar into this sort of widget style" (contra.com), film outside the card, divider style for the updates, greeting top left, softer blur + subtle grain, taller hero, film opens on the foam block; "Yes, add to staging." Port of Twin css/hero-widget.css (final at 5eb5bba).
+- Designer, Home: `lib-hero` > `lib-hfilm` (video `lib-hfilm__video` + `lib-hfilm__dim`) + `lib-hw` > `lib-hw__stage` (`lib-hw__grad` > `lib-hw__grad-a`, `lib-hw__grad-b`; the old h1 and lede) + `lib-hw__panel` (the old lib-composer and lib-hero__chips, moved, bindings kept). `lib-aura` is display none.
+- New Theme colours: Search Card Ground / Edge / Line, Search Field / Field Line / Field Line Hover (dark + light).
+- Film above and below the card, equal: 128 px desktop, 72 in windows up to 760 px tall, 80 tablet, 56 phone (lib-hero padding + the lib container's own top padding).
+- home.css (last block): gradient drift, card edge line, blur 48/36/28 px, dim .30 to .52, grain .20, short windows, 13 px updates at 768 to 899 px. home.js (last block): clear 4.5 s, then .is-blur; pauses off screen; reduced motion = blurred still. `?hfilmat=sharp|blur` for stills.
+- Film: library/factory-hero-1280.mp4 (30 s, 4.2 MB, no sound), never in Webflow Assets. Poster: asset 6b25c197978efa72eca1be0d.
+- Before publishing: add the video's src with the pushed SHA in Designer, then pin home.css + home.js.

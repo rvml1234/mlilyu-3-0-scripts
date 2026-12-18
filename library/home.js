@@ -26,7 +26,7 @@
     f.addEventListener("click", openSearch);
     f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey)) { e.preventDefault(); openSearch(); } });
   }
-  if (comp) comp.addEventListener("click", function (e) { if (e.target === comp || e.target.classList.contains("lib-composer__foot")) openSearch(); });
+  if (comp) comp.addEventListener("click", function (e) { if (!f || !f.contains(e.target)) openSearch(); }); // anywhere in the field, the key hint included
   // placeholder links (All campaigns, View toolkit: their pages are still to come) stay put instead of jumping to the top
   [].forEach.call(doc.querySelectorAll('.library a[href="#"]'), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
   // chips jump to their card (data-lib-chip = the sale's slug = the card's id)
@@ -388,4 +388,20 @@
   }
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(ph);
   t = setTimeout(tick, 2200);
+})();
+
+/* The factory film behind the Home search card (2026-12-18, port of :5250 wireHeroFilm; Ramir: "Yes, add to staging."): it plays clear for 4.5 s, then blurs (.is-blur,
+   styles in home.css), and pauses off screen. Reduced motion, or a browser that refuses to play: the still, already blurred. Publishing drops muted and loop from the
+   markup, so they are set here. ?hfilmat=sharp|blur holds it for stills. */
+(function () {
+  var box = document.querySelector(".lib-hfilm"), v = box && box.querySelector("video"); if (!v) return;
+  var at = (/[?&#]hfilmat=(sharp|blur)/.exec(location.href) || [])[1], timer = null;
+  function blur() { box.classList.add("is-blur"); }
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function (e) { if (!e || e.name !== "AbortError") blur(); }); }
+  v.muted = true; v.loop = true; v.setAttribute("playsinline", "");
+  if (at) { box.classList.add("no-tr"); if (at === "blur") blur(); return; }
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { blur(); return; }
+  v.addEventListener("playing", function () { if (!timer) timer = setTimeout(blur, 4500); });
+  if (!("IntersectionObserver" in window)) { play(); return; }
+  new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) play(); else v.pause(); }).observe(box);
 })();

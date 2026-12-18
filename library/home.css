@@ -216,3 +216,36 @@ html.theme-light .lib-tk .lib-cal.is-toolkits .lib-sale-card,html.theme-light .l
 /* large phones held sideways (600 to 767 px): two cards side by side, as on tablets; phones under 600 px keep one card per row (Designer) */
 .lib-tk__line{text-wrap:balance}
 @media (min-width:600px) and (max-width:767px){.lib-tk{gap:24px}.lib-tk__head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:28px 24px 0}.lib-tk__line{max-width:none;margin-top:8px}.lib-tk__btn{margin-top:0}.lib-tk .lib-cal.is-toolkits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lib-tk .is-toolkits .lib-sale-card{grid-template-rows:auto auto 1fr}.lib-tk .is-toolkits .lib-sale__name{padding-top:36px}.lib-tk .is-toolkits .lib-sale__img{aspect-ratio:1.28;margin:24px 0}.lib-tk .is-toolkits .lib-sale__foot{padding-bottom:28px}}
+/* HOME SEARCH AS A CARD OVER THE FACTORY FILM (2026-12-18, port of :5250 css/hero-widget.css; Ramir: "Yes, add to staging."). The card, its parts and their sizes are
+   in Designer (lib-hfilm, lib-hw; colours = Theme "Search Card" / "Search Field"). Here: the drifting gradient, the film's blur, dim and grain, the card's edge line,
+   and what depends on a window size Designer has no breakpoint for. The film starts clear and gets .is-blur after 4.5 s (home.js). Shades only, no shadows. */
+.lib-hw{isolation:isolate}
+.lib-hw::after{content:"";position:absolute;inset:0;z-index:3;border:1px solid var(--_theme---search-card-edge,rgba(255,255,255,.12));border-radius:inherit;pointer-events:none}
+.lib-hw__stage{isolation:isolate;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.lib-hw__grad-a,.lib-hw__grad-b{will-change:transform}
+.lib-hw__grad-a{animation:lib-hw-a 26s ease-in-out infinite alternate}
+.lib-hw__grad-b{animation:lib-hw-b 34s ease-in-out infinite alternate}
+@keyframes lib-hw-a{from{transform:translate3d(0,0,0)}to{transform:translate3d(-9%,7%,0) scale(1.12)}}
+@keyframes lib-hw-b{from{transform:translate3d(0,0,0)}to{transform:translate3d(10%,-8%,0) scale(1.08)}}
+.lib-hw .lib-composer{background-image:none}
+.lib-hw .lib-composer::before{content:none}
+/* the updates: the divider sits in the middle of the 24 px gap; none in front of the first one shown */
+.lib-hw .lib-hero__chips :is(.lib-chip,.lib-chip-sale)::before{left:-13px}
+.lib-hw .lib-hero__chips>a[style*="none"]+.lib-dyn .lib-chip-sale::before{display:none}
+/* the film: it reaches 3 x the blur past every edge, so the blur never samples an empty border */
+.lib-hfilm{--hf-blur:48px;isolation:isolate}
+.lib-hfilm__video{inset:calc(var(--hf-blur)*-3);width:calc(100% + var(--hf-blur)*6);height:calc(100% + var(--hf-blur)*6);max-width:none;filter:blur(0) saturate(1);transition:filter 2.4s cubic-bezier(.45,0,.25,1);will-change:filter}
+.lib-hfilm.is-blur .lib-hfilm__video{filter:blur(var(--hf-blur)) saturate(.9)}
+.lib-hfilm__dim{transition:background-color 2.4s cubic-bezier(.45,0,.25,1)}
+.lib-hfilm.is-blur .lib-hfilm__dim{background-color:rgba(5,7,9,.52)}
+/* a still, colourless grain that fades in with the blur */
+.lib-hfilm::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:overlay;transition:opacity 2.4s cubic-bezier(.45,0,.25,1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px}
+.lib-hfilm.is-blur::after{opacity:.2}
+.lib-hfilm.no-tr :is(.lib-hfilm__video,.lib-hfilm__dim),.lib-hfilm.no-tr::after{transition:none}
+@media (max-width:991px){.lib-hfilm{--hf-blur:36px}}
+@media (max-width:767px){.lib-hfilm{--hf-blur:28px}}
+/* a short laptop window: the whole card and the next heading stay in view */
+@media (min-width:992px) and (max-height:760px){.lib-hero:has(>.lib-hw){padding-top:32px;padding-bottom:72px}.lib-hw__stage{min-height:264px}}
+/* tablets: the three updates on one line need 13 px and tighter gaps below 900 px */
+@media (min-width:768px) and (max-width:899px){.lib-hw .lib-hero__chips{column-gap:25px}.lib-hw :is(.lib-chip,.lib-chip-sale){padding:0;column-gap:6px}.lib-hw :is(.lib-chip,.lib-chip-sale),.lib-hw :is(.lib-chip,.lib-chip-sale) *{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.lib-hw__grad-a,.lib-hw__grad-b{animation:none}.lib-hfilm__video,.lib-hfilm__dim,.lib-hfilm::after{transition:none}}
