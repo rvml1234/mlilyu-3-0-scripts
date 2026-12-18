@@ -229,3 +229,7 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 **Breadcrumb size (2026-12-18, "slightly smaller"; LIVE on webflow.io):** page-crumbs__list main 14/22 px (was 15/22); medium and below stay 13/18. Designer only, no script change. Twin: css/webflow-sync.css.
 
 **Explore cards scale up (2026-12-18, "add a gsap animation reveal for the learn sell market area" / "send to staging"):** library/home.js only, nothing in Designer. GSAP ScrollTrigger, plays once per load; `?wzrevbefore` = without. LIVE on webflow.io 2026-12-18: home.js pinned @4bfd328 (home.css stays @52e806d). Checked at 4 sizes, no console errors.
+
+## Product page small section labels (2026-12-18)
+
+Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regular", "increase the font size by a bit", "Yes, add to staging". Designer styles only, no script: `rail__label-small` and `overview-checks__label` are weight 400 (500 before) in the new Theme colour "Text Label" (#8b8d90 dark, #656b72 light; "Text Muted" before). Size stays on the Detail tokens, 13/18. All 35 product pages. LIVE on webflow.io 2026-12-18 21:04 UTC.
