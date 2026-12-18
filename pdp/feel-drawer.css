@@ -2,9 +2,9 @@
    on the Mattresses template's "Feel drawer" Modal); its slide in and out is the shared one in pdp.css "Drawers". This file adds what Designer can't hold: the
    scale dots the script places, the layer rows' hover and focus, and the hidden states. No shadows. */
 .feel-drawer__dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--_theme---text-read); opacity: .45; }
-.feel-drawer__dot.is-current { background: var(--_theme---text); opacity: 1; }
+.feel-drawer__dot.is-current { background: var(--_theme---accent, #a4c8e1); opacity: 1; }
 .feel-drawer__dot-label { position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--_theme---text-read); white-space: nowrap; }
-.feel-drawer__dot.is-current .feel-drawer__dot-label { color: var(--_theme---text); }
+.feel-drawer__dot.is-current .feel-drawer__dot-label { color: var(--_theme---accent, #a4c8e1); }   /* this feel in brand blue, the others grey (2026-12-18) */
 
 .feel-drawer__layer { transition: background-color .15s ease; }
 .feel-drawer__layer:hover .feel-drawer__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

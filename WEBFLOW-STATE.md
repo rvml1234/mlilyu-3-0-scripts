@@ -244,3 +244,9 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - LIVE on webflow.io 2026-12-18: video src, home.css and home.js all pinned @9b9209c. Checked at 10 sizes (360 to 1728), dark and light; no console errors. Designer canvas not viewed (app not connected).
 - Phones (small): greeting and lede centered, title text-wrap balance ("let's center our widget's text on mobile"). Designer only, LIVE on webflow.io 2026-12-18. The search field text stays at the start.
 - Phones: lib-hw__stage padding 20/40 became 30/30, so the greeting is centered top to bottom too ("center center"). Designer only, published to webflow.io 2026-12-18.
+
+## 2026-12-18 · Feel facts in brand blue, "Best for" on the Firmness rows
+- Ramir: "highlighting these is probably a good idea with a good brand blue of ours. having best for language in the opening page is also a good idea", "Yes, add to staging". Port of Twin css/feel-blue.css (6d92b64).
+- Designer, Mattresses template: `variant-card__text` > new `variant-card__fit` [data-fit] > `variant-card__fit-label` "Best for" + `variant-card__fit-value` [data-fit-sleepers], bound to Mattress Feels / Sleep positions. `feel-drawer__fit-value` and `feel-drawer__value` now use Theme/Accent (Good Blue dark, Best Blue light).
+- Scripts: pdp.js 7b adds "sleepers" where the field leaves it out and hides an empty line; feel-drawer.css colours this feel's dot and number with Theme/Accent.
+- Before publishing: pin pdp.js (Mattresses, Pillows, Bases, Bedding & Protectors footers) to the pushed SHA.

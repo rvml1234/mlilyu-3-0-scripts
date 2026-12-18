@@ -648,6 +648,13 @@
     if (!feelDrawer) feelDrawer = Promise.all([loadDrawer(), loadAssets("feel-drawer")]);
     return feelDrawer;
   }
+  // "Best for back and combination sleepers" on each Firmness row (2026-12-18, Ramir: "having best for language in the opening page is also a good idea"). Built in
+  // Designer (variant-card__fit, the feel's Sleep positions field); this adds the word "sleepers" where the field leaves it out, and hides the line on a feel without one.
+  $$("[data-fit]").forEach(function (f) {
+    var v = $("[data-fit-sleepers]", f), t = v && !v.classList.contains("w-dyn-bind-empty") ? text(v) : "";
+    if (!t) f.style.display = "none";
+    else v.textContent = t.toLowerCase() + (/sleepers$/i.test(t) ? "" : " sleepers");
+  });
   var firmOpeners = feelDialog ? $$("[data-fdr-open]") : [];
   if (firmOpeners.length) {
     var firmBox = firmOpeners[0].closest(".variant-cards") || firmOpeners[0].parentNode.parentNode;
