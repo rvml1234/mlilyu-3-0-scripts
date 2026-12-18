@@ -225,3 +225,5 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - Small screens (same day, "correct layout in smaller screens as well in prototype and webflow"): Designer medium = lib-tk one column, gap 24; lib-tk__head grid (title + line left, button right), padding 28 32 0; is-toolkits stays 2 columns; the cards keep their desktop values. Designer small = heading stacked (16 24 8), is-toolkits flex column, picture 16:9 without margins, foot 0 24 24. home.css: 600 to 767 px like tablet; light behind the ads at every size.
 - Date row: the first lib-tag now holds the calendar icon (was a clock that home.css hid), the second lib-tag's icon is gone; the home.css rule that hid the first icon is removed.
 - The canvas kept an old picture width until the page was switched and reopened (stale canvas, not a style problem).
+
+**Breadcrumb size (2026-12-18, "slightly smaller"; LIVE on webflow.io):** page-crumbs__list main 14/22 px (was 15/22); medium and below stay 13/18. Designer only, no script change. Twin: css/webflow-sync.css.
