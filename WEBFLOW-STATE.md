@@ -216,3 +216,9 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - Also fixed in pdp.js: "Show more" in the training list is a "#" link with no preventDefault, so it jumped the page to the top.
 - Pins on the 4 product templates (Mattresses, Pillows, Bases, Bedding & Protectors): pdp.css + pdp.js @27b094abe0f68994a34206134a8cb6ccce99e155; pdp-laptop.css stays @9064fa0, shell @e2fe415.
 - Tested against the live pages through a local proxy, before publishing: all 4 templates at 1440 x 700, Midnight ICE at 1280 x 690 and 1150 x 700, dark and light; 1440 x 900, 1728, 1024, 820 and 375 measure as before.
+
+## 2026-12-18 · Vertical toolkit cards
+- Ramir: "create a vertical version of these cards." / "let's add a bit more height to the cards." / "Yes, add to staging". Desktop (992 px up): the two sales side by side as portrait cards (name, ads, link + dates), 498 px tall at full width. Tablet and phone unchanged.
+- Designer: new combo `lib-cal is-toolkits` on the cards' wrapper in lib-tk (grid, 2 equal columns, 8 px gap; medium: back to flex column, 12 px). lib-sale-card height auto, one column, rows auto auto 1fr, light centred at 50% 46%. lib-sale__name sides 32. lib-sale__img full width, 1.28, 24 px above and below (0 at medium), row 2. lib-sale__foot row 3, padding 0 32 32.
+- home.css: eased blue light behind the ads (992 px up), tighter sides up to 1279 px, container query for narrow cards so the dates stay on one line, heading column at least 296 px from 1280 px.
+- Publish only after the push + home.css repin (the light would sit at the right until then).
