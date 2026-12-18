@@ -241,4 +241,4 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Film above and below the card, equal: 128 px desktop, 72 in windows up to 760 px tall, 80 tablet, 56 phone (lib-hero padding + the lib container's own top padding).
 - home.css (last block): gradient drift, card edge line, blur 48/36/28 px, dim .30 to .52, grain .20, short windows, 13 px updates at 768 to 899 px. home.js (last block): clear 4.5 s, then .is-blur; pauses off screen; reduced motion = blurred still. `?hfilmat=sharp|blur` for stills.
 - Film: library/factory-hero-1280.mp4 (30 s, 4.2 MB, no sound), never in Webflow Assets. Poster: asset 6b25c197978efa72eca1be0d.
-- Before publishing: add the video's src with the pushed SHA in Designer, then pin home.css + home.js.
+- LIVE on webflow.io 2026-12-18: video src, home.css and home.js all pinned @9b9209c. Checked at 10 sizes (360 to 1728), dark and light; no console errors. Designer canvas not viewed (app not connected).
