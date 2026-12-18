@@ -211,8 +211,8 @@ To change the offer: edit the Retailer sale item in Sales. Only one Retailer ite
 - Class `lib-wayz__grp-h`: Montserrat 500 17/24, letter-spacing -0.005em, colour Theme/Text (white dark, ink #101820 light); margin-top 20 px (small: 16 px), 0 on :first-child; margin-bottom -2 px.
 - LIVE on webflow.io, checked 12-17: 24 px tall, 10 px to the card below, 32 px above Sell/Market (28 px at 375), aligned with the cards at 1440/820/375, no sideways scroll, no console errors. Same numbers as the Twin.
 
-**Product pages in short laptop windows (2026-12-17, Ramir: "our product page is a bit cramped on smaller screens" / "Yes, add to staging"; COMMITTED, NOT PUBLISHED: waits on his push):**
+**Product pages in short laptop windows (2026-12-17, Ramir: "our product page is a bit cramped on smaller screens" / "Yes, add to staging"; LIVE on webflow.io 12-17 @27b094a, verified):**
 - = Twin 0c49234. No Designer change (Designer has no breakpoints on window height). pdp/pdp.css, last block: from 1101 px wide the index and the right column never run past the window and scroll with a fade; up to 820 px tall a tighter layout (banner 52vh, index rows 32/28, right column 20vw, Firmness pictures 96 px, video title + training list 14 px). pdp/pdp.js part 11: data-more and the index following the section in view.
 - Also fixed in pdp.js: "Show more" in the training list is a "#" link with no preventDefault, so it jumped the page to the top.
-- To publish: repin pdp.css and pdp.js on the 4 product templates (Mattresses, Pillows, Bases, Bedding & Protectors; now @9064fa0). pdp-laptop.css is unchanged and can stay.
+- Pins on the 4 product templates (Mattresses, Pillows, Bases, Bedding & Protectors): pdp.css + pdp.js @27b094abe0f68994a34206134a8cb6ccce99e155; pdp-laptop.css stays @9064fa0, shell @e2fe415.
 - Tested against the live pages through a local proxy, before publishing: all 4 templates at 1440 x 700, Midnight ICE at 1280 x 690 and 1150 x 700, dark and light; 1440 x 900, 1728, 1024, 820 and 375 measure as before.
