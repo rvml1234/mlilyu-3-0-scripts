@@ -243,3 +243,4 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Film: library/factory-hero-1280.mp4 (30 s, 4.2 MB, no sound), never in Webflow Assets. Poster: asset 6b25c197978efa72eca1be0d.
 - LIVE on webflow.io 2026-12-18: video src, home.css and home.js all pinned @9b9209c. Checked at 10 sizes (360 to 1728), dark and light; no console errors. Designer canvas not viewed (app not connected).
 - Phones (small): greeting and lede centered, title text-wrap balance ("let's center our widget's text on mobile"). Designer only, LIVE on webflow.io 2026-12-18. The search field text stays at the start.
+- Phones: lib-hw__stage padding 20/40 became 30/30, so the greeting is centered top to bottom too ("center center"). Designer only, published to webflow.io 2026-12-18.
