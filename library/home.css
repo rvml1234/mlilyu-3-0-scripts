@@ -91,8 +91,8 @@ html:has(.lib-modal[open]){overflow:hidden}
 /* hero updates: quiet text, a 1 px divider between them; stacked without dividers on phones */
 .lib-hero__chips :is(.lib-chip,.lib-chip-sale){position:relative}
 .lib-hero__chips :is(.lib-chip,.lib-chip-sale)::before{content:"";position:absolute;left:-10px;top:50%;width:1px;height:14px;margin-top:-7px;background:var(--_theme---update-rule,rgba(255,255,255,.16))}
-.lib-hero__chips>a:first-child::before{display:none}
-.lib-chip:hover .lib-chip__new,.lib-chip-sale:hover .lib-chip__name{text-decoration:underline;text-underline-offset:3px}
+.lib-hero__chips:not(.is-set)>:first-child:is(a,.lib-dyn) :is(.lib-chip,.lib-chip-sale)::before,.lib-hero__chips>a:first-child::before,.lib-hero__chips .is-first::before{display:none}
+.lib-chip[href]:hover .lib-chip__new,.lib-chip-sale:hover .lib-chip__name{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:767px){.lib-hero__chips :is(.lib-chip,.lib-chip-sale)::before{display:none}}
 /* light trace round the search: one lap every 15 s, soft; rests on hover/focus and for reduced motion */
 @property --trace-a{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -231,7 +231,6 @@ html.theme-light .lib-tk .lib-cal.is-toolkits .lib-sale-card,html.theme-light .l
 .lib-hw .lib-composer::before{content:none}
 /* the updates: the divider sits in the middle of the 24 px gap; none in front of the first one shown */
 .lib-hw .lib-hero__chips :is(.lib-chip,.lib-chip-sale)::before{left:-13px}
-.lib-hw .lib-hero__chips>a[style*="none"]+.lib-dyn .lib-chip-sale::before{display:none}
 /* the film: it reaches 3 x the blur past every edge, so the blur never samples an empty border */
 .lib-hfilm{--hf-blur:48px;isolation:isolate}
 .lib-hfilm__video{inset:calc(var(--hf-blur)*-3);width:calc(100% + var(--hf-blur)*6);height:calc(100% + var(--hf-blur)*6);max-width:none;filter:blur(0) saturate(1);transition:filter 2.4s cubic-bezier(.45,0,.25,1);will-change:filter}

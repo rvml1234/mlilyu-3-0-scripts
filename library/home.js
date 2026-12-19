@@ -275,6 +275,15 @@
   if (rc) { var a = d(rc.getAttribute("data-lib-start")), b = d(rc.getAttribute("data-lib-end"));
     if (a && b) { if (t > b) { rc.style.display = "none"; if (rg) rg.style.display = "none"; }
       else if (rw) { var left = Math.round((b - t) / 864e5); rw.textContent = t < a ? "starts " + MON[a.getMonth()] + " " + a.getDate() : left === 0 ? "Last day" : left + (left === 1 ? " day left" : " days left"); } } }
+  /* news updates (2026-12-18, Ramir: "let's hook our recent updates to the cms"; collection Updates, newest Date first): the newest one that hasn't passed its
+     "Show until" day shows, the rest stay hidden. Links within the site open in the same tab; an update without a link is plain text. */
+  var news = false; [].forEach.call(doc.querySelectorAll("[data-lib-update]"), function (u) {
+    var until = d(u.getAttribute("data-lib-until")), href = u.getAttribute("href") || "";
+    if (news || (until && t > until)) { u.style.display = "none"; return; } news = true;
+    if (!href || href === "#") { u.removeAttribute("href"); u.removeAttribute("target"); } else if (u.host === location.host) u.removeAttribute("target"); });
+  // the divider goes between updates, so the first one shown has none
+  var row = doc.querySelector(".lib-hero__chips"), first = row && [].filter.call(row.querySelectorAll("a"), function (x) { return x.style.display !== "none"; })[0];
+  if (first) { row.classList.add("is-set"); first.classList.add("is-first"); }
   // the countdown: days, hours and minutes to the end of the sale, once a minute
   [].forEach.call(doc.querySelectorAll("[data-countdown]"), function (el) {
     var raw = el.getAttribute("data-countdown") || "", end = /^\d+$/.test(raw) ? +raw : (function () { var x = d(raw); return x ? +new Date(x.getFullYear(), x.getMonth(), x.getDate() + 1) : 0; })(), pad = function (v) { return ("0" + v).slice(-2); };

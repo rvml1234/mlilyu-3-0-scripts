@@ -254,3 +254,10 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 ## 2026-12-18 · Home savings banner: button left, countdown right
 - Ramir: "place contact sales rep on the bottom left, the time on the bottom right ... Mobile position is fine", then "add to staging, no need to brighten". Port of Twin 8b34a6e.
 - Designer only, no script change: `lib-retail__foot` row-reverse (row at the small breakpoint), `lib-timer` justify-items end (stretch at small). LIVE on webflow.io.
+
+## 2026-12-18 · Home updates row on the CMS
+- Ramir (with the hero's updates row): "let's hook our recent updates to the cms."
+- New collection **Updates** (6b25ccfde89606797180aa3c): Name (the text), Label (bold word in front), Link, Date (order only, newest shows), Show until (optional last day). First item: Direct Ship now includes LTL (slug direct-ship-ltl; its Date is the day it was added, not the announcement's date).
+- Designer, `lib-hero__chips` = three lists: Sales / Sale type = Retailer, limit 1 (the Retailer sale line, name = Short name); Sales / Consumer (unchanged); Updates, Date newest first, limit 6 (`lib-chip` [data-lib-update] [data-lib-until], link bound to Link). The row wraps from 768 px up and long updates wrap on phones, so CMS text is never cut off.
+- Scripts: home.js shows the newest update still within Show until, opens links to this site in the same tab, drops the link when there is none, and marks the first line shown (`is-first`, no divider); home.css follows.
+- Before publishing: pin home.css + home.js to the pushed SHA.
