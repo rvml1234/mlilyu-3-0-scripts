@@ -250,3 +250,7 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Designer, Mattresses template: `variant-card__text` > new `variant-card__fit` [data-fit] > `variant-card__fit-label` "Best for" + `variant-card__fit-value` [data-fit-sleepers], bound to Mattress Feels / Sleep positions. `feel-drawer__fit-value` and `feel-drawer__value` now use Theme/Accent (Good Blue dark, Best Blue light).
 - Scripts: pdp.js 7b adds "sleepers" where the field leaves it out and hides an empty line; feel-drawer.css colours this feel's dot and number with Theme/Accent.
 - LIVE on webflow.io 2026-12-18: pdp.js pinned @bd95fe2 on the 4 product templates (it loads feel-drawer.css from the same commit); pdp.css stays @27b094a, shell @e2fe415.
+
+## 2026-12-18 · Home savings banner: button left, countdown right
+- Ramir: "place contact sales rep on the bottom left, the time on the bottom right ... Mobile position is fine", then "add to staging, no need to brighten". Port of Twin 8b34a6e.
+- Designer only, no script change: `lib-retail__foot` row-reverse (row at the small breakpoint), `lib-timer` justify-items end (stretch at small). LIVE on webflow.io.
