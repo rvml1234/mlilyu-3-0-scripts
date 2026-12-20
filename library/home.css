@@ -210,6 +210,11 @@ html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:no
 /* smoother hand-over (2026-12-20, port of :5250 @87df71c): entry, caret and closing quote fade out as one (the blink is stopped so the fade reaches the caret), then caret + quote fade back in beside Try \201C */
 .lib-typer.has-try .lib-typer__text,.lib-typer.has-try .lib-typer__caret,.lib-typer.has-try .lib-typer__post{transition:opacity .2s cubic-bezier(.4,0,.2,1)}
 .lib-typer.has-try.is-clearing .lib-typer__text,.lib-typer.has-try.is-clearing .lib-typer__caret,.lib-typer.has-try.is-clearing .lib-typer__post{opacity:0;animation:none;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
+/* the caret's own fade out and back in (port of :5250 12-20): dropping the blink alone made it vanish at once (removing an animation starts no transition) */
+.lib-typer.has-try.is-clearing .lib-typer__caret{animation:lib-caret-out .3s cubic-bezier(.4,0,.2,1) forwards}
+.lib-typer.has-try.is-typing:not(.is-clearing) .lib-typer__caret{animation:lib-caret-in .2s cubic-bezier(.4,0,.2,1) both}
+@keyframes lib-caret-out{from{opacity:1}to{opacity:0}}
+@keyframes lib-caret-in{from{opacity:0}to{opacity:1}}
 .lib-typer__pre,.lib-typer__post{color:rgba(255,255,255,.72)}
 .theme-light .lib-typer__pre,.theme-light .lib-typer__post{color:#5d6b7c}
 @keyframes lib-caret-soft{0%,45%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
