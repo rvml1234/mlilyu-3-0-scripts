@@ -196,6 +196,9 @@ html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:no
 .lib-typer{display:flex;align-items:center;height:var(--_type---text--line,24px);transition:opacity .4s cubic-bezier(.4,0,.2,1)}   /* fixed line height: the bar no longer shrinks 6 px while the field is empty between examples (12-17) */
 .lib-typer.is-out{opacity:0}
 .lib-typer__text{white-space:pre;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* typed line colour like the prototype (2026-12-20, Ramir: "make the search typer text match the prototype"): 72% white on dark, the caret's slate on light (was the placeholder grey, #A1A1A2 / #4F5A66) */
+.lib-typer__text{color:rgba(255,255,255,.72)}
+.theme-light .lib-typer__text{color:#5d6b7c}
 .lib-typer__caret{flex:none;width:1.5px;height:18px;margin-left:2px;background:#fff;animation:lib-caret-soft 1.1s ease-in-out infinite}
 .theme-light .lib-typer__caret{background:#5d6b7c}
 .lib-typer.is-typing .lib-typer__caret{animation:none;opacity:1}
