@@ -359,24 +359,27 @@
   setTimeout(function () { ScrollTrigger.refresh(); }, 800);
 })();
 
+/* Only the entry is typed (2026-12-20, port of :5250 @875d349; Ramir: 'Let's have the search look like Try "l"'): Try “ ” stays put (lib-typer__pre /
+   __post) and only the words between the quotes are typed; between examples only the words fade (is-gone). The hint still fades out whole. */
 /* Hero search: typed example searches (port of :5250 wireTyper, 2026-12-17). The hint shows first, untyped; then each example is typed, held,
    and faded out (text and caret together) before the next. Real searches, checked against Algolia "records" 12-17 (the training one
    finds its page once the index is updated). Pauses for keyboard focus and off screen; plain hint for reduced motion. */
 (function () {
   var ph = document.querySelector("[data-hero-search] .lib-hero__placeholder");
   if (!ph || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  var LINES = [ph.textContent, "Try “Midnight ICE king”", "Try “mattress protector”", "Try “WellFlex training video”",
-    "Try “MS600”", "Try “ChiroPro queen”", "Try “adjustable base”"];
+  var LINES = [ph.textContent, "Midnight ICE king", "mattress protector", "WellFlex training video", "MS600", "ChiroPro queen", "adjustable base"];
   ph.textContent = "";
   ph.classList.add("lib-typer");
-  var out = document.createElement("span"), caret = document.createElement("span");
+  var out = document.createElement("span"), caret = document.createElement("span"), pre = document.createElement("span"), post = document.createElement("span");
   out.className = "lib-typer__text"; caret.className = "lib-typer__caret"; caret.setAttribute("aria-hidden", "true");
-  out.textContent = LINES[0]; ph.appendChild(out); ph.appendChild(caret);
+  pre.className = "lib-typer__pre"; pre.textContent = "Try \u201c"; post.className = "lib-typer__post"; post.textContent = "\u201d";
+  out.textContent = LINES[0]; ph.appendChild(pre); ph.appendChild(out); ph.appendChild(caret); ph.appendChild(post);
+  function setTry(i) { ph.classList.toggle("has-try", i > 0); }
   var box = ph.closest("[data-hero-search]"), line = 0, n = LINES[0].length, mode = "hold", seen = true, paused = false, t = null;
   function tick() {
     t = null;
     if (paused || !seen) {
-      if (mode !== "hold" || !out.textContent) { ph.classList.remove("is-out", "is-typing"); out.textContent = LINES[line]; n = LINES[line].length; mode = "hold"; }
+      if (mode !== "hold" || !out.textContent) { ph.classList.remove("is-out", "is-typing"); out.classList.remove("is-gone"); setTry(line); out.textContent = LINES[line]; n = LINES[line].length; mode = "hold"; }
       t = setTimeout(tick, 400); return;
     }
     var text = LINES[line];
@@ -385,10 +388,11 @@
       if (n >= text.length) { mode = "hold"; ph.classList.remove("is-typing"); t = setTimeout(tick, 1800); return; }
       t = setTimeout(tick, 38 + Math.random() * 40); return;
     }
-    if (mode === "hold") { mode = "clear"; ph.classList.add("is-out"); t = setTimeout(tick, 420); return; }
+    if (mode === "hold") { mode = "clear"; if (line > 0) out.classList.add("is-gone"); else ph.classList.add("is-out"); t = setTimeout(tick, 420); return; }   // an entry fades alone, Try “ ” stays
     if (mode === "clear") {
-      out.textContent = ""; ph.classList.remove("is-out");
-      line = line + 1 < LINES.length ? line + 1 : 1; n = 0; mode = "type"; t = setTimeout(tick, 360); return;   // the plain hint is never typed
+      out.textContent = ""; out.classList.remove("is-gone");
+      line = line + 1 < LINES.length ? line + 1 : 1; setTry(line); ph.classList.remove("is-out");
+      n = 0; mode = "type"; t = setTimeout(tick, 360); return;   // the plain hint is never typed
     }
   }
   if (box) {

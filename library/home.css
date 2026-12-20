@@ -202,6 +202,13 @@ html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:no
 .lib-typer__caret{flex:none;width:1.5px;height:18px;margin-left:2px;background:#fff;animation:lib-caret-soft 1.1s ease-in-out infinite}
 .theme-light .lib-typer__caret{background:#5d6b7c}
 .lib-typer.is-typing .lib-typer__caret{animation:none;opacity:1}
+/* only the entry is typed (2026-12-20, port of :5250 @875d349): Try \201C \201D stay, the caret sits inside the quotes; between entries only the words fade */
+.lib-typer__pre,.lib-typer__post{display:none;flex:none;white-space:pre}
+.lib-typer.has-try .lib-typer__pre,.lib-typer.has-try .lib-typer__post{display:inline}
+.lib-typer__post{margin-left:1px}
+.lib-typer__text.is-gone{opacity:0;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
+.lib-typer__pre,.lib-typer__post{color:rgba(255,255,255,.72)}
+.theme-light .lib-typer__pre,.theme-light .lib-typer__post{color:#5d6b7c}
 @keyframes lib-caret-soft{0%,45%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
 .lib-hero__search .lib-hero__icon{color:#a4c8e1}
 .theme-light .lib-hero__search .lib-hero__icon{color:#003b95}
