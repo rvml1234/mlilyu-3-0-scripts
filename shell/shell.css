@@ -14,6 +14,11 @@
 }
 @media screen and (max-width: 991px) { :root { --sh-top: 56px; } }
 
+/* dark text rendering like the prototype (2026-12-20, Ramir: "I'm sensing the prototype's typography is better"): the prototype draws every text on the dark
+   theme with antialiased smoothing (light text on a dark ground looks heavy and soft without it); staging only had it on a few cards, so most of the page
+   came out heavier. Light mode keeps the system's own rendering, as in the prototype. Same Montserrat metrics either way (measured). */
+html:not(.theme-light) body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
 /* ---- shared ------------------------------------------------------------------------------------------------------------------------------ */
 .sh-drawer, .sh-sheet, .sh-menu, .sh-results, .sh-tip, .sh-pdpbar, .sh-palette { font-family: var(--sh-font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .sh-drawer *, .sh-sheet *, .sh-menu *, .sh-results *, .sh-pdpbar *, .sh-palette * { box-sizing: border-box; }
