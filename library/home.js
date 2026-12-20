@@ -379,7 +379,7 @@
   function tick() {
     t = null;
     if (paused || !seen) {
-      if (mode !== "hold" || !out.textContent) { ph.classList.remove("is-out", "is-typing"); out.classList.remove("is-gone"); setTry(line); out.textContent = LINES[line]; n = LINES[line].length; mode = "hold"; }
+      if (mode !== "hold" || !out.textContent) { ph.classList.remove("is-out", "is-typing", "is-clearing"); out.classList.remove("is-gone"); setTry(line); out.textContent = LINES[line]; n = LINES[line].length; mode = "hold"; }
       t = setTimeout(tick, 400); return;
     }
     var text = LINES[line];
@@ -388,11 +388,14 @@
       if (n >= text.length) { mode = "hold"; ph.classList.remove("is-typing"); t = setTimeout(tick, 1800); return; }
       t = setTimeout(tick, 38 + Math.random() * 40); return;
     }
-    if (mode === "hold") { mode = "clear"; if (line > 0) out.classList.add("is-gone"); else ph.classList.add("is-out"); t = setTimeout(tick, 420); return; }   // an entry fades alone, Try “ ” stays
+    // smoother hand-over (2026-12-20, port of :5250 @87df71c; Ramir: "the opacity leaves an awkward gap and the type line is a bit out of sync."): entry, caret and
+    // closing quote fade out together (is-clearing), then caret + quote come back beside Try “, solid, and the next entry types. The hint still fades out whole.
+    if (mode === "hold") { mode = "clear"; if (line > 0) ph.classList.add("is-clearing"); else ph.classList.add("is-out"); t = setTimeout(tick, 320); return; }
     if (mode === "clear") {
       out.textContent = ""; out.classList.remove("is-gone");
-      line = line + 1 < LINES.length ? line + 1 : 1; setTry(line); ph.classList.remove("is-out");
-      n = 0; mode = "type"; t = setTimeout(tick, 360); return;   // the plain hint is never typed
+      line = line + 1 < LINES.length ? line + 1 : 1; setTry(line);
+      ph.classList.add("is-typing"); ph.classList.remove("is-out", "is-clearing");
+      n = 0; mode = "type"; t = setTimeout(tick, 280); return;   // the plain hint is never typed
     }
   }
   if (box) {
