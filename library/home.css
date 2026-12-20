@@ -215,6 +215,8 @@ html:not(.theme-light) .lib-tk .lib-cal .lib-dyn+.lib-dyn .lib-sale-card,html:no
 .lib-typer.has-try.is-typing:not(.is-clearing) .lib-typer__caret{animation:lib-caret-in .2s cubic-bezier(.4,0,.2,1) both}
 @keyframes lib-caret-out{from{opacity:1}to{opacity:0}}
 @keyframes lib-caret-in{from{opacity:0}to{opacity:1}}
+/* no caret on the opening hint (2026-12-20, port of :5250; Ramir: "let's also not have the type line in the beginning shot."): it first fades in beside Try \201C */
+.lib-typer:not(.has-try) .lib-typer__caret{visibility:hidden}
 .lib-typer__pre,.lib-typer__post{color:rgba(255,255,255,.72)}
 .theme-light .lib-typer__pre,.theme-light .lib-typer__post{color:#5d6b7c}
 @keyframes lib-caret-soft{0%,45%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
