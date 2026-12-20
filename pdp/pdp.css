@@ -299,9 +299,9 @@
   .pdp-page .page-container { grid-template-columns: minmax(0, max(50vw - 44px, 756px)) clamp(272px, 20vw, 320px); column-gap: 32px; }
   .pdp-page .resource-strip { gap: 10px; }
   .pdp-page .overview-video__text { padding: 12px 14px 14px; }
-  .pdp-page .overview-video__title { font-size: 14px; line-height: 20px; }
+  .pdp-page .overview-video__title { font-size: 13px; line-height: 18px; }
   .pdp-page .overview-checks__list { gap: 10px; }
-  .pdp-page :is(.overview-checks__item, .overview-checks__text) { font-size: 14px; line-height: 20px; }
+  .pdp-page :is(.overview-checks__item, .overview-checks__text) { font-size: 13px; line-height: 18px; }
   .pdp-page .overview-checks__more { margin-top: 8px; }
   .pdp-page .downloads__header { padding-top: 10px; }
   .pdp-page .page-actions { margin-bottom: 28px; }

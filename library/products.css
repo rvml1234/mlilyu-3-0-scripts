@@ -60,7 +60,7 @@
 .products-index--list .product-card__media{margin:0;border-radius:6px}
 .products-index--list .product-card:hover .product-card__img{transform:none}
 .products-index--list .product-card:hover .product-card__name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.products-index--list .product-card__name{font-size:16px}
+.products-index--list .product-card__name{font-size:15px}
 .products-index--list .product-card__facts{display:contents}
 [data-fact="height"] .product-card__fact-v:not(.is-none)::after{content:"\201D"}
 @media (max-width:767px){

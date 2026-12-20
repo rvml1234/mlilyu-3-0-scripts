@@ -116,7 +116,7 @@ html:has(.lib-modal[open]){overflow:hidden}
 .lib-tk .lib-sale-card>:not(.lib-sale__bg){position:relative;z-index:1}
 .theme-light .lib-tk .lib-sale-card{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
 /* the state and the dates as one quiet line: "Next · Jan 18 – Feb 21, 2027" (no pills) */
-.lib-tk .lib-tags{display:flex;align-items:center;gap:8px;margin:0;color:var(--_theme---text-read);font-size:14px;line-height:20px;white-space:nowrap}
+.lib-tk .lib-tags{display:flex;align-items:center;gap:8px;margin:0;color:var(--_theme---text-read);font-size:13px;line-height:18px;white-space:nowrap}
 .lib-tk .lib-tag{display:contents}
 .lib-tk .lib-tag .lib-tag__ico{order:-1;width:16px;height:16px;flex:none}
 .lib-tk [data-lib-when]{color:var(--_theme---text);font-weight:500}
@@ -124,7 +124,7 @@ html:has(.lib-modal[open]){overflow:hidden}
 .theme-light .lib-sale__line{background-color:rgba(16,24,32,.35)!important}
 .theme-light .lib-sale-card:hover .lib-sale__line{background-color:#101820!important}
 /* the toolkits title holds one line where its column is narrow (992-1279 px): one step down the site scale */
-@media (min-width:992px) and (max-width:1279px){.lib-tk__title{font-size:17px;line-height:22px}.lib-tk__line{font-size:13px;line-height:20px}}
+@media (min-width:992px) and (max-width:1279px){.lib-tk__title{font-size:15px;line-height:20px}.lib-tk__line{font-size:13px;line-height:20px}}
 /* Explore cards */
 .lib-wayz__card:focus-visible{outline:2px solid var(--_theme---link);outline-offset:2px}
 .lib-wayz__card:hover .lib-wayz__name{text-decoration:none}
