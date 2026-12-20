@@ -268,3 +268,14 @@ html.theme-light .lib-tk .lib-cal.is-toolkits .lib-sale-card,html.theme-light .l
 /* tablets: the three updates on one line need 13 px and tighter gaps below 900 px */
 @media (min-width:768px) and (max-width:899px){.lib-hw .lib-hero__chips{column-gap:25px}.lib-hw :is(.lib-chip,.lib-chip-sale){padding:0;column-gap:6px}.lib-hw :is(.lib-chip,.lib-chip-sale),.lib-hw :is(.lib-chip,.lib-chip-sale) *{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.lib-hw__grad-a,.lib-hw__grad-b{animation:none}.lib-hfilm__video,.lib-hfilm__dim,.lib-hfilm::after{transition:none}}
+/* EXPLORE STACKS WHERE THE RAIL COLLAPSES (2026-12-20, port of :5250 @7aa4d9d; Ramir: "at the point of the nav collapse, let's improve the layout of the sticky
+   (maybe we go into the flex vertically layout at this point)."): 992-1299 px isn't a Designer breakpoint, so it lives here. The header sits on top (not
+   sticky), the cards run two across below, each group's pair side by side, its heading across both. From 1300 px and under 992 px Designer's layout stands. */
+@media (min-width: 992px) and (max-width: 1299px) {
+  .lib .lib-wayz { display: block; }
+  .lib .lib-wayz__head { position: static; padding-top: 0; margin-bottom: 28px; }
+  .lib .lib-wayz__lede { max-width: 56ch; }
+  .lib .lib-wayz__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 12px; }
+  .lib .lib-wayz__grp-h { grid-column: 1 / -1; }
+  .lib .lib-wayz__list > .lib-wayz__grp-h:first-child { margin-top: 0; }
+}
