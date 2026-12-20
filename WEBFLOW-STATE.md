@@ -278,8 +278,8 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Left as is: small PDP spacing differences (rail label -0.07 vs -0.065 px, layer names lh 20 vs 21) — PDP called "perfect".
 - Typer colour (12-20, "make the search typer text match the prototype"): home.css @7699a26 .lib-typer__text 72% white dark / #5d6b7c light (was #A1A1A2 / #4F5A66); size/weight/spacing already matched. Pushed; Home pins home.css @7699a2633e1977c7075944baca0b2090c10e89db, published 12-20, checked: dark rgba(255,255,255,.72), light #5d6b7c, no console errors.
 
-## Light-mode icons on product pages (2026-12-20) — waits on push of ce512cb
-- Designer (not yet published): each of the 4 product templates (Mattresses, Pillows, Bases, Bedding) has a second image in `.icon-set__art`, classes `icon-set__icon icon-set__icon--lm`, bound to Features "Icon light"; the combo is `display: none` in Designer, so nothing changes until pdp.css is pinned.
+## Light-mode icons on product pages (2026-12-20) — LIVE on staging (pdp.css @ce512cb on the 4 templates, published 12-20)
+- Designer (published 12-20): each of the 4 product templates (Mattresses, Pillows, Bases, Bedding) has a second image in `.icon-set__art`, classes `icon-set__icon icon-set__icon--lm`, bound to Features "Icon light"; the combo is `display: none` in Designer, so nothing changes until pdp.css is pinned.
 - pdp.css ce512cb: `.theme-light` hides the dark image and shows the --lm one; `.theme-light .download-card__thumb` gets the full gradient (#003b95 → #5e8ab4 → #a4c8e1). Dark mode unchanged.
-- After the push: pin pdp.css @ce512cb on the 4 templates, publish (subdomain only), check both themes.
+- Verified 12-20: light = Icon light files on Midnight ICE, Harmony Cool, Super Cooling Protector, MS600; footer thumbs full gradient; dark unchanged (dark icons, half-clear thumbs).
 - Twin: css/webflow-sync.css light thumb = full gradient (2614d43); its highlights already used lm/ icons.
