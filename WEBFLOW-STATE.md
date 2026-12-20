@@ -287,3 +287,4 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 ## Home search: only the entry is typed (2026-12-20) — LIVE on staging
 - home.js + home.css @7bf4e9b pinned on Home (port of Twin @875d349): Try “ ” stays (lib-typer__pre / __post), only the words between the quotes type; between examples only the words fade (is-gone). The plain hint still opens the cycle and fades out whole.
 - Verified 12-20 in dark and light: sequence Search… → Try “Midnight ICE king” → mattress protector → WellFlex training video …; no console errors.
+- 12-20 later, LIVE @76e8d29 (Twin @2c45616): entry, caret and closing quote fade out together (is-clearing; caret has its own lib-caret-out / lib-caret-in animations, since dropping the blink alone made it vanish at once); held line 2.25 s; no caret on the opening hint (`.lib-typer:not(.has-try) .lib-typer__caret{visibility:hidden}`). Verified on staging: no console errors.
