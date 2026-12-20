@@ -385,7 +385,7 @@
     var text = LINES[line];
     if (mode === "type") {
       n++; out.textContent = text.slice(0, n); ph.classList.add("is-typing");
-      if (n >= text.length) { mode = "hold"; ph.classList.remove("is-typing"); t = setTimeout(tick, 1800); return; }
+      if (n >= text.length) { mode = "hold"; ph.classList.remove("is-typing"); t = setTimeout(tick, 2250); return; }   // 2.25 s (port of :5250 12-20): the fade starts with the caret on, not mid-blink
       t = setTimeout(tick, 38 + Math.random() * 40); return;
     }
     // smoother hand-over (2026-12-20, port of :5250 @87df71c; Ramir: "the opacity leaves an awkward gap and the type line is a bit out of sync."): entry, caret and
