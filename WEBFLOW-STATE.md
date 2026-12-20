@@ -283,3 +283,7 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - pdp.css ce512cb: `.theme-light` hides the dark image and shows the --lm one; `.theme-light .download-card__thumb` gets the full gradient (#003b95 → #5e8ab4 → #a4c8e1). Dark mode unchanged.
 - Verified 12-20: light = Icon light files on Midnight ICE, Harmony Cool, Super Cooling Protector, MS600; footer thumbs full gradient; dark unchanged (dark icons, half-clear thumbs).
 - Twin: css/webflow-sync.css light thumb = full gradient (2614d43); its highlights already used lm/ icons.
+
+## Home search: only the entry is typed (2026-12-20) — LIVE on staging
+- home.js + home.css @7bf4e9b pinned on Home (port of Twin @875d349): Try “ ” stays (lib-typer__pre / __post), only the words between the quotes type; between examples only the words fade (is-gone). The plain hint still opens the cycle and fades out whole.
+- Verified 12-20 in dark and light: sequence Search… → Try “Midnight ICE king” → mattress protector → WellFlex training video …; no console errors.
