@@ -124,7 +124,7 @@ html:has(.lib-modal[open]){overflow:hidden}
 .theme-light .lib-sale__line{background-color:rgba(16,24,32,.35)!important}
 .theme-light .lib-sale-card:hover .lib-sale__line{background-color:#101820!important}
 /* the toolkits title holds one line where its column is narrow (992-1279 px): one step down the site scale */
-@media (min-width:992px) and (max-width:1279px){.lib-tk__title{font-size:15px;line-height:20px}.lib-tk__line{font-size:13px;line-height:20px}}
+@media (min-width:992px) and (max-width:1279px){.lib-tk__title{font-size:17px;line-height:22px}.lib-tk__line{font-size:13px;line-height:20px}}
 /* Explore cards */
 .lib-wayz__card:focus-visible{outline:2px solid var(--_theme---link);outline-offset:2px}
 .lib-wayz__card:hover .lib-wayz__name{text-decoration:none}
