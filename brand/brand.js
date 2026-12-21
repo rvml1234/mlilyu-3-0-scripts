@@ -4,7 +4,8 @@
 (function () {
   "use strict";
   var page = document.querySelector(".brand-page"); if (!page) return;
-  var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
+  /* The films sit in a commit of their own: jsDelivr serves no version of this repo over 50 MB. New films go in a new films commit, then change this address. */
+  var BASE = "https://cdn.jsdelivr.net/gh/rvml1234/mlilyu-3-0-scripts@a8cdad6a8dda1f30d880d988db6d8627d7cb7ea7/brand/";
   var root = document.documentElement, reduce = window.matchMedia("(prefers-reduced-motion: reduce)"), phone = window.matchMedia("(max-width: 767px)"), SEES = "IntersectionObserver" in window;
   function $(s, n) { return (n || document).querySelector(s); }
   function $$(s, n) { return [].slice.call((n || document).querySelectorAll(s)); }
