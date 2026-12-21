@@ -1,0 +1,126 @@
+/* MLILY U 3.0, the Brand page (/brand). The page itself, its classes, colors and type are built in the Webflow Designer; this file holds only what the
+   Designer can't: widths between 992 and 1299 px, type that follows a card's own width, masks, the panel's sticky corners, short windows, theme switches
+   and the motion helpers for brand.js. The frame (top bar, icon rail, index, crumbs) is the product page's: shell/shell.css. No shadows but the panel's lift. */
+
+/* ---- the frame -------------------------------------------------------------------------------------------------------------------------------- */
+:root { --pnl-ring: rgba(255, 255, 255, .06); --pnl-lift: rgba(0, 0, 0, .2); }
+.theme-light { --pnl-ring: rgba(0, 0, 0, .05); --pnl-lift: rgba(19, 19, 22, .04); }
+.brand-page, .brand-page * { box-sizing: border-box; }
+.brand-page { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.theme-light .brand-page { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+.brand-page h1, .brand-page h2, .brand-page h3 { font-family: inherit; }
+/* tablets on their side: no index, as on product pages (pdp/pdp-laptop.css) */
+@media (min-width: 992px) and (max-width: 1100px) {
+  .side-index { display: none; }
+  .brand-body { margin-left: 0; margin-right: 0; }
+  .brand-body > .page-crumbs { position: static; padding: 12px 16px; }
+  .brand-panel, .brand-hero { border-radius: 0; }
+  .brand-hero__body { padding-left: 32px; padding-right: 32px; padding-bottom: 28px; }
+  .brand-hero__btn { height: 40px; }
+  .brand-home { padding-left: 32px; padding-right: 32px; }
+  .brand-group { margin-top: 72px; }
+  .brand-group__title { margin-bottom: 20px; }
+}
+@media (min-width: 1101px) and (max-width: 1299px) {
+  .brand-body { margin-left: calc(var(--sh-search-x) - var(--sh-rail-c)); }   /* starts where the top search starts (shell.css) */
+  html.sh-iconrail[data-rail="compact"] .side-index { width: calc(var(--sh-search-x) - var(--sh-rail-c) - 24px); }
+  .brand-group { margin-top: 80px; }
+}
+@media (min-width: 992px) and (max-width: 1299px) { .brand-group.is-first { margin-top: 52px; } }
+/* the panel's rounded top stays while the page scrolls under the crumbs: the crumbs row draws it (the same rules as pdp/pdp.css) */
+@media (min-width: 1101px) {
+  .brand-panel { box-shadow: 0 0 0 1px var(--pnl-ring), 0 1px 2px var(--pnl-lift), 0 2px 8px var(--pnl-lift); }
+  .brand-body > .page-crumbs { background-image: linear-gradient(var(--pnl-ring), var(--pnl-ring)); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; }
+  .brand-body > .page-crumbs::before, .brand-body > .page-crumbs::after { content: ""; position: absolute; top: 0; width: 18px; height: calc(100% + 8px); pointer-events: none; background-repeat: no-repeat; }
+  .brand-body > .page-crumbs::before { left: -10px;
+    background-image: radial-gradient(circle at 100% 100%, transparent 7.5px, var(--_theme---frame) 8.5px), linear-gradient(var(--_theme---frame), var(--_theme---frame)), linear-gradient(var(--_theme---frame), transparent);
+    background-size: 9px 9px, 10px calc(100% - 8px), 9px 8px; background-position: 100% 100%, 0 0, 0 100%; }
+  .brand-body > .page-crumbs::after { right: -10px;
+    background-image: radial-gradient(circle at 0 100%, transparent 7.5px, var(--_theme---frame) 8.5px), linear-gradient(var(--_theme---frame), var(--_theme---frame)), linear-gradient(var(--_theme---frame), transparent);
+    background-size: 9px 9px, 10px calc(100% - 8px), 9px 8px; background-position: 0 100%, 100% 0, 100% 100%; }
+}
+/* the index: fades where it runs on, tighter in short laptop windows */
+.side-index[data-more] { --a: 0px; --b: 0px; -webkit-mask-image: linear-gradient(transparent, #000 var(--a), #000 calc(100% - var(--b)), transparent); mask-image: linear-gradient(transparent, #000 var(--a), #000 calc(100% - var(--b)), transparent); }
+.side-index[data-more~="up"] { --a: 40px; }
+.side-index[data-more~="down"] { --b: 40px; }
+.side-index__part[hidden] { display: none; }
+@media screen and (min-width: 1101px) and (max-height: 820px) {
+  .side-index__search { margin-bottom: 14px; }
+  .side-index__label { margin-bottom: 4px; }
+  .side-index__part { margin-top: 10px; }
+  .side-index__part-label { margin-bottom: 2px; }
+  .side-index__product.is-page { height: 28px; }
+}
+/* the page list under 1101 px opens under the crumbs row */
+#sh-sheet[data-brand-sheet] { top: calc(var(--sh-top) + 48px); }
+#sh-sheet[data-brand-sheet] .sh-sheet__panel { max-height: calc(100svh - var(--sh-top) - 64px); }
+@media (min-width: 992px) { #sh-sheet[data-brand-sheet] .sh-sheet__panel { left: calc(var(--sh-rail-c, 0px) + 12px); } }
+.brand-body .page-crumbs__list { min-height: 24px; }
+.page-crumbs .sh-crumb-switch { background: none; font-family: inherit; }
+
+/* ---- the hero ----------------------------------------------------------------------------------------------------------------------------------- */
+/* the film ends above the words: its foot fades out, because browsers show a film's blue a touch lighter than the page's */
+.brand-hero { transition: background-color .4s ease; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.brand-hero__film { -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+.brand-hero__shade { transition: opacity .4s ease; pointer-events: none; }
+.brand-hero.is-room { background-color: #050709; }
+.brand-hero.is-room .brand-hero__shade { opacity: 1; }
+.brand-hero__sum { text-wrap: pretty; }
+.brand-hero__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 767px) { .brand-hero__film { -webkit-mask-image: linear-gradient(#000 77%, transparent); mask-image: linear-gradient(#000 77%, transparent); } }
+
+/* ---- the cards ---------------------------------------------------------------------------------------------------------------------------------- */
+.brand-home { container: brand-home / inline-size; }
+.brand-group { scroll-margin-top: 88px; }
+.brand-cell { container-type: inline-size; scroll-margin-top: 88px; }
+@media (min-width: 1101px) { .brand-group, .brand-cell { scroll-margin-top: 140px; } }
+.brand-tile { isolation: isolate; }
+.brand-tile__line { text-wrap: pretty; }
+/* drawn cards size their type to the card */
+.brand-art__drawn.is-type { gap: 8cqw; font-size: 25cqw; }
+.brand-art__drawn.is-naming { font-size: min(14cqw, 48px); }
+.brand-art__struck { text-decoration-thickness: .7cqw; }
+.brand-art__drawn.is-icons { gap: 7cqw; }
+.brand-art__icon { width: clamp(36px, 14cqw, 92px); overflow: visible; }
+.brand-art__icon g { transform-origin: 56px 56px; }   /* the icon's own middle (brand.js, playIcons) */
+.brand-art__logo { width: min(46%, 240px); max-width: none; }
+.brand-art__slogan { font-size: clamp(15px, 6.6cqw, 34px); text-wrap: balance; }
+.brand-art__voice { padding-left: clamp(9px, 3.2cqw, 16px); font-size: clamp(13px, 3cqw, 18px); }
+.brand-art__photo:is(.is-slogan, .is-reading, .is-detail, .is-room) { height: calc(100% - 1px); }   /* no bright line where a photo meets the card's edge under the shade */
+/* the voice list loops: the next round waits under it (brand.js, playVoice) */
+.brand-art__word.is-waiting { position: absolute; top: calc(50% + (2 + var(--n)) * 1.32em); opacity: 0; }
+/* About and Voice: the picture and the paddings follow the card's own width */
+.brand-tile.is-row { gap: 12px; padding-left: 16px; }
+.brand-tile.is-row .brand-tile__name { font-size: 16px; line-height: 22px; }
+.brand-tile.is-row .brand-tile__line { margin-top: 4px; }
+.brand-art.is-inset { width: clamp(124px, 36.5cqw, 232px); height: clamp(84px, 19.7cqw, 124px); }
+@container (min-width: 400px) { .brand-tile.is-row { gap: 16px; padding-left: 20px; } }
+@container (min-width: 460px) { .brand-tile.is-row { gap: 24px; padding-left: 24px; } .brand-tile.is-row .brand-tile__name { font-size: 18px; line-height: 24px; } }
+/* icons in the theme's own colors */
+.theme-light .brand-art__icon { display: none; }
+.theme-light .brand-art__icon.is-light { display: block; }
+/* photography: each photo is uncovered from the foot (brand.js, playPhotos) */
+.brand-art__reveal { position: absolute; inset: 0; background: #101820; clip-path: inset(100% 0 0 0); }
+.brand-art__reveal .brand-art__photo { display: block; }
+/* a card gets its hover once it leads somewhere */
+a.brand-tile { text-decoration: none; transition: background-color .25s ease; }
+a.brand-tile:focus-visible { outline: 2px solid var(--_theme---accent); outline-offset: 2px; }
+a.brand-tile :is(.brand-art__drawn, .brand-art__photo) { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+a.brand-tile:hover :is(.brand-art__drawn, .brand-art__photo) { transform: scale(1.03); }
+@media (max-width: 767px) {
+  .brand-art.is-inset { height: clamp(128px, 38cqw, 176px); }
+  .brand-art__drawn.is-naming { font-size: min(17cqw, 40px); }
+  .brand-art__drawn.is-icons { gap: clamp(16px, 13cqw, 24px) clamp(18px, 16cqw, 56px); }
+  .brand-art__icon { width: clamp(44px, 31cqw, 68px); }
+  .brand-art__logo { width: min(38%, 170px); }
+}
+/* a narrower middle (tablets, small laptops): thirds instead of quarters, so no card is too thin for its words */
+@media (min-width: 768px) {
+  @container brand-home (max-width: 859px) {
+    .brand-cell:is(.is-typography, .is-slogan, .is-naming, .is-3d-renders, .is-patterns, .is-icons) { grid-column: span 4; }
+    .brand-cell.is-photography { grid-column: 1 / -1; grid-row: auto; height: calc(clamp(210px, 17.5vw, 310px) * 1.6); }
+    .brand-art__drawn.is-naming { font-size: 13cqw; }
+    .brand-art__drawn.is-type { font-size: 22cqw; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .brand-page * { transition: none !important; } }
