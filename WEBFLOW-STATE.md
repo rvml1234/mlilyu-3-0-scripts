@@ -303,3 +303,9 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Play button (`.overview-video__button`) removed in Designer on all four product templates (Mattresses, Pillows, Bases, Bedding). LIVE on webflow.io 12-22.
 - Trainings CMS: field `length` renamed "Training time" and now holds the time to finish the training ("8 min"); new field `video-length` keeps the real video length. PLACEHOLDER values = video length + 5 min, rounded up; 5 min where there's no video. Replace with real times once the Training pages exist.
 - pdp/pdp.js @07cd0e4: copy-page text says "(training, about 8 min)", card label "Open the training: …, about 8 min". Pushed; all four product templates' footers pin pdp.js @f003c2f (was d5dff1a; shell.js unchanged @e2fe415). LIVE on webflow.io 12-22, verified.
+
+## 2026-12-22 · Light shell grey + dark sale cards in light mode
+- Ramir: "use a better shell color for light mode" (reference sidebar) / "let's also roll with the dark version of these even on light mode." / "then you can push to staging."
+- Designer (Theme collection, Light mode): Frame #f1f4f8 → #f6f6f8, Rail Current rgba(16,24,32,.07) → #eaeaee, Rail Rule rgba(16,24,32,.07) → #eeeef0. Published to webflow.io 12-22, checked: rail + top bar #f6f6f8, current pill #eaeaee. Dark unchanged. = Twin 661632d.
+- home.css 56f9ad8: in light mode the two Home sale cards use their dark look (Theme colours reset to dark values on the card, dark ground + Best Blue light, white text, faint white edge). Tested on the live page by injecting the rules: every computed colour in light matched dark. Waits on push, then repin home.css on Home. = Twin d5f06e9.
+- Not on staging: Twin's light text in Runway's slate tones (d01e55d).
