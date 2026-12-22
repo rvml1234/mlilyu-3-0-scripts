@@ -263,3 +263,26 @@ html.sh-iconrail.theme-light { --sh-iconrail-ring: rgba(0, 0, 0, .05); --sh-icon
 .sh-rail__item[aria-current]:hover, .sh-sheet__link[aria-current]:hover { background-color: var(--_theme---rail-current, #1f2935); }
 .sh-rail__item[aria-current] .sh-rail__icon, .sh-sheet__link[aria-current] svg { color: var(--sh-ink); }
 html[data-rail="compact"] .sh-rail__group { margin-top: 8px; padding-top: 8px; }
+
+/* Outer gutters + one left edge (12-22, Ramir; Twin main-2026-12-22). Brand, Find Specs and the product pages only.
+   - the page panel sits 24 px from the window edge (was 12); on Find Specs also 24 px from the rail
+   - Brand + product pages: the index starts 24 px from the rail, 24 px gap to the panel; the top search, the breadcrumb
+     text and the panel share one left edge (the search moves 12 px right with the panel)
+   - the top bar's logo moves 12 px in and the account button 12 px in, so they line up with the panel's edges */
+@media (min-width: 1101px) {
+  html.sh-iconrail:is(:has(main.brand-page), :has(main.find-specs)) .sh-top { padding-right: 24px; }
+  html.sh-iconrail:is(:has(main.brand-page), :has(main.find-specs)) .sh-top .sh-home { position: relative; left: 12px; }
+  html.sh-iconrail:has(main.find-specs) .find-specs__panel { margin-left: 24px; margin-right: 24px; }
+  html.sh-iconrail:has(main.brand-page) { --sh-search-x: max(268px, calc(var(--sh-rail-c) + 68px + (100vw - var(--sh-rail-c) - 332px) / 6)); }
+  html.sh-iconrail:has(main.brand-page) .brand-body { margin-left: calc(var(--sh-search-x) - var(--sh-rail-c)); margin-right: 24px; }
+  html.sh-iconrail:has(main.brand-page) .brand-body > .page-crumbs { padding-left: 0; }
+  html.sh-iconrail[data-rail="compact"]:has(main.brand-page) .side-index { left: calc(var(--sh-rail-c) + 24px); width: calc(var(--sh-search-x) - var(--sh-rail-c) - 48px); }
+}
+@media (min-width: 1300px) {
+  html.sh-iconrail:is(:has(main.brand-page), :has(main.pdp-page)) { --sh-search-x: calc(var(--sh-rail-c) + 260px); }
+  html.sh-iconrail:has(main.pdp-page) .sh-top { padding-right: 24px; }
+  html.sh-iconrail:has(main.pdp-page) .sh-top .sh-home { position: relative; left: 12px; }
+  html.sh-iconrail:has(main.pdp-page) .page-panel { margin-left: calc(var(--sh-search-x) - var(--sh-rail-c)); margin-right: 24px; }
+  html.sh-iconrail:has(main.pdp-page) .page-panel > .page-crumbs { padding-left: 0; }
+  html.sh-iconrail[data-rail="compact"]:has(main.pdp-page) .side-index { left: calc(var(--sh-rail-c) + 24px); width: calc(var(--sh-search-x) - var(--sh-rail-c) - 48px); }
+}
