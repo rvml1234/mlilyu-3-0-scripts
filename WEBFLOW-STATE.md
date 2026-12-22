@@ -301,4 +301,4 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 ## Training card (2026-12-22)
 - Play button (`.overview-video__button`) removed in Designer on all four product templates (Mattresses, Pillows, Bases, Bedding). LIVE on webflow.io 12-22.
 - Trainings CMS: field `length` renamed "Training time" and now holds the time to finish the training ("8 min"); new field `video-length` keeps the real video length. PLACEHOLDER values = video length + 5 min, rounded up; 5 min where there's no video. Replace with real times once the Training pages exist.
-- pdp/pdp.js @07cd0e4 (not pushed yet): copy-page text says "(training, about 8 min)", card label "Open the training: …". Needs a push + repin of pdp.js on the templates; staging still says "Play: …" until then.
+- pdp/pdp.js @07cd0e4: copy-page text says "(training, about 8 min)", card label "Open the training: …, about 8 min". Pushed; all four product templates' footers pin pdp.js @f003c2f (was d5dff1a; shell.js unchanged @e2fe415). LIVE on webflow.io 12-22, verified.
