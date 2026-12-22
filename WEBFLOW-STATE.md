@@ -297,3 +297,8 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - HTML builder traps found after the first publish: (1) combo rules it cannot place become bare site-wide rules (`.is-next`, `.is-current`, `.is-first`, `.is-dark`), which touch other pages: after every build, search the published CSS for selectors starting with a bare `.is-`; (2) a box holding only spans is saved as the text ##INLINE0##: use text blocks, and search the published page for INLINE; (3) a link holding a span becomes a Button (`w-button`): put a div inside for a link block.
 - update_style / remove_style with only the last class name hits the first combo with that name: always give parent_style_names.
 - Checked live: 1440x700 dark, 1726 dark, 1200 / 820 / 390 light, films, index search, page list, no console errors, no side scroll; Home's month and the product photo viewer's next arrow unaffected.
+
+## Training card (2026-12-22)
+- Play button (`.overview-video__button`) removed in Designer on all four product templates (Mattresses, Pillows, Bases, Bedding). LIVE on webflow.io 12-22.
+- Trainings CMS: field `length` renamed "Training time" and now holds the time to finish the training ("8 min"); new field `video-length` keeps the real video length. PLACEHOLDER values = video length + 5 min, rounded up; 5 min where there's no video. Replace with real times once the Training pages exist.
+- pdp/pdp.js @07cd0e4 (not pushed yet): copy-page text says "(training, about 8 min)", card label "Open the training: …". Needs a push + repin of pdp.js on the templates; staging still says "Play: …" until then.
