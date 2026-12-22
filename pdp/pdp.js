@@ -378,7 +378,7 @@
     if (tTitle) {
       var len = text($(".overview-video__badge"));
       out.push("## Training");
-      out.push(tTitle + (len ? " (video, " + len + ")" : "") + ".");
+      out.push(tTitle + (len ? " (training, about " + len + ")" : "") + ".");   // badge = time to finish the training (2026-12-22), not the video length
       var pts = $$(".overview-checks__text").filter(filled).map(text);
       if (pts.length) { out.push("This training helps you:"); out.push(pts.map(function (t) { return "- " + t; }).join("\n")); }
     }
@@ -530,7 +530,7 @@
   if (card) {
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", "Play: " + text($(".overview-video__title", card)));
+    card.setAttribute("aria-label", "Open the training: " + text($(".overview-video__title", card)) + (text($(".overview-video__badge", card)) ? ", about " + text($(".overview-video__badge", card)) : ""));
     var openVideo = function () {   // no player yet: the event is the hook for it (same as the prototype)
       document.dispatchEvent(new CustomEvent("video-open", { bubbles: true, detail: {
         title: text($(".overview-video__title", card)), length: text($(".overview-video__badge", card)),
