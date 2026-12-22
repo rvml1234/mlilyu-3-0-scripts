@@ -316,3 +316,4 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Light mode site wide: icon rail = frame #F6F6F8; current rail pill and index row #EAEAEE (Runway).
 - Training layout work is Twin-only (main-2026-12-22); staging /training placeholder gets only the rail colour.
 - 12-22 later: gutters closed up 24 -> 20 px (Ramir: "close up the padding by a tiny bit"). shell.css @5fa5c8edcebac5cd8ee493a043019db94fa33c1c pinned on all 18 shell pages, published webflow.io. At 1440: index 84..304, search/crumb/panel 324, panel right = viewport - 20, logo 84. Tablet/phone unchanged.
+- 12-22 final: gutters 16 px (Ramir: "let's try 16" → "Keep, put on staging"). shell.css @b77ece01adfefe898e8e04e63d6eb87311810861 pinned on all 18 shell pages in Designer, published webflow.io. At 1440: index 80..308, search/crumb/panel 324, panel right = viewport - 16, logo 80. Tablet/phone unchanged.
