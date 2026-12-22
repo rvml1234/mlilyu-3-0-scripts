@@ -315,3 +315,4 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Desktop only (1101 px+ Brand/Find Specs, 1300 px+ product pages): 24 px outer gutters; Brand + product index 24 px from rail and 24 px from panel; search box, breadcrumb text and panel share one left edge (324 px at 1440); logo/account line up with the panel edges. Tablet/phone untouched (verified 768 + 375).
 - Light mode site wide: icon rail = frame #F6F6F8; current rail pill and index row #EAEAEE (Runway).
 - Training layout work is Twin-only (main-2026-12-22); staging /training placeholder gets only the rail colour.
+- 12-22 later: gutters closed up 24 -> 20 px (Ramir: "close up the padding by a tiny bit"). shell.css @5fa5c8edcebac5cd8ee493a043019db94fa33c1c pinned on all 18 shell pages, published webflow.io. At 1440: index 84..304, search/crumb/panel 324, panel right = viewport - 20, logo 84. Tablet/phone unchanged.
