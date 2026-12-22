@@ -286,3 +286,10 @@ html[data-rail="compact"] .sh-rail__group { margin-top: 8px; padding-top: 8px; }
   html.sh-iconrail:has(main.pdp-page) .page-panel > .page-crumbs { padding-left: 0; }
   html.sh-iconrail[data-rail="compact"]:has(main.pdp-page) .side-index { left: calc(var(--sh-rail-c) + 24px); width: calc(var(--sh-search-x) - var(--sh-rail-c) - 48px); }
 }
+
+/* Light highlight like Runway's (12-22, Ramir; Twin main-2026-12-22): Runway's sidebar is the frame grey with a #EAEAEE current pill.
+   Light mode only: the icon rail takes the frame grey (was 4% darker, which hid the pill; its edge line stays), and the index's
+   current row (product page sections, Brand index) uses the rail's current pill (Theme var Rail Current) instead of white. */
+html.sh-iconrail.theme-light { --sh-iconrail-bg: var(--sh-frame); }
+html.theme-light .side-index__section[aria-current="true"],
+html.theme-light:has(main.brand-page) .side-index__product.w--current { background: var(--_theme---rail-current, #eaeaee); }
