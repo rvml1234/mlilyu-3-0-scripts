@@ -341,3 +341,9 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Bases template head: pdp.css repinned ce512cb → f39f53a; the temporary features-line <style> removed.
 - Published; checked /products at 360–1440 (two rows under ~420 px, nothing past the edge) and MS300 features line #1A1B1D.
 - (after Ramir's push of 71bf7b9) Products head: products.css repinned d5dff1a → 71bf7b9, the temporary toolbar <style> removed. Published; /products checked at 360/390 (two rows), 768/1440 (one row), nothing past the edge.
+
+## 2026-12-23 — No Ecommerce Guide named as a source on screen (Ramir: "remove ecommerce guide mentions as well")
+- Hidden in Designer: drawer__source (Mattresses size drawer), spec-dialog__source (Mattresses, Pillows, Bases, Bedding), specs__source + specs-drawer__source (Find Specs).
+- Pillows size drawer line now "The bed is the standard US size." (was "Box weight: MLILY 2026 Ecommerce Guide …").
+- Scripts @189ec4a (unpushed): pdp.js copy footer no longer names the guide; find-specs.js copy "Source:" line dropped, empty-cell title "Not listed". Repin pdp.js (4 templates) + find-specs.js after the push.
+- Kept: the Ecommerce Guide page itself, its rail link and the Home banner (a 3.0 tool, not a source note).
