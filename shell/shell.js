@@ -51,7 +51,7 @@
         { id: "products", label: "Products", href: "/products", icon: "products", meta: "37 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
         { id: "training", label: "Training", href: "/training", icon: "training", meta: "27 videos", job: "Six training videos, one per mattress line, and 21 product videos in one list." } ] },
       { id: "sell", label: "Sell", items: [
-        { id: "floor-tools", label: "Floor tools", href: "/floor-tools", icon: "floor", meta: "68 cards · Price Book", job: "Fillable price cards, spec cards, quick guides and manuals, some in French, plus the current Price Book." },
+        { id: "floor-tools", label: "Floor tools", href: "/floor-tools", icon: "floor", meta: "68 cards", job: "Fillable price cards, spec cards, quick guides and manuals, some in French." },
         { id: "display", label: "Display", href: "/display", icon: "display", meta: "13 pieces", job: "Display pieces with photos and sizes, and the display order request." } ] },
       { id: "market", label: "Market", items: [
         // 2026-12-03, Ramir: "Split": Campaigns (seasonal kits) and Brand (guidelines + files), as in the prototype's data/nav.js
@@ -66,7 +66,6 @@
     account: { name: "Your store", note: "Shared login from your MLILY rep", language: { label: "Français", href: "/fr" }, signOut: { label: "Sign out", href: "/sign-out" } },
     search: { label: "Search products and files" },
     extras: [
-      { label: "Price Book", parent: "floor-tools", href: "/floor-tools/price-book", words: "price book msrp prices" },
       { label: "Display order request", parent: "display", href: "/display", words: "display order pop standee headboard" },
       { label: "Help request form", parent: "help", href: "/help", words: "help request login form contact" }
     ]

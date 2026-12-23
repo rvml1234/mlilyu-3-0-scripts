@@ -49,7 +49,7 @@
       hide($("[data-ldr-stat-thick]", l), !txt(thick));
       var a = $("[data-ldr-source]", l);
       hide($("[data-ldr-source-line]", l), !a || !a.getAttribute("href") || a.getAttribute("href") === "#");
-      if (a) { a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "mlilyusa.com (opens in a new tab)"); }
+      if (a) { a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "MLILY product page (opens in a new tab)"); }
       hide($("[data-ldr-text]", l), !txt($("[data-ldr-text]", l)));
       var stat = $("[data-ldr-stat-feels]", l);
       if (!here.multi) hide(stat, true);

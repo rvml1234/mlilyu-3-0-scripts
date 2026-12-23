@@ -6,7 +6,7 @@
   if (!root) return;
 
   var SIZES = ["Twin", "Twin XL", "Full", "Queen", "King", "Cal King", "Split Head King", "Split King", "Split Cal King", "Standard", "Standard/Queen", "One size"];
-  var SOURCE = "MLILY 2026 Ecommerce Guide (Universal), Oct 26", MSRP_SOURCE = "MLILY Price Book 2026";
+  var SOURCE = "MLILY 2026 Ecommerce Guide (Universal), Oct 26", MSRP_SOURCE = "";   // 2026-12-23, Ramir: no Price Book / Pocket Catalog / mlilyusa mentions on screen (sources stay in the notes)
   var SORT_ICON = { none: "M8.5 9.5l3.5-3.5 3.5 3.5M8.5 14.5l3.5 3.5 3.5-3.5", asc: "M8 14l4-4 4 4", desc: "M8 10l4 4 4-4" };
   var DONE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
 
@@ -261,7 +261,7 @@
     if (build) out.push("Build " + build);
     if (r.origin) out.push("Made in " + r.origin);
     if (r.warranty) out.push("Warranty " + r.warranty);
-    out.push("Source: " + SOURCE + (r.msrp == null ? "" : "; MSRP: " + msrpSource(r)));
+    out.push("Source: " + SOURCE + (r.msrp == null || !msrpSource(r) ? "" : "; MSRP: " + msrpSource(r)));
     return out.join("\n");
   }
   function listingText(r) { return [r.title, (r.bullets || []).map(function (b) { return "- " + b; }).join("\n"), r.description].filter(Boolean).join("\n\n"); }

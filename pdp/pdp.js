@@ -302,7 +302,7 @@
         notes: raw(row, "notes").split(/\n+/).map(function (n) { return n.trim(); }).filter(Boolean)
       };
     }).sort(function (a, b) { return KIND === "bedding" ? a.at - b.at : sizeAt(a) - sizeAt(b) || a.at - b.at; });   // bedding: the CMS order, color by color
-    return rows.length ? { name: text($(".product-hero__title")), slug: slug, source: "MLILY 2026 Ecommerce Guide (Universal), Oct 26" + (KIND === "pillow" ? "; dimensions from the Pocket Catalog 2026" : ""), msrpSource: "MLILY Price Book 2026", rows: rows } : null;
+    return rows.length ? { name: text($(".product-hero__title")), slug: slug, source: "MLILY 2026 Ecommerce Guide (Universal), Oct 26", rows: rows } : null;
   }
   window.MLILY_MATTRESS_SPECS = readSpecs();
   function trio(a) { return a && a.length === 3 ? a.join(" × ") + " in" : ""; }
@@ -387,7 +387,7 @@
     out.push("---");
     out.push("From the MLILY U product page for " + name + " (" + location.origin + location.pathname + "), copied " +
       new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + "." +
-      (specs ? " MSRP from the " + specs.msrpSource + "; UPC, dimensions and box sizes from the " + specs.source + "." : ""));
+      (specs ? " UPC, dimensions and box sizes from the " + specs.source + "." : ""));
     return out.join("\n\n") + "\n";
   }
   // What a store listing needs and nothing internal: no prices, SKUs, UPCs, training, questions or pairings. As HTML (pastes formatted into a store's editor) and plain text.
@@ -725,7 +725,7 @@
     a.target = "_blank";
     a.rel = "noopener";
     var name = $(".pairs__name", a);
-    if (name) a.setAttribute("aria-label", text(name) + " (opens mlilyusa.com in a new tab)");
+    if (name) a.setAttribute("aria-label", text(name) + " (opens in a new tab)");
   });
 
   /* 10 Preload the drawers and dialogs (2026-12-12, phone audit) ------------------------------------------------------------------------ */
@@ -775,7 +775,7 @@
     $$("[data-lu-trow]", sec).forEach(function (r) {
       if (r.getAttribute("data-slug") === here) r.classList.add("is-me");
       var chips = $(".lu-chips", r);
-      if (chips && !$$(".lu-chip", chips).some(filled)) { chips.textContent = "Not in the catalog summary"; chips.classList.add("lu-none"); }
+      if (chips && !$$(".lu-chip", chips).some(filled)) { chips.textContent = "\u2014"; chips.classList.add("lu-none"); }
     });
   })();
 
