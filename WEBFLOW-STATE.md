@@ -340,3 +340,4 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Products page head: inline <style> so a toolbar too narrow for one row puts Sort and Gallery / List on their own full-width row (Sort left, switch right); bar container query 430 px (540 px with Clear filters showing), switch padding 8 px under 320 px. Same rules in library/products.css @71bf7b9 (unpushed): repin products.css there and drop the <style>.
 - Bases template head: pdp.css repinned ce512cb → f39f53a; the temporary features-line <style> removed.
 - Published; checked /products at 360–1440 (two rows under ~420 px, nothing past the edge) and MS300 features line #1A1B1D.
+- (after Ramir's push of 71bf7b9) Products head: products.css repinned d5dff1a → 71bf7b9, the temporary toolbar <style> removed. Published; /products checked at 360/390 (two rows), 768/1440 (one row), nothing past the edge.
