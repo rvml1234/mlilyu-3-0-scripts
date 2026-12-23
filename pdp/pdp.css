@@ -258,7 +258,7 @@
 /* Bases (2026-12-01): what Designer can't hold. Features is a rich text list (one bullet per line, ticks), Compare bases marks this page's column */
 .features__list ul { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 768px) { .features__list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.features__list li { position: relative; margin: 0; padding: 12px 0 12px 32px; border-top: 1px solid var(--_theme---line); }
+.features__list li { position: relative; margin: 0; padding: 12px 0 12px 32px; border-top: 1px solid var(--_theme---rule-inside, var(--_theme---line)); }   /* inside line (2026-12-23) */
 .features__list li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 16px; height: 16px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.6'/%3E%3C/svg%3E") center / 16px no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.6'/%3E%3C/svg%3E") center / 16px no-repeat; }
