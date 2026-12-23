@@ -85,3 +85,11 @@ background-position:9px -1px,9px -1px,0 0,calc(100% - 9px) -1px,calc(100% - 9px)
 html[data-rail="compact"] main.library::before,html[data-rail="overlay"] main.library::before{margin-left:54px}
 }
 @media (prefers-reduced-motion:reduce){main.library::before{transition:none}}
+
+/* Toolbar too narrow for one row (Ramir, 2026-12-23: "flex it space between in full"): the count on top, and Sort + Gallery / List on their own
+   full-width row, Sort left and the view switch right. The bar wraps under ~420 px (~530 px with Clear filters showing). Same as Twin's products-index.css. */
+.pidx-bar { container-type: inline-size; container-name: pidx-bar; flex-wrap: wrap; row-gap: 12px; }
+@container pidx-bar (max-width: 430px) { .pidx-bar__tools { flex: 1 1 100%; justify-content: space-between; gap: 12px; } }
+@container pidx-bar (max-width: 540px) { .pidx-bar:has(.pidx-clear:not([hidden])) > .pidx-bar__tools { flex: 1 1 100%; justify-content: space-between; } }
+@container pidx-bar (max-width: 320px) { .pidx-view__btn { padding-inline: 8px; } }
+
