@@ -14,7 +14,9 @@
       7b a Firmness row opens the feel drawer (built in Designer; feel-drawer.js adds the behaviour);
       7c a Sizes chip opens the size drawer (built in Designer; size-drawer.js adds the behaviour)
    8  Common questions: "Show all N questions" swaps the first five for the full list
-   9  Pairs with: links to mlilyusa.com open in a new tab */
+   9  Pairs with: links to mlilyusa.com open in a new tab
+   10 In the lineup (Mattresses, 2026-12-23): chart and table built in Designer from the Mattresses CMS; this sorts the chart firm first,
+      places each feel range on the 7-step scale, lights this page's mattress and formats the Queen MSRP */
 (function () {
   "use strict";
   var main = document.querySelector(".pdp-page");
@@ -743,6 +745,40 @@
   /* 11 The two side columns in short windows (2026-12-17; = Twin's js/pdp-short.js) --------------------------------------------------------- */
   // data-more="up down" says which end of the index or the right column has more to scroll to; pdp.css fades that end. The index also keeps the section in view
   // visible as you read: it moves its own list only, never the page, and not while the pointer is on it.
+  /* 10 In the lineup ------------------------------------------------------------------------------------------------------------------- */
+  // Positions are half steps (0 Extra Firm ... 12 Luxury Plush), from the Pocket Catalog's Mattress Summary. The list keeps CMS order; the chart wants firm first.
+  (function () {
+    var sec = $("[data-lineup]");
+    if (!sec) return;
+    var here = document.documentElement.getAttribute("data-wf-item-slug") || location.pathname.split("/").pop();
+    var FEELS = ["Extra Firm", "Firm", "Medium Firm", "Medium", "Medium Plush", "Plush", "Luxury Plush"], STEPS = 12;
+    var feel = function (v) { return v % 2 ? "between " + FEELS[(v - 1) / 2] + " and " + FEELS[(v + 1) / 2] : FEELS[v / 2]; };
+    var num = function (el, a) { var v = el.getAttribute(a); return v === null || v === "" ? NaN : +v; };
+    var chart = $(".lu-range", sec), rows = $$("[data-lu-row]", sec);
+    var list = rows.length ? rows[0].closest(".w-dyn-items") : null;
+    rows.map(function (r) { return { r: r, a: num(r, "data-a"), b: num(r, "data-b"), item: r.closest(".w-dyn-item") || r }; })
+      .filter(function (o) { if (isNaN(o.a) || isNaN(o.b)) { o.item.hidden = true; o.item.style.display = "none"; return false; } return true; })
+      .sort(function (x, y) { return x.a - y.a || x.b - y.b; })
+      .forEach(function (o) {
+        var a = o.a / STEPS * 100, b = o.b / STEPS * 100, track = $(".lu-range__track", o.r), bar = $(".lu-range__bar", o.r);
+        bar.style.left = a + "%"; bar.style.right = (100 - b) + "%";
+        $('[data-end="a"]', o.r).style.right = "calc(" + (100 - a) + "% + 8px)";
+        $('[data-end="b"]', o.r).style.left = "calc(" + b + "% + 8px)";
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", text($(".lu-range__name", o.r)) + ": 1.0 Firmer " + feel(o.a) + ", 3.0 Plusher " + feel(o.b));
+        $$(".lu-range__end", o.r).forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+        if (o.r.getAttribute("data-slug") === here) { o.r.classList.add("is-me"); chart.classList.add("has-me"); }
+        if (list) list.appendChild(o.item);
+      });
+    $$(".lu-range__tick", sec).forEach(function (t, i, all) { t.style.left = (i / (all.length - 1) * 100) + "%"; });
+    $$("[data-price]", sec).forEach(function (c) { var v = num(c, "data-price"); if (v) c.textContent = "$" + v.toLocaleString("en-US"); });
+    $$("[data-lu-trow]", sec).forEach(function (r) {
+      if (r.getAttribute("data-slug") === here) r.classList.add("is-me");
+      var chips = $(".lu-chips", r);
+      if (chips && !$$(".lu-chip", chips).some(filled)) { chips.textContent = "Not in the catalog summary"; chips.classList.add("lu-none"); }
+    });
+  })();
+
   (function () {
     var index = $(".side-index"), column = $(".resource-strip");
     function mark(el) {

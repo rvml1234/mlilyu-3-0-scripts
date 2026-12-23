@@ -315,3 +315,38 @@
   .pdp-page .variant-card__body { gap: 20px; }
   .pdp-page .variant-card__picture { width: 96px; height: 96px; }
 }
+
+/* In the lineup (Mattresses template, 2026-12-23). Built in Designer; these are the states and pieces Designer classes can't hold (pdp.js adds
+   is-me / has-me, bar and label positions). Same look as the prototype's css/lineup-summary.css. */
+.lu-range { container-type: inline-size; }
+.lu-range__tick { transform: translateX(-50%); }
+.lu-range__tick::before { content: ""; position: absolute; left: 50%; top: -10px; width: 1px; height: 6px; background-color: currentColor; opacity: .35; }
+.lu-range__tick:last-child { transform: translateX(calc(-100% + 34px)); }
+.lu-range__tick:last-child::before { left: calc(100% - 34px); }
+@container (max-width: 640px) { .lu-range__tick:nth-child(2n) { visibility: hidden; } }
+.lu-range.has-me .lu-range__bar { background-color: var(--_theme---text); opacity: .2; }
+.lu-range.has-me .lu-range__row:not(.is-me) .lu-range__name { color: var(--_theme---text-muted); }
+.lu-range .is-me .lu-range__bar { background-color: var(--_theme---link); opacity: 1; }
+.lu-range .is-me .lu-range__end { color: var(--_theme---link); }
+.lu-range .is-me .lu-range__name { color: var(--_theme---text); font-weight: 500; }
+.lu-more { interpolate-size: allow-keywords; }
+.lu-more::details-content { block-size: 0; overflow: hidden; transition: block-size .28s cubic-bezier(.2, 0, 0, 1), content-visibility .28s allow-discrete; }
+.lu-more[open]::details-content { block-size: auto; }
+.lu-more__sum { list-style: none; transition: background-color .15s ease; }
+.lu-more__sum::-webkit-details-marker { display: none; }
+.lu-more__sum:hover { background-color: var(--_theme---hover); }
+.lu-more__sum:focus-visible { outline: 2px solid var(--_theme---link); outline-offset: -2px; }
+.lu-more__chev::before { content: ""; position: absolute; left: 6px; top: 3px; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .28s cubic-bezier(.2, 0, 0, 1); }
+.lu-more[open] .lu-more__chev::before { transform: translateY(5px) rotate(225deg); }
+.lu-more__sum:hover .lu-more__chev, .lu-more[open] .lu-more__chev { color: var(--_theme---text); }
+@media (prefers-reduced-motion: reduce) { .lu-more::details-content, .lu-more__chev::before { transition: none; } }
+.lu-tablewrap { scrollbar-width: thin; overscroll-behavior-x: contain; }
+.lu-table .w-dyn-item:last-child .lu-table__row { border-bottom: 0; }
+.lu-table__price { font-variant-numeric: tabular-nums; }
+.lu-table__cell:last-child, .lu-table__th:last-child { padding-right: 24px; }
+.lu-table__head .lu-table__first { background: linear-gradient(var(--_theme---tint), var(--_theme---tint)), var(--_theme---page); }
+.lu-table__row.is-me { background-color: var(--_theme---hover); }
+.lu-table__row.is-me .lu-table__first { color: var(--_theme---link); background: linear-gradient(var(--_theme---hover), var(--_theme---hover)), var(--_theme---page); }
+.lu-table__row.is-me .lu-chip { border-color: color-mix(in srgb, var(--_theme---link) 55%, transparent); }
+.lu-chip.w-dyn-bind-empty { display: none; }
+.lu-none { color: var(--_theme---text-muted); }
