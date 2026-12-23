@@ -335,3 +335,8 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Bases template head: temporary <style> giving .features__list li the inside line. pdp.css carries the same rule from f39f53a (unpushed); drop the <style> when pdp.css is repinned.
 - New Theme variable "Card Button" (--_theme---card-button): clear in dark, #F6F6F8 in Light. Bound to lu-more__sum background ("What sets each apart" button). Twin: same fill in css/lineup-summary.css.
 - Published; checked Midnight ICE (light #F6F6F8, dark clear) and MS300 lines (#1A1B1D dark).
+
+## 2026-12-23 — Products toolbar wrap + Bases pdp.css repin (after Ramir's push to e5c59ed)
+- Products page head: inline <style> so a toolbar too narrow for one row puts Sort and Gallery / List on their own full-width row (Sort left, switch right); bar container query 430 px (540 px with Clear filters showing), switch padding 8 px under 320 px. Same rules in library/products.css @71bf7b9 (unpushed): repin products.css there and drop the <style>.
+- Bases template head: pdp.css repinned ce512cb → f39f53a; the temporary features-line <style> removed.
+- Published; checked /products at 360–1440 (two rows under ~420 px, nothing past the edge) and MS300 features line #1A1B1D.
