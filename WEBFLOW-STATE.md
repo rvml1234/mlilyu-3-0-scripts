@@ -3,6 +3,14 @@
 Staging: https://mlily-u-3-0.webflow.io (site 6afc855366de062688bf940d). Everything below was checked live on 2026-12-05.
 Use this file to bring the :5250 prototype in line with Webflow and to pick the next page to design.
 
+
+## No source documents on screen (2026-12-23)
+Ramir: no Pocket Catalog, Price Book or mlilyusa.com mentions in the interface (sources stay in notes).
+- Designer (published): Mattresses template size-drawer source, feel-scale line, spec-dialog source rewritten; "Price Book 2026 MSRP." and the layer drawer's mlilyusa.com source line hidden. Pillows/Bases/Bedding spec-dialog sources and the Pillows size-drawer source rewritten; Bases compare source hidden; Bedding compare note now "Fully Encased is waterproof; the other three are water resistant." Find Specs source + fine print, Floor tools intro + meta description, Products sort "Lineup order".
+- CMS (published): 61 Pairings texts without page citations; Bedding package-source cleared (Sheets, Comforter); Sierra warranty-note cleared, sizes-note "No Cal King."
+- Scripts @e91bb2b (NOT pushed): find-specs.js MSRP fine print + copy text; pdp.js copy-page sources, pairs aria "(opens in a new tab)", lineup empty row "—"; layer-drawer.js aria; shell.js Floor tools meta/job, Price Book search extra removed; algolia/records.json Sierra warranty (re-upload the index). After the push: repin Find Specs (find-specs.js), all product templates (pdp.js, layer-drawer.js) and every page's shell.js to e91bb2b, and the lineup pins (pdp.css/pdp.js) to the same commit.
+- Kept on purpose: info@mlilyusa.com contact email (Home help modal, Sales Rep card).
+
 ## Built and live on staging
 
 | Page | Path | Webflow page | Scripts pinned |
