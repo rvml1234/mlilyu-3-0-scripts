@@ -6,7 +6,7 @@
   if (!root) return;
 
   var SIZES = ["Twin", "Twin XL", "Full", "Queen", "King", "Cal King", "Split Head King", "Split King", "Split Cal King", "Standard", "Standard/Queen", "One size"];
-  var SOURCE = "MLILY 2026 Ecommerce Guide (Universal), Oct 26", MSRP_SOURCE = "";   // 2026-12-23, Ramir: no Price Book / Pocket Catalog / mlilyusa mentions on screen (sources stay in the notes)
+  var SOURCE = "", MSRP_SOURCE = "";   // 2026-12-23, Ramir: no Price Book / Pocket Catalog / mlilyusa / Ecommerce Guide mentions on screen (sources stay in the notes)
   var SORT_ICON = { none: "M8.5 9.5l3.5-3.5 3.5 3.5M8.5 14.5l3.5 3.5 3.5-3.5", asc: "M8 14l4-4 4 4", desc: "M8 10l4 4 4-4" };
   var DONE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
 
@@ -67,7 +67,7 @@
       p.classList.remove("w-dyn-bind-empty");
       p.classList.toggle("specs-none", !v);
       p.textContent = v || "—";
-      if (!v) p.title = "Not in the ecommerce guide";
+      if (!v) p.title = "Not listed";
     });
     var feel = r.el.querySelector(".specs-product__feel");
     if (feel) { feel.classList.remove("w-dyn-bind-empty"); if (!r.feel) feel.textContent = "One feel"; }
@@ -210,7 +210,7 @@
   function setD(key, v) { all('[data-d="' + key + '"]', drawer).forEach(function (el) { el.textContent = v == null ? "" : v; }); }
   function setRow(key, v) { var row = drawer.querySelector('[data-d-row="' + key + '"]'), on = v !== "" && v != null; if (row) row.hidden = !on; setD(key, on ? v : ""); }
   // MSRP is the Price Book's; the 11.5″ PowerCool SKUs (mattresses with no product page) are only in the ecommerce guide
-  function msrpSource(r) { return r.msrp == null ? "" : isMattress() && !r.product ? "List Price in the ecommerce guide" : MSRP_SOURCE; }
+  function msrpSource(r) { return r.msrp == null ? "" : MSRP_SOURCE; }
   function fillDrawer(r) {
     var m = isMattress(), title = r.name + (m && r.feel ? " " + r.feel : ""), img = drawer.querySelector("[data-d-image]"), link = drawer.querySelector("[data-d-link]");
     setD("category", panel().label); setD("title", title); setD("sub", [r.size || "One size", r.color].filter(Boolean).join(" · "));
@@ -261,7 +261,7 @@
     if (build) out.push("Build " + build);
     if (r.origin) out.push("Made in " + r.origin);
     if (r.warranty) out.push("Warranty " + r.warranty);
-    out.push("Source: " + SOURCE + (r.msrp == null || !msrpSource(r) ? "" : "; MSRP: " + msrpSource(r)));
+    if (SOURCE) out.push("Source: " + SOURCE);
     return out.join("\n");
   }
   function listingText(r) { return [r.title, (r.bullets || []).map(function (b) { return "- " + b; }).join("\n"), r.description].filter(Boolean).join("\n\n"); }
