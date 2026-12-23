@@ -11,6 +11,7 @@ Ramir: no Pocket Catalog, Price Book or mlilyusa.com mentions in the interface (
 - Scripts @e91bb2b (pushed): find-specs.js MSRP fine print + copy text; pdp.js copy-page sources, pairs aria "(opens in a new tab)", lineup empty row "—"; layer-drawer.js aria; shell.js Floor tools meta/job, Price Book search extra removed; algolia/records.json Sierra warranty (re-upload the index). After the push: repin Find Specs (find-specs.js), all product templates (pdp.js, layer-drawer.js) and every page's shell.js to e91bb2b, and the lineup pins (pdp.css/pdp.js) to the same commit.
 - Kept on purpose: info@mlilyusa.com contact email (Home help modal, Sales Rep card).
 - DONE same day (Ramir pushed through e91bb2b): every page now pins shell.js @e91bb2b; Mattresses template pdp.css + pdp.js @e91bb2b; Pillows/Bases/Bedding pdp.js @e91bb2b; Find Specs find-specs.js @e91bb2b. "In the lineup" section + side-index row VISIBLE and published; verified on Midnight ICE at 1440x700 (chart, card, prices, The Dream row "—", no source names). Still to do: re-upload algolia/records.json.
+- Also 12-23: `variant-card` (Firmness 1.0 / 3.0 rows, all product templates) border-top now bound to Rule Inside (was a stronger line); published.
 
 ## Built and live on staging
 
