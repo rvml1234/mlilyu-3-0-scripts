@@ -273,7 +273,7 @@ html.theme-light .lib-tk .lib-cal.is-toolkits .lib-sale-card,html.theme-light .l
    sticky), the cards run two across below, each group's pair side by side, its heading across both. From 1300 px and under 992 px Designer's layout stands. */
 @media (min-width: 992px) and (max-width: 1299px) {
   .lib .lib-wayz { display: block; }
-  .lib .lib-wayz__head { position: static; padding-top: 0; margin-bottom: 28px; }
+  .lib .lib-wayz__head { position: static; padding-top: 0; margin-bottom: 40px; }   /* 40 since 12-24: the centred Explore layout (Designer) uses 40 at every desktop width */
   .lib .lib-wayz__lede { max-width: 56ch; }
   .lib .lib-wayz__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 12px; }
   .lib .lib-wayz__grp-h { grid-column: 1 / -1; }

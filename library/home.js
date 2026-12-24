@@ -359,6 +359,28 @@
   setTimeout(function () { ScrollTrigger.refresh(); }, 800);
 })();
 
+/* Ecommerce Guide banner scale-up reveal (2026-12-24, port of :5250 js/library.js wireGuideReveal @f4d2c97; Ramir: "the ecommerce guide banner can use a reveal
+   animation" / "push to staging"). Once, as the banner scrolls in (top at 86%): the banner grows from 92% and rises 56 px, its film settles from 125%, then the title,
+   line and button fade in and rise 14 px, 0.4 s in. GSAP clears its inline styles at the end, so hover works as before. A focused link shows it at once.
+   Reduced motion, no GSAP or ?guiderevbefore = the banner is simply there. */
+(function () {
+  var box = document.querySelector(".lib-guide");
+  if (!box || !window.gsap || !window.ScrollTrigger || /[?&#]guiderevbefore\b/.test(location.href)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var MOVED = "transform,translate,rotate,scale", film = box.querySelector(".lib-guide__film");
+  var words = [].slice.call(box.querySelectorAll(".lib-guide__title, .lib-guide__text, .lib-guide__btn"));
+  var tl = gsap.timeline({ paused: true });
+  tl.fromTo(box, { scale: 0.92, y: 56 }, { scale: 1, y: 0, duration: 1.4, ease: "power2.out", clearProps: MOVED }, 0);
+  tl.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "none", clearProps: "opacity" }, 0);
+  if (film) tl.fromTo(film, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: "power2.out", clearProps: MOVED }, 0);
+  if (words.length) tl.fromTo(words, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.08, clearProps: "opacity," + MOVED }, 0.4);
+  tl.progress(0);
+  var st = ScrollTrigger.create({ trigger: box, start: "top 86%", once: true, onEnter: function () { tl.restart(true); } });
+  box.addEventListener("focusin", function () { st.kill(); tl.pause().progress(1); });
+  setTimeout(function () { ScrollTrigger.refresh(); }, 800);
+})();
+
 /* Only the entry is typed (2026-12-20, port of :5250 @875d349; Ramir: 'Let's have the search look like Try "l"'): Try “ ” stays put (lib-typer__pre /
    __post) and only the words between the quotes are typed; between examples only the words fade (is-gone). The hint still fades out whole. */
 /* Hero search: typed example searches (port of :5250 wireTyper, 2026-12-17). The hint shows first, untyped; then each example is typed, held,

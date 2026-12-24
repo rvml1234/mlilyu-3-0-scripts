@@ -335,7 +335,7 @@
 .lu-more[open]::details-content { block-size: auto; }
 .lu-more__sum { list-style: none; transition: background-color .15s ease; }
 .lu-more__sum::-webkit-details-marker { display: none; }
-.lu-more__sum:hover { background-color: var(--_theme---hover); }
+.lu-more__sum:hover { background-color: var(--_theme---card-button-hover, var(--_theme---hover)); }   /* 12-24: Theme "Card Button Hover" (#1B1E22 dark / #EFEFF2 light), a step up from Card Button; the old translucent Hover went darker than the grey fill */
 .lu-more__sum:focus-visible { outline: 2px solid var(--_theme---link); outline-offset: -2px; }
 .lu-more__chev::before { content: ""; position: absolute; left: 6px; top: 3px; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .28s cubic-bezier(.2, 0, 0, 1); }
 .lu-more[open] .lu-more__chev::before { transform: translateY(5px) rotate(225deg); }
