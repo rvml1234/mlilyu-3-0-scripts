@@ -129,24 +129,13 @@ html:has(.lib-modal[open]){overflow:hidden}
 .lib-wayz__card:focus-visible{outline:2px solid var(--_theme---link);outline-offset:2px}
 .lib-wayz__card:hover .lib-wayz__name{text-decoration:none}
 /* Ecommerce Guide banner: soft brand glows that drift on their own loops (19-31 s), a fine grain over them; dark in both themes; still for reduced motion */
-@property --g-gold-x{syntax:"<percentage>";inherits:false;initial-value:83%}
-@property --g-gold-y{syntax:"<percentage>";inherits:false;initial-value:12%}
-@property --g-sky-x{syntax:"<percentage>";inherits:false;initial-value:57%}
-@property --g-sky-y{syntax:"<percentage>";inherits:false;initial-value:10%}
-@property --g-edge-x{syntax:"<percentage>";inherits:false;initial-value:93%}
-@property --g-edge-y{syntax:"<percentage>";inherits:false;initial-value:54%}
-@property --g-best-x{syntax:"<percentage>";inherits:false;initial-value:46%}
-@property --g-best-y{syntax:"<percentage>";inherits:false;initial-value:93%}
-@property --g-left-x{syntax:"<percentage>";inherits:false;initial-value:7%}
-@property --g-left-y{syntax:"<percentage>";inherits:false;initial-value:67%}
-.lib-guide::before{content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;background:radial-gradient(30% 34% at 17% 19%,#101820 0%,rgba(16,24,32,0) 100%),radial-gradient(30% 40% at var(--g-gold-x) var(--g-gold-y),rgba(210,228,240,.5) 0%,rgba(210,228,240,0) 100%),radial-gradient(28% 30% at var(--g-sky-x) var(--g-sky-y),rgba(164,200,225,.6) 0%,rgba(164,200,225,0) 100%),radial-gradient(20% 50% at var(--g-edge-x) var(--g-edge-y),rgba(94,138,180,.75) 0%,rgba(94,138,180,0) 100%),radial-gradient(50% 26% at var(--g-best-x) var(--g-best-y),rgba(0,59,149,1) 0%,rgba(0,59,149,0) 100%),radial-gradient(22% 30% at 91% 91%,rgba(94,138,180,.45) 0%,rgba(94,138,180,0) 100%),radial-gradient(18% 50% at var(--g-left-x) var(--g-left-y),rgba(94,138,180,.6) 0%,rgba(94,138,180,0) 100%),#101820;animation:g-gold 23s ease-in-out infinite alternate,g-sky 19s ease-in-out infinite alternate,g-edge 29s ease-in-out infinite alternate,g-best 31s ease-in-out infinite alternate,g-left 26s ease-in-out infinite alternate}
-@keyframes g-gold{0%{--g-gold-x:83%;--g-gold-y:12%}50%{--g-gold-x:66%;--g-gold-y:22%}100%{--g-gold-x:90%;--g-gold-y:30%}}
-@keyframes g-sky{0%{--g-sky-x:57%;--g-sky-y:10%}50%{--g-sky-x:76%;--g-sky-y:6%}100%{--g-sky-x:40%;--g-sky-y:16%}}
-@keyframes g-edge{0%{--g-edge-x:93%;--g-edge-y:54%}50%{--g-edge-x:88%;--g-edge-y:30%}100%{--g-edge-x:95%;--g-edge-y:80%}}
-@keyframes g-best{0%{--g-best-x:46%;--g-best-y:93%}50%{--g-best-x:70%;--g-best-y:90%}100%{--g-best-x:26%;--g-best-y:95%}}
-@keyframes g-left{0%{--g-left-x:7%;--g-left-y:67%}50%{--g-left-x:10%;--g-left-y:40%}100%{--g-left-x:5%;--g-left-y:86%}}
+/* Banner gradient drift (2026-12-26, Ramir: "the ecommerce banner is a bit laggy"; = Twin c423bec): the glows are painted once and only moved. Animating the glow centres repainted seven gradients over the whole banner every frame: 51 fps, 81 of 240 film frames dropped on a 120 Hz Mac; now 120 fps, 0-1 dropped. ::before = still corners + top and left glows (23 s), the head's ::before (absolute against the banner; the head is static) = right-edge and bottom glows (29 s). */
+.lib-guide::before{content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;will-change:transform;background:radial-gradient(30% 34% at 17% 19%,#101820 0%,rgba(16,24,32,0) 100%),radial-gradient(30% 40% at 83% 12%,rgba(210,228,240,.5) 0%,rgba(210,228,240,0) 100%),radial-gradient(28% 30% at 57% 10%,rgba(164,200,225,.6) 0%,rgba(164,200,225,0) 100%),radial-gradient(22% 30% at 91% 91%,rgba(94,138,180,.45) 0%,rgba(94,138,180,0) 100%),radial-gradient(18% 50% at 7% 67%,rgba(94,138,180,.6) 0%,rgba(94,138,180,0) 100%),#101820;animation:g-drift-a 23s ease-in-out infinite alternate}
+.lib-guide__head::before{content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;will-change:transform;background:radial-gradient(20% 50% at 93% 54%,rgba(94,138,180,.75) 0%,rgba(94,138,180,0) 100%),radial-gradient(50% 26% at 46% 93%,rgba(0,59,149,1) 0%,rgba(0,59,149,0) 100%);animation:g-drift-b 29s ease-in-out infinite alternate}
+@keyframes g-drift-a{0%{transform:none}50%{transform:translate(-5%,3%) scale(1.04)}100%{transform:translate(3%,6%) scale(1.02)}}
+@keyframes g-drift-b{0%{transform:none}50%{transform:translate(6%,-4%)}100%{transform:translate(-8%,1%)}}
 .lib-guide::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:soft-light;background-size:160px 160px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-reduced-motion:reduce){.lib-composer::after{animation:none;opacity:0}.lib-guide::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.lib-composer::after{animation:none;opacity:0}.lib-guide::before,.lib-guide__head::before{animation:none}}
 /* light theme: the toolkit cards are pale, so their dates line and icons read in ink, not white (2026-12-15) */
 .theme-light .lib-tk .lib-sale-card .lib-tag,.theme-light .lib-tk .lib-sale-card .lib-tag>div,.theme-light .lib-tk .lib-sale-card .lib-tag svg{color:rgba(16,24,32,.72)!important}
 .theme-light .lib-tk .lib-sale-card .lib-tag>span{color:#101820!important}
