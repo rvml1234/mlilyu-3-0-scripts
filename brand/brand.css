@@ -51,6 +51,10 @@
   .side-index__part-label { margin-bottom: 2px; }
   .side-index__product.is-page { height: 28px; }
 }
+/* topic names without a page yet (aria-disabled, no link): shown, not clickable, no hover */
+.side-index__product[aria-disabled="true"], .sh-sheet__link[aria-disabled="true"] { cursor: default; }
+.side-index__product[aria-disabled="true"]:hover { background-color: transparent; color: var(--_theme---nav-idle); }
+.sh-sheet__link[aria-disabled="true"]:hover { background: transparent; color: inherit; }
 /* the page list under 1101 px opens under the crumbs row */
 #sh-sheet[data-brand-sheet] { top: calc(var(--sh-top) + 48px); }
 #sh-sheet[data-brand-sheet] .sh-sheet__panel { max-height: calc(100svh - var(--sh-top) - 64px); }

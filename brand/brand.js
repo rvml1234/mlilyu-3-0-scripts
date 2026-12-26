@@ -183,7 +183,7 @@
     input.addEventListener("input", filter);
     input.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.preventDefault(); input.value = ""; filter(); input.blur(); }
-      if (e.key === "Enter") { var a = input.value.trim() && $(".side-index__group:not([hidden]) a", aside); if (a) { e.preventDefault(); input.value = ""; filter(); input.blur(); a.click(); } }
+      if (e.key === "Enter") { var a = input.value.trim() && $(".side-index__group:not([hidden]) a:not([aria-disabled])", aside); if (a) { e.preventDefault(); input.value = ""; filter(); input.blur(); a.click(); } }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
@@ -193,12 +193,13 @@
     aside.addEventListener("scroll", more, { passive: true }); window.addEventListener("resize", more); more();
   })();
 
-  /* index and list links to a card on this page ("#logo"): lands under the crumbs. The current page's own name goes back to the top. */
+  /* the current page's own name in the index or list goes back to the top. Topic names have no link until each topic has its own
+     page (Ramir 12-26): Designer link cleared (Webflow writes href="#") + aria-disabled="true"; they no longer jump to a card on
+     this page, and a click on one does nothing. */
   function jump(e) {
     var a = e.target.closest && e.target.closest(".side-index__product, #sh-sheet .sh-sheet__link"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-    var how = reduce.matches ? "auto" : "smooth", h = a.getAttribute("href") || "", to = h.charAt(0) === "#" && h.length > 1 && document.getElementById(h.slice(1));
-    if (to) { e.preventDefault(); e.stopPropagation(); closeSheet(false); to.scrollIntoView({ block: "start", behavior: how }); try { history.replaceState(history.state, "", h); } catch (x) {} }
-    else if (a.getAttribute("aria-current") === "page") { e.preventDefault(); e.stopPropagation(); closeSheet(true); window.scrollTo({ top: 0, behavior: how }); }
+    if (a.getAttribute("aria-disabled") === "true") { e.preventDefault(); e.stopPropagation(); return; }
+    if (a.getAttribute("aria-current") === "page") { e.preventDefault(); e.stopPropagation(); closeSheet(true); window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); }
   }
   document.addEventListener("click", jump, true);
 
