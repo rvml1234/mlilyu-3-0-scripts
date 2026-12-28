@@ -153,3 +153,14 @@
   if (active()) { toggle.setAttribute("aria-expanded", "true"); root.classList.add("pidx-facets-open"); }   /* opened from an address with filters: show them */
   apply(false); root.classList.add("pidx-ready");
 })();
+
+/* The banner film (2026-12-28, port of :5250 js/library.js wireBannerFilm; Ramir: "push this product page banner to webflow .staging"): plays muted in a loop, pauses off
+   screen. Reduced motion keeps the poster. Publishing drops muted and loop from the markup, so they are set here. Film, shade, title and line are Designer elements. */
+(function () {
+  var v = document.querySelector("[data-banner-film]"); if (!v) return;
+  v.muted = true; v.loop = true; v.setAttribute("playsinline", "");
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!("IntersectionObserver" in window)) { play(); return; }
+  new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) play(); else v.pause(); }).observe(v);
+})();
