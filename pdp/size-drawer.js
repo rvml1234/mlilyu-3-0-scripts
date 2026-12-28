@@ -50,6 +50,7 @@
     if (dims.length < 2 && cell("dims")) cell("dims").textContent = w + " x " + l + " (standard)";
     var m = cell("msrp"), mv = m && txt(m).replace(/[$,]/g, "");
     if (m && /^\d+(\.\d+)?$/.test(mv)) m.textContent = "$" + Number(mv).toLocaleString("en-US");
+    else if (m && !mv) { m.textContent = "—"; m.classList.remove("w-dyn-bind-empty"); }   // no published MSRP
     row.setAttribute("data-sdr-i", list.length);
     row.tabIndex = 0;
     var d = { name: name, w: w, l: l, h: dims.length >= 3 ? dims[2] : null, row: row };

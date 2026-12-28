@@ -53,6 +53,7 @@
       var size = row.querySelector('[data-sku-field="size"]'); if (size && !r.size) { size.textContent = "One size"; size.classList.remove("w-dyn-bind-empty"); }
       var m = row.querySelector('[data-sku-field="msrp"]'), v = r.msrp.replace(/[$,]/g, "");
       if (m) m.textContent = /^\d+(\.\d+)?$/.test(v) ? "$" + Number(v).toLocaleString("en-US") : "";
+      if (m && !v && !r.note) { m.textContent = "—"; m.classList.remove("w-dyn-bind-empty"); }   // no published MSRP (the Essentials, 2026-12-28)
       var note = row.querySelector('[data-sku-field="msrp-note"]'); if (note) note.style.display = r.msrp ? "none" : "";
       ["sku", "upc"].forEach(function (k) {
         var el = row.querySelector('[data-sku-field="' + k + '"]'), b = row.querySelector('[data-specs-copy="' + k + '"]');
@@ -89,7 +90,7 @@
     render();
     function tableText() {
       var noun = NOUN.charAt(0).toUpperCase() + NOUN.slice(1), name = txt(box.querySelector("[data-specs-title]"));
-      var head = [noun, BEDDING ? "Color" : "Feel", "Size", "SKU", "UPC", "MSRP (USD)", PILLOW ? "Pillow dimensions" : "Mattress W x L x H (in)", "Box L x W x H (in)", "Box weight (lb)"];
+      var head = [noun, BEDDING ? "Color" : (window.MLILY_OPTION || {}).one || "Feel", "Size", "SKU", "UPC", "MSRP (USD)", PILLOW ? "Pillow dimensions" : "Mattress W x L x H (in)", "Box L x W x H (in)", "Box weight (lb)"];
       return [head].concat(shown().map(function (r) {
         return [name, r.feel, r.size || "One size", r.sku, r.upc, r.msrp.replace(/[$,]/g, "") || r.note, r.dims, r.box, r.weight];
       })).map(function (line) { return line.join("\t"); }).join("\n");
@@ -139,7 +140,7 @@
     var box = document.querySelector("dialog[data-compare]");
     if (!box) return;
     var table = box.querySelector("[data-compare-table]"), pick = box.querySelector("[data-compare-pick]"), label = box.querySelector("[data-compare-label]");
-    var PAIR = { "wellflex": "wellflex-ice", "wellflex-ice": "wellflex", "midnight": "midnight-ice", "midnight-ice": "midnight", "chiropro": "midnight", "powercool-pro": "midnight-ice", "the-dream": "wellflex",
+    var PAIR = { "wellflex": "wellflex-ice", "wellflex-ice": "wellflex", "midnight": "midnight-ice", "midnight-ice": "midnight", "chiropro": "midnight", "powercool-pro": "midnight-ice", "the-dream": "wellflex", "essential-memory-foam": "essential-hybrid", "essential-hybrid": "essential-memory-foam",
       // bases (2026-12-01): the next model up, and the two platforms with each other
       "ms100": "ms200", "ms200": "ms300", "ms300": "ms600", "ms600": "powercool-base", "powercool-base": "ms600", "value-base": "folding-base", "folding-base": "value-base" };
     var pages = {}, asked = 0, select = null;
@@ -159,9 +160,10 @@
         return { name: name, cell: cell, labels: labels, rows: labels.map(function (l) { return [l, cell(l)]; }).concat([["Highlights", highlights], ["Sizes", sizes]]) };
       }
       if (PILLOW) return { name: name, rows: [["Cover", cell("Cover")], ["Fill", cell("Fill")], ["Warranty", cell("Warranty")], ["Case pack", cell("Case pack")], ["Highlights", highlights], ["Sizes", sizes]] };
+      var thick = /^thickness$/i.test(txt(doc.querySelector("#firmness-label")));   // the Essentials: thicknesses, which Build already lists, and no feel
       return { name: name, rows: [
         ["Build", (height ? height + " " : "") + cell("Build")],
-        ["Feels", feels.length ? feels.join(" · ") : "One feel"],
+        ["Feels", thick ? "—" : feels.length ? feels.join(" · ") : "One feel"],
         ["Warranty", cell("Warranty")],
         ["Highlights", highlights],
         ["Best for", txt(doc.querySelector(".rail__best-for-text")) || "—"],

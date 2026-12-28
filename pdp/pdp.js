@@ -24,6 +24,9 @@
   var KIND = { pillow: "pillow", base: "base", bedding: "bedding" }[main.getAttribute("data-product-kind")] || "mattress";   // set on main.pdp-page in the Pillows, Bases and Bedding templates
   var PRODUCT_BASE = { pillow: "/products/pillows/", base: "/products/bases/", bedding: "/products/bedding/" }[KIND] || "/products/mattresses/";
   window.MLILY_PRODUCT = { kind: KIND, base: PRODUCT_BASE };
+  // What this mattress's variants are called (2026-12-28): the Firmness label comes from the CMS (Mattresses > Options label); the Essentials come in thicknesses, not feels
+  var THICK = KIND === "mattress" && /^thickness$/i.test(((document.querySelector("#firmness-label") || {}).textContent || "").trim());
+  window.MLILY_OPTION = THICK ? { one: "Thickness", many: "thicknesses", thick: true } : { one: "Feel", many: "feels", thick: false };
   var HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, "") : "";   // where this file (and its dialogs) is served from
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -311,9 +314,10 @@
   }
   function insideRows() { return $$(".inside__item").map(function (li) { return [text($(".inside__name", li)), filled($(".inside__desc", li)) ? text($(".inside__desc", li)) : ""]; }).filter(function (r) { return r[0]; }); }
   function layerStacks() {
-    var feelNames = $$(".layers__feel").map(text);
-    return [$(".layers__lists .w-dyn-list:not(.layers__alt)"), $(".layers__alt")].map(function (l, i) {
-      var rows = l ? $$(".layers__row", l).map(function (r) { return [text($(".layers__name", r)), text($(".layers__desc", r))]; }).filter(function (r) { return r[0]; }) : [];
+    var feelNames = $$(".layers__feel").map(text), first = $(".layers__lists .w-dyn-list:not(.layers__alt)"), alt = $(".layers__alt");
+    // three or more variants share the second list, each item marked with its own (data-feel)
+    return (feelNames.length > 2 ? feelNames : ["", ""]).map(function (n, i) {
+      var l = i ? alt : first, rows = l ? $$(".layers__row", l).filter(function (r) { return !i || feelNames.length < 3 || r.closest("[data-feel]") && r.closest("[data-feel]").getAttribute("data-feel") === n; }).map(function (r) { return [text($(".layers__name", r)), text($(".layers__desc", r))]; }).filter(function (r) { return r[0]; }) : [];
       return { label: feelNames[i] || "", rows: rows };
     }).filter(function (s) { return s.rows.length; });
   }
@@ -331,7 +335,7 @@
     var chips = $$(".icon-set__caption").map(text).filter(Boolean);
     if (chips.length) out.push("**Highlights:** " + chips.join(", "));
     var feels = $$(".variant-card").map(function (c) { return { label: text($(".variant-card__title", c)), line: text($(".variant-card__desc", c)) }; }).filter(function (f) { return f.label; });
-    if (feels.length && shown($(".variant-group"))) { out.push({ pillow: "## Collection", bedding: "## Duvet inserts" }[KIND] || "## Firmness"); out.push(feels.map(function (f) { return "- **" + f.label + "**" + (f.line ? ": " + f.line : ""); }).join("\n")); }
+    if (feels.length && shown($(".variant-group"))) { out.push({ pillow: "## Collection", bedding: "## Duvet inserts" }[KIND] || (THICK ? "## Thickness" : "## Firmness")); out.push(feels.map(function (f) { return "- **" + f.label + "**" + (f.line ? ": " + f.line : ""); }).join("\n")); }
     var sizes = sizeLabels();
     if (sizes.length) out.push("**Sizes:** " + sizes.join(", "));
     // bedding (2026-12-02): Colors and Inside the package are rich text, one paragraph per color or size
@@ -349,7 +353,7 @@
     if (specs) {
       var multi = specs.rows.some(function (r) { return r.feel; });
       out.push("## Sizes and specs");
-      out.push(mdTable((multi ? [KIND === "bedding" ? "Color" : "Feel"] : []).concat(["Size", "MSRP", "SKU", "UPC", { pillow: "Pillow", base: "Base", bedding: "Product" }[KIND] || "Mattress", "Box", "Box weight"]), specs.rows.map(function (r) {
+      out.push(mdTable((multi ? [KIND === "bedding" ? "Color" : window.MLILY_OPTION.one] : []).concat(["Size", "MSRP", "SKU", "UPC", { pillow: "Pillow", base: "Base", bedding: "Product" }[KIND] || "Mattress", "Box", "Box weight"]), specs.rows.map(function (r) {
         return (multi ? [r.feel || ""] : []).concat([r.size || "One size", r.msrp != null ? "$" + Number(r.msrp).toLocaleString("en-US") : r.note || "", r.sku, r.upc || "", dimsOf(r), trio(r.box), r.weight != null ? r.weight + " lb" : ""]);
       })));
     }
@@ -365,7 +369,7 @@
     if (cols.length > 1) {
       var labels = $$(".feels__label").map(text);
       var cells = cols.map(function (c) { return $$(".feels__cell", c).map(function (p) { var items = $$(".feels__item", p); return items.length ? items.map(text).join("; ") : text(p); }); });
-      out.push("## Compare the feels");
+      out.push("## " + (THICK ? "Compare the thicknesses" : "Compare the feels"));
       out.push(mdTable([""].concat(cols.map(function (c) { return text($(".feels__head", c)); })), labels.map(function (l, i) { return [l].concat(cells.map(function (c) { return c[i] || ""; })); })));
     }
     var inside = insideRows();
@@ -404,8 +408,9 @@
     var cols = $$(".feels__cells");
     if (cols.length > 1) {
       var labels = $$(".feels__label").map(text), feelAt = labels.indexOf("Feel"), sleepAt = labels.indexOf("Sleepers");
-      head("Comfort options");
-      list(cols.map(function (c) {
+      head(THICK ? "Thicknesses" : "Comfort options");
+      if (THICK) list($$(".variant-card").map(function (c) { return { label: text($(".variant-card__title", c)), text: text($(".variant-card__desc", c)) }; }));
+      else list(cols.map(function (c) {
         var cells = $$(".feels__cell", c).map(text), feel = cells[feelAt] || "", sleep = (cells[sleepAt] || "").toLowerCase();
         if (sleep && !/sleepers$/.test(sleep)) sleep += " sleepers";
         return { label: text($(".feels__head", c)), text: (feel ? feel + " feel" : "") + (sleep ? (feel ? ", for " : "For ") + sleep : "") };
@@ -528,6 +533,7 @@
     }
   }
   var card = $(".overview-video");
+  if (card && !filled($(".overview-video__title", card))) { card.style.display = "none"; if (checks) checks.style.display = "none"; card = null; }   // no training yet (the Essentials, 2026-12-28)
   if (card) {
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
@@ -597,6 +603,14 @@
     var OUT_MS = 140, shownFeel = -1, switching = 0;
     [firstList, altList].forEach(function (l) { if (l) $$(".layers__item", l).forEach(function (it, k) { it.style.setProperty("--i", k); }); });
     var show = function (i) {
+      if (i > 0 && altList && feelBtns.length > 2) {   // the second list holds every later variant's rows: show this one's
+        var k = 0, want = text(feelBtns[i]);
+        $$(".layers__item", altList).forEach(function (it) {
+          var mine = it.getAttribute("data-feel") === want;
+          it.style.display = mine ? "" : "none";
+          if (mine) it.style.setProperty("--i", k++);
+        });
+      }
       firstList.style.display = i === 0 ? "" : "none";
       if (altList) altList.style.display = i === 0 ? "" : "block";
       shownFeel = i;
@@ -636,7 +650,12 @@
     layerLists.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-ldr-open]");
       if (!b) return;
-      var list = b.closest(".w-dyn-list"), f = list && list.classList.contains("layers__alt") ? 1 : 0, i = $$("[data-ldr-open]", list).indexOf(b);
+      var list = b.closest(".w-dyn-list"), f = list && list.classList.contains("layers__alt") ? 1 : 0, rows = $$("[data-ldr-open]", list);
+      if (f && feelBtns.length > 2) {
+        f = Math.max(1, feelBtns.map(function (x) { return x.getAttribute("aria-pressed"); }).indexOf("true"));
+        rows = rows.filter(function (r) { return r.closest("[data-feel]").getAttribute("data-feel") === text(feelBtns[f]); });
+      }
+      var i = rows.indexOf(b);
       loadDrawer().then(function () { if (window.MLILY_LAYER_DRAWER) window.MLILY_LAYER_DRAWER.show(f, i); }, function () { drawer = null; });
     });
   }
@@ -749,6 +768,7 @@
   (function () {
     var sec = $("[data-lineup]");
     if (!sec) return;
+    if (THICK) { sec.style.display = "none"; return; }   // a mattress sold by thickness has no feel to place on the chart
     var here = document.documentElement.getAttribute("data-wf-item-slug") || location.pathname.split("/").pop();
     var FEELS = ["Extra Firm", "Firm", "Medium Firm", "Medium", "Medium Plush", "Plush", "Luxury Plush"], STEPS = 12;
     var feel = function (v) { return v % 2 ? "between " + FEELS[(v - 1) / 2] + " and " + FEELS[(v + 1) / 2] : FEELS[v / 2]; };
@@ -772,6 +792,8 @@
     $$(".lu-range__tick", sec).forEach(function (t, i, all) { t.style.left = (i / (all.length - 1) * 100) + "%"; });
     $$("[data-price]", sec).forEach(function (c) { var v = num(c, "data-price"); if (v) c.textContent = "$" + v.toLocaleString("en-US"); });
     $$("[data-lu-trow]", sec).forEach(function (r) {
+      // no Queen MSRP (the Essentials, 2026-12-28): not part of the branded lineup
+      if (!num($("[data-price]", r) || r, "data-price")) { r.remove(); return; }
       if (r.getAttribute("data-slug") === here) r.classList.add("is-me");
       var chips = $(".lu-chips", r);
       if (chips && !$$(".lu-chip", chips).some(filled)) { chips.textContent = "\u2014"; chips.classList.add("lu-none"); }

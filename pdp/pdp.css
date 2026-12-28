@@ -68,6 +68,9 @@
 .feels__item + .feels__item { margin-top: 6px; }
 @media (max-width: 560px) {
   .feels__grid { grid-template-columns: 88px minmax(0, 1fr); }
+  /* four options (Essential Memory Foam's thicknesses, 2026-12-28): the columns keep a readable width and scroll sideways beside the labels */
+  .feels__cols:has(.feels__col:nth-child(4)) { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .feels__cols:has(.feels__col:nth-child(4)) .feels__cols-list { grid-auto-columns: 116px; }
   .download-card { min-height: 44px; }   /* footer cards: a comfortable tap target */
 }
 

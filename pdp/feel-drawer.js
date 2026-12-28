@@ -35,6 +35,7 @@
   // "Back and combination" -> "back and combination sleepers"; "Side sleepers" -> "side sleepers"
   function sleepers(s) { s = s.charAt(0).toLowerCase() + s.slice(1); return /sleepers$/.test(s) ? s : s + " sleepers"; }
 
+  var WORD = (window.MLILY_OPTION || {}).one || "Feel";   // "Thickness" on the Essentials (2026-12-28)
   var panels = $$("[data-fdr-panel]");
   if (!panels.length) return;
   var last = STEPS.length - 1;
@@ -83,7 +84,7 @@
     hide($("[data-fdr-inside]", p), !rows.length);
 
     // sizes
-    $$("[data-fdr-msrp]", p).forEach(function (m) { var v = txt(m).replace(/[$,]/g, ""); if (/^\d+(\.\d+)?$/.test(v)) m.textContent = "$" + Number(v).toLocaleString("en-US"); });
+    $$("[data-fdr-msrp]", p).forEach(function (m) { var v = txt(m).replace(/[$,]/g, ""); if (/^\d+(\.\d+)?$/.test(v)) m.textContent = "$" + Number(v).toLocaleString("en-US"); else if (!v) { m.textContent = "—"; m.classList.remove("w-dyn-bind-empty"); } });   // no published MSRP reads "—"
     hide($("[data-fdr-sizes]", p), !$$(".w-dyn-item", $("[data-fdr-sizes]", p)).length);
 
     hide($("[data-fdr-actions]", p), panels.length < 2);
@@ -99,7 +100,7 @@
     });
     dlg.setAttribute("aria-labelledby", "fdr-title");
     dlg.removeAttribute("aria-label");
-    $("[data-fdr-pos]").textContent = n > 1 ? "Feel " + (at + 1) + " of " + n : "Feel";
+    $("[data-fdr-pos]").textContent = n > 1 ? WORD + " " + (at + 1) + " of " + n : WORD;
     $$("[data-fdr-step]").forEach(function (b) {
       var d = +b.getAttribute("data-fdr-step");
       hide(b, n < 2);
@@ -140,6 +141,7 @@
     dlg.addEventListener("animationend", function h(e) { if (e.target === dlg) { dlg.removeEventListener("animationend", h); shut(); } });
     setTimeout(shut, 320);
   }
+  if (WORD !== "Feel") $$("[data-fdr-step]").concat(dlg).forEach(function (b) { var l = b.getAttribute("aria-label"); if (l) b.setAttribute("aria-label", l.replace(/\bfeel\b/g, "thickness").replace(/\bFeel\b/g, "Thickness")); });
   dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
   var downOut = false;
   dlg.addEventListener("mousedown", function (e) { downOut = e.target === dlg; });

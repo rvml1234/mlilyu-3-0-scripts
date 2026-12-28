@@ -67,6 +67,7 @@
       p.classList.remove("w-dyn-bind-empty");
       p.classList.toggle("specs-none", !v);
       p.textContent = v || "—";
+      if (!v) { var cp = p.parentNode.querySelector("[data-specs-copy]"); if (cp) cp.style.display = "none"; }   // nothing to copy (2026-12-28, = Twin)
       if (!v) p.title = "Not listed";
     });
     var feel = r.el.querySelector(".specs-product__feel");

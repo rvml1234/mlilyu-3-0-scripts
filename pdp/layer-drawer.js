@@ -37,7 +37,8 @@
         return { name: txt($("[data-ldr-title]", l)), inch: inch ? inch + "”" : "", kind: txt($("[data-ldr-role]", l)) };
       }) };
     }).filter(function (f) { return f.rows.length; }) : [];
-    return { slug: pageSlug, name: txt($(".product-hero__title", doc)), feels: feels, multi: feels.length > 1 };
+    var thick = /^thickness$/i.test(txt($("#firmness-label", doc)));   // the Essentials come in thicknesses, not feels (2026-12-28)
+    return { slug: pageSlug, name: txt($(".product-hero__title", doc)), feels: feels, multi: feels.length > 1, thick: thick, word: thick ? "thickness" : "feel", many: thick ? "thicknesses" : "feels" };
   }
   var here = readPage(document, slug), panels = $$("[data-ldr-feel]");
   if (!panels.length) return;
@@ -55,8 +56,8 @@
       if (!here.multi) hide(stat, true);
       else {
         var name = txt($("[data-ldr-title]", l)), mine = here.feels.filter(function (x) { return x.rows.some(function (r) { return r.name === name; }); });
-        $("[data-ldr-feels]", l).textContent = mine.length >= here.feels.length ? (mine.length === 2 ? "Both" : "All") : mine.map(function (x) { return x.label.split(" ")[0]; }).join(" and ") + " only";
-        $("[data-ldr-feels-label]", l).textContent = here.name + " feels";
+        $("[data-ldr-feels]", l).textContent = mine.length >= here.feels.length ? (mine.length === 2 ? "Both" : "All") : (here.thick ? mine.map(function (x) { return x.label; }).join(", ").replace(/, ([^,]*)$/, " and $1") : mine.map(function (x) { return x.label.split(" ")[0]; }).join(" and ")) + " only";
+        $("[data-ldr-feels-label]", l).textContent = here.name + " " + here.many;
       }
     });
     $$("[data-ldr-band]", p).forEach(function (b, i) { b.setAttribute("data-ldr-i", i); b.title = here.feels[f] && here.feels[f].rows[i] ? here.feels[f].rows[i].name : ""; });
@@ -147,7 +148,7 @@
   function usedIn(page, us) {
     if (!page.multi) return us[0].r.inch || us[0].r.kind;
     var same = us.every(function (u) { return u.r.inch === us[0].r.inch; });
-    if (us.length === page.feels.length && same) return (us.length === 2 ? "Both feels" : "Every feel") + (us[0].r.inch ? " · " + us[0].r.inch : "");
+    if (us.length === page.feels.length && same) return (us.length === 2 ? "Both " + page.many : "Every " + page.word) + (us[0].r.inch ? " · " + us[0].r.inch : "");
     return us.map(function (u) { return u.f.label + (u.r.inch ? " · " + u.r.inch : ""); }).join(", ");
   }
   function fillAlso() {

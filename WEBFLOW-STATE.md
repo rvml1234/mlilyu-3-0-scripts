@@ -405,3 +405,11 @@ The canvas never loads the jsDelivr sheets or page head code, so looks that live
 - Live compared old CSS vs new (computed styles): same, except product pages ~1101-1299 px and Find Specs 992-1100 px now use the 16 px gutter (was 12).
 - Still live-only: script-made parts and states (icon rail, selected items, typing search, films, sliders), grain textures, rich-text check lists, light theme, top bar offsets on inner pages.
 - RULE: a new static look goes on the Designer class first; outside CSS only for what Designer can't hold.
+
+## 2026-12-28 — The Essentials
+- CMS: Mattresses `essential-memory-foam` (6/8/10/12 in) and `essential-hybrid` (10/12 in), with feels (= thicknesses), layer rows, photos, pairings, 29 SKUs. No MSRP, UPC, box or firmness is published, so those stay empty. Banners are crops of small bedroom photos.
+- New Mattresses fields: `options-label` (Firmness / Thickness), `compare-heading`, `height-text`. The template's rail label, compare heading, index links, drawer link and Thickness fact read them; Products cards read `height-text`.
+- Find Specs: Mattress rows are now 105. A CMS list stops at 100, so the mattress panel has a SECOND list (`data-spec-list="mattress-more"`, table-order > 100); find-specs.js merges both. Tab "Adjustable bases" is now "Bases" (Value + Folding Base added, 38). Pillows 18.
+- Lineup table list: filter queen-msrp > 0 (else the Essentials show as $0).
+- Scripts (need this commit pinned): pdp.js (more than two options share `.layers__alt`, picked by `data-feel`; `window.MLILY_OPTION`; hides lineup and empty training card), layer-drawer.js, feel-drawer.js, size-drawer.js, dialogs.js, pdp.css (four-column table on phones), find-specs.js (no copy button on an empty UPC), shell.js ("38 product pages").
+- Repin: pdp.css + pdp.js on the Mattresses template, find-specs.js on Find Specs, shell.js on the shell pages.
