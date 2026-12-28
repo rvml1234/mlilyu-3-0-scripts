@@ -375,3 +375,8 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 **Dark scrollbars + product tab titles (2026-12-28, Ramir: "Fix both"; LIVE on webflow.io):** Site head code now also holds `html:has(.sh-top){color-scheme:dark}html.theme-light:has(.sh-top){color-scheme:light}` (all shell pages; no visible change besides browser-drawn parts). SEO title of the four product templates = CMS Name + " | MLILY U". Twin: color-scheme in css/shell.css.
 
 **Test pages taken down (2026-12-28, Ramir: "take down the old test pages"):** /old-home, /welcome, /section-sample-1, /section-sample-2 set to Draft (kept in Designer) and gone from webflow.io (404). /section-samples used to redirect to /welcome, so it is a 404 too. Undo = Draft off + publish.
+
+## 2026-12-28 · The Dream: Firmness card (LIVE staging)
+- CMS Mattress Feels "The Dream Medium" (6afdd1d0ce0c54e727cfc6d6): Card line + Sleep positions filled.
+- Mattresses template head: `.variant-group:has(.variant-card){display:block!important}` (pinned pdp.js 459af2b hides a one-card group) and no dot label over a single dot.
+- Next push/pin of pdp/: pdp.js no longer hides the group (drop the `.variant-group` rule then) and feel-drawer.js says "Feel", not "Feel 1 of 1". NOT pinned yet.

@@ -99,7 +99,7 @@
     });
     dlg.setAttribute("aria-labelledby", "fdr-title");
     dlg.removeAttribute("aria-label");
-    $("[data-fdr-pos]").textContent = "Feel " + (at + 1) + " of " + n;
+    $("[data-fdr-pos]").textContent = n > 1 ? "Feel " + (at + 1) + " of " + n : "Feel";
     $$("[data-fdr-step]").forEach(function (b) {
       var d = +b.getAttribute("data-fdr-step");
       hide(b, n < 2);
