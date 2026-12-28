@@ -390,3 +390,8 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 ## 2026-12-28: placeholder pages in light mode, one-feel label
 - Coming soon pages (training, campaigns, display, downloads, floor-tools, ecommerce-guide, help, whats-new, fr, sign-out): h1 and text carry combo `is-on-page` (color = Theme Text / Text Read). The base classes stay white for banners.
 - Mattresses template: pdp.js pinned to 57d020c (was 459af2b); the `.variant-group:has(.variant-card)` head rule is gone, pdp.js no longer hides a one-card group. The other three templates keep their pins.
+
+## 2026-12-28: Find Specs slim gradient banner + dividers (LIVE on webflow.io)
+- Banner: combo `product-hero is-slim` (200 / 176 / 152 px) and `product-hero__inner is-slim`; base `product-hero` untouched (product pages share it). The old front, dim and fade layers are removed on this page only. New `glow-field` with four `glow-field__spot` (is-blue, is-sky, is-warm, is-ink): colours, sizes and Gaussian falloff in Designer; drift keyframes and the grain tile in the page head code (no script push).
+- Dividers: Rule Section on specs-tabs, specs__foot, specs-drawer__head / __section; Rule Inside on specs-th, specs-td, specs-item__group / __cells / __img, specs-drawer__media; the pinned column edge is in the head code.
+- Twin: 176d6fb, 51c9f1d.
