@@ -24,7 +24,7 @@ TABS = {"mattress": ("Mattresses", "Mattress", "/products/mattresses/"), "pillow
 # by product key. A record's image is its product's thumbnail; THUMB_KEY names the key where the page slug or the Find Specs name doesn't match it.
 THUMBS = json.load(open(os.path.join(HERE, "search-thumbs.json")))
 THUMB_KEY = {
-    "powercool-adjustable-base": "powercool-base", "soft-washed-down-alternative-comforter-set": "soft-washed-comforter", "soft-washed-sheet-set": "soft-washed-sheets",
+    "powercool": "powercool-11-5", "powercool-adjustable-base": "powercool-base", "soft-washed-down-alternative-comforter-set": "soft-washed-comforter", "soft-washed-sheet-set": "soft-washed-sheets",
     "super-cooling-duvet-insert": "super-cooling-duvet", "full-encasement-protector": "fully-encased-protector",
     "polyester-knit-mattress-protector": "polyester-knit-protector", "rayon-bamboo-mattress-protector": "rayon-bamboo-protector",
     "super-cooling-mattress-protector": "super-cooling-protector",
