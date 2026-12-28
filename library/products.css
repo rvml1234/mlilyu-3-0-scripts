@@ -95,3 +95,16 @@ html[data-rail="compact"] main.library::before,html[data-rail="overlay"] main.li
 /* Banner film (2026-12-28): white words on the film in both themes, so they are smoothed in light too; even line breaks. The rest is on the Designer classes. */
 .products-index__banner { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .products-index__banner-title, .products-index__banner-line { text-wrap: balance; }
+/* List view columns; the warranty note sits under the warranty on phones (2026-12-28; also inline in the /products head until the next repin) */
+@media (min-width:768px){
+.products-index--list [data-pidx="mattresses"] :is(.product-card,.products-index__cols){grid-template-columns:112px minmax(0,1.6fr) minmax(0,.7fr) minmax(0,1.15fr) minmax(0,1.15fr)}
+}
+@media (min-width:768px) and (max-width:1199px){
+.products-index--list :is(.product-card,.products-index__cols){column-gap:18px}
+.products-index--list [data-pidx="pillows"] :is(.product-card,.products-index__cols){grid-template-columns:112px minmax(0,1.25fr) repeat(3,minmax(0,1fr))}
+.products-index--list [data-pidx="bases"] :is(.product-card,.products-index__cols){grid-template-columns:112px minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1.5fr)}
+}
+@media (max-width:767px){
+.products-index--list .product-card__fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 4px}
+.products-index--list .product-card__fact .facts__sub{grid-column:2;margin-top:2px;line-height:18px}
+}
