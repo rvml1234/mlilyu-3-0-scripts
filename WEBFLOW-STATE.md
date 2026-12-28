@@ -380,3 +380,5 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - CMS Mattress Feels "The Dream Medium" (6afdd1d0ce0c54e727cfc6d6): Card line + Sleep positions filled.
 - Mattresses template head: `.variant-group:has(.variant-card){display:block!important}` (pinned pdp.js 459af2b hides a one-card group) and no dot label over a single dot.
 - Next push/pin of pdp/: pdp.js no longer hides the group (drop the `.variant-group` rule then) and feel-drawer.js says "Feel", not "Feel 1 of 1". NOT pinned yet.
+
+**The Dream in "In the lineup" (2026-12-28), LIVE staging:** CMS The Dream lineup-1-0-position = lineup-3-0-position = 6 (Medium), lineup-feature-1 "Tencel(R) cover". Equal positions = one feel: an inline style + script in the Mattresses Template footer (after pdp.js, "In the lineup (2026-12-28)") turns the bar into a named dot; it also names the original PowerCool's ends Firm / Medium, as in Twin. No push needed; keep that block when repinning pdp.js. Designer: lu-table__row columns 372px -> 408px (PowerCool Pro's long tag ran into Sizes). Twin b2d4f26 + f69def9.
