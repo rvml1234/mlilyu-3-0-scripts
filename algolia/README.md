@@ -5,10 +5,9 @@ a month at the time of writing; the plan is for development and testing, not pro
 
 ## What's here
 
-- `records.json`: 199 records, one per product (33) and one per SKU (166), across Mattresses, Adjustable bases, Pillows, Bedding and Protectors.
-  Built by `python3 tools/build-algolia-records.py` from the published Find Specs page and the product pages (each SKU links to the page that carries it;
-  products without a page open Find Specs on their tab). Re-run it after CMS changes and upload the file again: the objectIDs are stable, so records are
-  replaced, not duplicated.
+- `records.json`: 530 records (38 products, 212 SKUs, 280 page sections), across Mattresses, Bases, Pillows, Bedding and Protectors.
+  Built by `python3 tools/build-algolia-records.py` from the published Find Specs page and the product pages (each SKU links to the page that carries it).
+  Re-run it after CMS changes, then in the dashboard clear the index (Manage index > Clear) and upload the file: an upload only adds, so old records would stay.
 - `settings.json`: the index settings the shell expects (the dashboard steps below set the same things by hand).
 
 ## Setup in the Algolia dashboard (Ramir)

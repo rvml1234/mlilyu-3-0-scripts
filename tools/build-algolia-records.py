@@ -19,7 +19,7 @@ SITE = "https://mlily-u-3-0.webflow.io"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "algolia")
 TABS = {"mattress": ("Mattresses", "Mattress", "/products/mattresses/"), "pillow": ("Pillows", "Pillow", "/products/pillows/"),
-        "base": ("Adjustable bases", "Base", "/products/bases/"), "bedding": ("Bedding", "Bedding", "/products/bedding/"), "protector": ("Protectors", "Protector", "/products/bedding/")}
+        "base": ("Bases", "Base", "/products/bases/"), "bedding": ("Bedding", "Bedding", "/products/bedding/"), "protector": ("Protectors", "Protector", "/products/bedding/")}
 # search thumbnails (2026-12-02, Ramir: "make smaller thumbnails"): 88 x 88 pictures in Webflow's assets, one per product, listed in tools/search-thumbs.json
 # by product key. A record's image is its product's thumbnail; THUMB_KEY names the key where the page slug or the Find Specs name doesn't match it.
 THUMBS = json.load(open(os.path.join(HERE, "search-thumbs.json")))
@@ -77,7 +77,24 @@ LIVE_SETTINGS = json.loads(r'''{"alternativesAsExact": ["ignorePlurals", "single
 SIZE_ORDER = ["Twin", "Twin XL", "Full", "Queen", "King", "Cal King", "Split Head King", "Split King", "Split Cal King", "Standard", "Queen pillow", "King pillow"]
 
 
+_PAGES = {}
+
+
+def prefetch(urls):
+    """the product pages, eight at a time; get() then reads them from here (one that fails is simply asked for again)"""
+    from concurrent.futures import ThreadPoolExecutor
+    def one(u):
+        try:
+            _PAGES[u] = get(u)
+        except Exception:
+            pass
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(one, urls))
+
+
 def get(url, method="GET"):
+    if method == "GET" and url in _PAGES:
+        return _PAGES[url]
     req = urllib.request.Request(url, method=method, headers={"User-Agent": "mlilyu-3-0-scripts/build-algolia-records"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.status, (r.read().decode("utf-8") if method == "GET" else "")
@@ -128,6 +145,8 @@ def sections_of(ph):
     # Compare the feels: the row labels, then one column per feel (its name, then a cell per label)
     sec = part("compare-feels")
     if sec:
+        ttl = re.search(r'id="feels-title"[^>]*>(.*?)</h2>', sec, re.S)   # "Compare the feels", or "Compare the thicknesses" on the Essentials
+        compare = text(ttl.group(1)) if ttl else "Compare the feels"
         labels = [text(x) for x in re.findall(r'class="feels__label">(.*?)</p>', sec, re.S)]
         for col in re.split(r'(?=<div role="listitem" class="feels__col)', sec)[1:]:
             head = re.search(r'class="feels__head[^"]*">(.*?)</p>', col, re.S)
@@ -135,23 +154,25 @@ def sections_of(ph):
             if not head:
                 continue
             feel = text(head.group(1))
-            bits = [feel] + cells[:1] + [lab + ": " + val for lab, val in zip(labels[1:], cells[1:]) if val]
-            add("compare-feels", "Compare the feels", " · ".join(bits), feel)
+            bits = [feel] + [c for c in cells[:1] if c] + [lab + ": " + val for lab, val in zip(labels[1:], cells[1:]) if val]
+            add("compare-feels", compare, " · ".join(bits), feel)
     # Layers: one list per feel, in the order of the feel labels; a layer two feels share is one record
     sec = part("layers")
     if sec:
         feels = [text(x) for x in re.findall(r'class="layers__feel-label">(.*?)</p>', sec, re.S)]
         seen = {}
         for i, lst in enumerate(re.split(r'(?=<div role="list" class="layers__list)', sec)[1:]):
-            for item in re.split(r'(?=<div role="listitem" class="layers__item)', lst)[1:]:
+            for item in re.split(r'(?=<div[^>]*class="layers__item)', lst)[1:]:   # the items carry data-feel since 2026-12-28 (the Essentials)
                 nm = re.search(r'class="layers__open[^"]*">(.*?)</button>', item, re.S) or re.search(r'class="layers__name[^"]*">(.*?)</h3>', item, re.S)
                 ds = re.search(r'class="layers__desc[^"]*">(.*?)</p>', item, re.S)
                 if not nm:
                     continue
                 key = text(nm.group(1))
+                own = re.search(r'data-feel="([^"]+)"', item[: item.index(">")])   # the feel (or thickness) this layer belongs to; older pages: by list order
+                feel = html.unescape(own.group(1)) if own else (feels[i] if i < len(feels) else "")
                 rec = seen.setdefault(key, {"desc": text(ds.group(1)) if ds else "", "feels": []})
-                if i < len(feels) and feels[i] not in rec["feels"]:
-                    rec["feels"].append(feels[i])
+                if feel and feel not in rec["feels"]:
+                    rec["feels"].append(feel)
         for name, rec in seen.items():
             add("layers", "Layers", name + " · " + rec["desc"], " · ".join(rec["feels"]) if len(feels) > 1 else "")
     # Common questions (the list renders twice, for wide and narrow screens: each question once)
@@ -228,7 +249,9 @@ def main():
     for tab, seed in (("mattress", "/products/mattresses/wellflex"), ("pillow", "/products/pillows/harmony-classic"), ("base", "/products/bases/ms300"), ("bedding", "/products/bedding/soft-washed-sheets")):   # protectors live under /bedding/ too
         base = TABS[tab][2]
         _, seed_html = get(SITE + seed)
-        for slug in dict.fromkeys(re.findall(r'data-slug="([a-z0-9-]+)"', seed_html)):
+        slugs = list(dict.fromkeys(re.findall(r'data-slug="([a-z0-9-]+)"', seed_html)))
+        prefetch([SITE + base + x for x in slugs])
+        for slug in slugs:
             try:
                 _, ph = get(SITE + base + slug)
             except Exception:
