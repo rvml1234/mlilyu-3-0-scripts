@@ -395,3 +395,13 @@ Ramir: "Let's change up the typography of our eyebrows", then "Montserrat Regula
 - Banner: combo `product-hero is-slim` (200 / 176 / 152 px) and `product-hero__inner is-slim`; base `product-hero` untouched (product pages share it). The old front, dim and fade layers are removed on this page only. New `glow-field` with four `glow-field__spot` (is-blue, is-sky, is-warm, is-ink): colours, sizes and Gaussian falloff in Designer; drift keyframes and the grain tile in the page head code (no script push).
 - Dividers: Rule Section on specs-tabs, specs__foot, specs-drawer__head / __section; Rule Inside on specs-th, specs-td, specs-item__group / __cells / __img, specs-drawer__media; the pinned column edge is in the head code.
 - Twin: 176d6fb, 51c9f1d.
+
+## 2026-12-28 — Designer canvas brought level with live
+The canvas never loads the jsDelivr sheets or page head code, so looks that lived only there were missing in Designer. Same values now also sit on the Designer classes; the outside rules stay in place and still win on live.
+- Home: `lib-chip`, `lib-chip-sale` dividers (::before; first chip has combo `is-lead` = none), `lib-hw` edge, `lib-tl__month` lines, `lib-tags`/`lib-tag`, `lib-sale__bg` hidden, `lib-fan__blur` mask, `lib-wayz__card.is-feature` fade, `lib-guide` + `lib-guide__head` glows, `library__panel` ring.
+- Inner pages: `page-panel`, `brand-body` margins 0 16 0 260; `find-specs__panel` 0 16; `page-crumbs`, `page-crumbs__list`; `side-index__group`.
+- Product pages: `icon-set__art/icon`, `rail__step-up-link` arrow, `lu-range__tick`, `lu-more__chev`, `lu-table__th/cell`, `product-hero__wash`, `layers__open`, `layer-drawer__band/tag`, `spec-dialog__slot.is-size`.
+- Find Specs / Products / Brand: `specs-checkbox` mark centred, `specs-search__input`, `specs-select__input`, `products-index__section`, `pidx-bar`, `product-card__height`, `brand-hero__film` mask, `brand-tile.is-row`.
+- Live compared old CSS vs new (computed styles): same, except product pages ~1101-1299 px and Find Specs 992-1100 px now use the 16 px gutter (was 12).
+- Still live-only: script-made parts and states (icon rail, selected items, typing search, films, sliders), grain textures, rich-text check lists, light theme, top bar offsets on inner pages.
+- RULE: a new static look goes on the Designer class first; outside CSS only for what Designer can't hold.
