@@ -48,7 +48,7 @@
           meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ],
     groups: [
       { id: "learn", label: "Learn", items: [
-        { id: "products", label: "Products", href: "/products", icon: "products", meta: "37 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
+        { id: "products", label: "Products", href: "/products", icon: "products", meta: "36 product pages", job: "Every product line, filtered by mattresses, bases, pillows and bedding." },
         { id: "training", label: "Training", href: "/training", icon: "training", meta: "27 videos", job: "Six training videos, one per mattress line, and 21 product videos in one list." } ] },
       { id: "sell", label: "Sell", items: [
         { id: "floor-tools", label: "Floor tools", href: "/floor-tools", icon: "floor", meta: "68 cards", job: "Fillable price cards, spec cards, quick guides and manuals, some in French." },
