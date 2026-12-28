@@ -1,11 +1,12 @@
 /* MLILY U 3.0 Products index (/products): the page CSS that Designer cannot hold. Moved out of the page head 2026-12-15 so the page code stays short;
    loaded from the page head after shell.css. */
 /* /library/products (2026-12-05, port of :5250 #/products): what Designer can't hold. Layout, type, colours, the search/sort icons and the tick live on the products-index / pidx-* / product-card classes. */
-/* Radio filter (Ramir 12-05: "let's go with the radio filter"): the chosen ring turns accent with an 8 px dot; the chosen name is the text colour. */
+/* Radio filter (Ramir 12-05: "let's go with the radio filter"): an 8 px dot in the chosen ring. 12-28: strokes and chosen colour match Find Specs'
+   .specs-checkbox (Field at rest, Field Hover on hover, Text when chosen); size and rest line are on the classes in Designer. */
 .pidx-radio__opt:has(.pidx-radio__input:checked){color:var(--_theme---text)}
-.pidx-radio__dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--_theme---accent);transform:scale(0);transition:transform .15s}
-.pidx-radio__opt:hover .pidx-radio__dot{border-color:var(--_theme---text)}
-.pidx-radio__input:checked+.pidx-radio__dot{border-color:var(--_theme---accent)}
+.pidx-radio__dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--_theme---text);transform:scale(0);transition:transform .15s}
+.pidx-radio__opt:hover .pidx-radio__dot{border-color:var(--_theme---field-hover)}
+.pidx-radio__opt .pidx-radio__input:checked+.pidx-radio__dot{border-color:var(--_theme---text)}
 .pidx-radio__input:checked+.pidx-radio__dot::after{transform:scale(1)}
 .pidx-radio__opt:has(.pidx-radio__input:focus-visible){outline:2px solid var(--_theme---accent);outline-offset:4px;border-radius:4px}
 .pidx-radio__input:focus-visible,.pidx-check__input:focus-visible{outline:none}
@@ -29,15 +30,12 @@
 .pidx-search__input:focus{outline:none;border-color:var(--_theme---accent);box-shadow:0 0 0 1px var(--_theme---accent)}
 .pidx-search__input::-webkit-search-cancel-button{cursor:pointer}
 .pidx-check:hover,.pidx-check:has(.pidx-check__input:checked){color:var(--_theme---text)}
-.pidx-check:hover .pidx-check__box{border-color:var(--_theme---text)}
-.pidx-check__input:checked+.pidx-check__box{border-color:var(--_theme---accent);background-color:var(--_theme---accent)}
-/* the tick itself is pidx-check__box ::after in Designer; light theme turns it white, checking draws it */
-.theme-light .pidx-check__box::after{border-color:#fff}
-.pidx-check__input:checked+.pidx-check__box::after{transform:rotate(45deg) scale(1)}
+.pidx-check:not(.is-off):hover .pidx-check__box{border-color:var(--_theme---field-hover)}
+.pidx-check .pidx-check__input:checked+.pidx-check__box{border-color:var(--_theme---text);background-color:var(--_theme---text);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5' fill='none' stroke='%23141314' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
+.theme-light .pidx-check .pidx-check__input:checked+.pidx-check__box{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
 .pidx-check.is-off{opacity:.45;cursor:default}
 .pidx-check.is-off .pidx-check__input{cursor:default}
 .pidx-check.is-off:hover{color:var(--_theme---text-read)}
-.pidx-check.is-off:hover .pidx-check__box{border-color:var(--_theme---text-muted)}
 .pidx-check:has(.pidx-check__input:focus-visible){outline:2px solid var(--_theme---accent);outline-offset:2px;border-radius:4px}
 .pidx-more:hover{text-decoration:underline;text-underline-offset:3px}
 .pidx-more:focus-visible,.pidx-filters-toggle:focus-visible,.pidx-clear:focus-visible,.pidx-view__btn:focus-visible,.pidx-sort__select:focus-visible{outline:2px solid var(--_theme---accent);outline-offset:2px;border-radius:4px}
@@ -72,7 +70,7 @@
 .products-index--list .product-card__fact{display:flex;gap:4px;font-size:13px;line-height:18px}
 .products-index--list .product-card__fact-label{position:static;width:auto;height:auto;overflow:visible;clip:auto;color:var(--_theme---text-muted)}
 }
-@media (prefers-reduced-motion:reduce){.product-card__img,.pidx-radio__dot,.pidx-radio__dot::after,.pidx-check__box,.pidx-check__box::after{transition:none}.product-card:hover .product-card__img{transform:none}}
+@media (prefers-reduced-motion:reduce){.product-card__img,.pidx-radio__dot,.pidx-radio__dot::after{transition:none}.product-card:hover .product-card__img{transform:none}}
 /* Panel edge: the same ring + two faint lifts and sticky rounded cap as the dashboard (/home). Desktop only (992 px+). */
 :root{--pnl-ring:rgba(255,255,255,.06);--pnl-lift:rgba(0,0,0,.2)}
 .theme-light{--pnl-ring:rgba(0,0,0,.05);--pnl-lift:rgba(19,19,22,.04)}
