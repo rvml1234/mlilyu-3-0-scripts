@@ -417,3 +417,5 @@ The canvas never loads the jsDelivr sheets or page head code, so looks that live
 **Products banner film, second export (2026-12-28, LIVE on webflow.io):** video src on Products `6b1474b62adf80329403c517` -> @2ae2f61dfdcaa8f1111a50679bc5a77ae0df5121 `library/products-banner.mp4` (6 s, wider last shot; same first frame, so the poster stays). 2ae2f61 is now the tip of the films chain (20.3 MB), joined to main by 1b52b14. products.css @1b52b14, both temporary inline `<style>` blocks in the /products head removed. shell.js @1b52b14 on all 18 shell pages (only search-thumbs.json changed). products.js stays @e88b42e.
 
 - shell.js @e675fa2 on all 18 shell pages (2026-12-28, live): the search box says 212 SKUs for Find Specs. The count is typed in NAV.tools, so change it (and Twin data/nav.js) whenever SKUs are added.
+
+- Products banner film, third export (2026-12-28, LIVE): src @23cd6a532cfab4737ac283dcc41572719a55e717 (9 s, opens on the wide bed; now the tip of the films chain, 21 MB, joined to main by 9dde88d); poster = asset 6b3304bf0241ad0491861039 (its first frame). A new export with a different first frame needs a new poster too.
