@@ -42,7 +42,7 @@
        lookups every job uses, right under Home with no group (the Shell rail in Designer matches). Find Specs left Sell; Downloads holds the brand files
        and product photos (Brand keeps the guidelines). */
     tools: [
-      { id: "find-specs", label: "Find Specs", href: "/find-specs", icon: "specs", meta: "164 SKUs", job: "Every SKU, UPC, MSRP and box size, with filters, copy and CSV." },
+      { id: "find-specs", label: "Find Specs", href: "/find-specs", icon: "specs", meta: "212 SKUs", job: "Every SKU, UPC, MSRP and box size, with filters, copy and CSV." },
       { id: "downloads", label: "Downloads", href: "/downloads", icon: "download", meta: "551 photos · every brand file", job: "Logos, fonts, ad toolkits, social posts, templates, 3D renders and 551 product photos, ready to download." },
       { id: "selling-online", label: "Ecommerce Guide", href: "/ecommerce-guide", icon: "online",   // 2026-12-15 Ramir: "under downloads, ecommerce guide can live there". 2026-12-09 Ramir: "Rename the address" (was /selling-online; 301 in Site settings)
           meta: "3 formats", job: "Shopify, BigCommerce and universal CSV and Excel files, with the MSRP and MAP online policy." } ],
