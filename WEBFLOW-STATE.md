@@ -419,3 +419,5 @@ The canvas never loads the jsDelivr sheets or page head code, so looks that live
 - shell.js @e675fa2 on all 18 shell pages (2026-12-28, live): the search box says 212 SKUs for Find Specs. The count is typed in NAV.tools, so change it (and Twin data/nav.js) whenever SKUs are added.
 
 - Products banner film, third export (2026-12-28, LIVE): src @23cd6a532cfab4737ac283dcc41572719a55e717 (9 s, opens on the wide bed; now the tip of the films chain, 21 MB, joined to main by 9dde88d); poster = asset 6b3304bf0241ad0491861039 (its first frame). A new export with a different first frame needs a new poster too.
+
+- Products banner film, FINAL export (2026-12-28, LIVE): src @61f3cf6940303424e16e596d9dd4b4e6c3db38ea (9 s, opens on the lamp-lit view; tip of the films chain, 22.2 MB, joined to main by 833b705); poster = asset 6b3305e67383cd9f1706436e. Replaces the third export above.
